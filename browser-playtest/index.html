@@ -18,6 +18,12 @@ function buildWorld(){
  // house lots and paved paths
  for(let hx of [8,29,51,73]){for(let y of [8,49]){for(let yy=y;yy<y+13;yy++)for(let xx=hx;xx<hx+17;xx++)set(xx,yy,5);for(let yy=y+1;yy<y+12;yy++)for(let xx=hx+1;xx<hx+16;xx++)set(xx,yy,6);for(let xx=hx+7;xx<hx+10;xx++)for(let yy=y+13;yy<26;yy++)set(xx,yy,7);}}
  decor=[];
+ // House facades and garden boundaries: original art using the reference's chunky tile language.
+ for(let hx of [8,29,51,73]){for(let y of [8,49]){
+   decor.push({type:'house',x:(hx+8.5)*T,y:(y+13)*T,seed:hx+y});
+   for(let k=0;k<17;k++){if(k!==7&&k!==8)decor.push({type:'fence',x:(hx+k)*T+8,y:(y+13)*T+5})}
+   decor.push({type:'path',x:(hx+8.5)*T,y:(y+15)*T});
+ }}
  for(let i=0;i<150;i++){let x=4+Math.floor(rand(i,8)*90),y=4+Math.floor(rand(i,9)*60);if((y<24||y>44)&&tile(x,y)===0)decor.push({type:pick(['tree','tree','bush','flower','stone']),x:x*T+8,y:y*T+8,scale:rand(i,10)})}
  for(let x=5;x<96;x+=11){decor.push({type:'lamp',x:x*T+8,y:24*T+8});decor.push({type:'lamp',x:x*T+8,y:44*T+8})}
  for(let x of [13,34,56,78]){decor.push({type:'car',x:x*T+8,y:31*T+8});decor.push({type:'mail',x:(x+5)*T,y:24*T})}
@@ -40,12 +46,29 @@ function spritePerson(x,y,shirt,hair,dir=0,torch=false){
 }
 function drawDecor(d){let x=d.x-cam.x,y=d.y-cam.y;if(x<-40||y<-50||x>W+40||y>H+40)return;
  switch(d.type){
+ case'house':{
+   let hue=['#875b43','#a36b4a','#6d6558','#a17d58'][Math.floor(rand(d.seed,2)*4)];
+   // layered roof, deep eaves, timber siding, lit windows and a recessed doorway
+   rect(x-72,y-91,144,83,'#211e1c');rect(x-68,y-96,136,83,hue);
+   rect(x-74,y-103,148,18,'#302d32');rect(x-68,y-111,136,13,'#493b3a');
+   for(let i=0;i<8;i++)rect(x-62+i*16,y-91,2,73,'#594333');
+   rect(x-60,y-85,120,4,'#c28b5d');rect(x-59,y-14,118,5,'#4b382c');
+   for(let wx of [-43,35]){rect(x+wx-10,y-71,22,26,'#352b25');rect(x+wx-8,y-69,18,22,'#d69a58');rect(x+wx-6,y-67,14,18,'#f5c779');rect(x+wx-1,y-70,2,24,'#72503a');rect(x+wx-10,y-59,22,2,'#72503a');}
+   rect(x-10,y-45,21,39,'#39291f');rect(x-7,y-42,15,35,'#785039');px(x+5,y-24,'#e7bd70');
+   rect(x-75,y-8,150,5,'#30271f');rect(x-66,y-4,132,4,'#b89a6d');
+   // roof shingles and small chimney
+   for(let row=0;row<4;row++)for(let col=0;col<9;col++)rect(x-64+col*15+(row%2)*5,y-108+row*5,11,3,row%2?'#65505a':'#57454e');
+   rect(x+45,y-126,13,24,'#57443a');rect(x+43,y-128,17,4,'#8a6b54');
+   break;
+ }
+ case'fence':rect(x-7,y-5,14,11,'#493326');rect(x-6,y-8,3,13,'#a47a4d');rect(x+3,y-8,3,13,'#a47a4d');rect(x-8,y-7,16,3,'#c0925e');break;
+ case'path':rect(x-8,y-8,16,16,'#b59a70');rect(x-6,y-6,12,12,'#c9ae7e');px(x-3,y+2,'#8c7658');break;
  case'tree':rect(x-5,y+4,10,8,'#573c2b');rect(x-10,y-9,20,16,'#21422a');rect(x-7,y-13,14,9,'#315d35');rect(x-4,y-15,7,5,'#4c773c');px(x-5,y-6,'#668849');break;
- case'bush':rect(x-7,y-4,14,9,'#21452b');rect(x-4,y-7,9,8,'#3c713c');px(x+2,y-5,'#8aa44d');break;
- case'flower':px(x,y,'#e8cb69');px(x+1,y-1,'#f5e2a1');px(x-1,y+1,'#f5e2a1');break;
+ case'bush':rect(x-8,y-2,16,9,'#193c28');rect(x-6,y-6,12,9,'#2d5c35');rect(x-2,y-8,8,8,'#477640');px(x+2,y-5,'#9aa84d');px(x-4,y-1,'#638747');break;
+ case'flower':rect(x,y+1,1,4,'#477342');px(x,y,'#e8cb69');px(x+1,y-1,'#f5e2a1');px(x-1,y+1,'#f5e2a1');px(x+1,y+1,'#f5e2a1');break;
  case'stone':rect(x-3,y-2,7,5,'#7b7967');px(x-2,y-3,'#b0a58a');break;
  case'lamp':rect(x-1,y-12,3,17,'#42352b');rect(x-3,y-16,7,5,'#5c5040');rect(x-2,y-15,5,3,'#ffbd57');glow(x,y-14,22,'#ffb84b');break;
- case'car':rect(x-12,y-7,24,15,'#202c35');rect(x-10,y-6,20,12,'#8d4538');rect(x-7,y-5,6,5,'#9ac4c0');rect(x+2,y-5,6,5,'#9ac4c0');rect(x-9,y+6,4,3,'#15191b');rect(x+6,y+6,4,3,'#15191b');break;
+ case'car':rect(x-14,y-8,28,17,'#171d22');rect(x-12,y-7,24,14,'#8d4538');rect(x-8,y-6,7,6,'#9ac4c0');rect(x+2,y-6,7,6,'#9ac4c0');rect(x-10,y+5,20,3,'#633b34');rect(x-10,y+7,5,3,'#17191b');rect(x+6,y+7,5,3,'#17191b');rect(x-13,y-3,2,3,'#f6d48a');rect(x+11,y-3,2,3,'#f6d48a');break;
  case'mail':rect(x-2,y-2,3,12,'#64472c');rect(x-6,y-7,12,7,'#a64d38');rect(x-5,y-6,10,4,'#cf7650');break;
  case'core':drawCore(x,y);break;
  }
