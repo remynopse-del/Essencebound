@@ -152,3 +152,12 @@ The geometry is still procedural prototype art, intended to be replaced with pol
 - Terrain pass adds deterministic grass clumps, small flower/stone variation, sidewalk wear, road cracks and occasional road debris. Trees and bushes receive subtle pixel flicker to make the world feel less static without making the whole map constantly animate.
 - These remain procedural code-drawn assets. They are a bridge toward the next authored atlas milestone, not a claim that finished 8-direction sprite sheets are already complete.
 - Visual QA limitation: source-level checks confirm the overlay CSS and JavaScript state transitions are present, but a real browser click-through and Godot engine run have not yet been performed in this environment.
+
+
+## Combat animation follow-through
+
+- Browser playtest now uses a directional attack arc and directional weapon placement, rather than always striking to the right.
+- Dodge has a distinct low-profile pose; damage briefly flashes the player sprite.
+- The shade-stalker remains visible briefly as it unravels into a cyan-lit residue effect instead of disappearing on the exact hit that defeats it.
+- The combat changes preserve the existing wind-up telegraph and stamina cost. They are prototype animation beats, not a completed combat animation atlas.
+- A live browser click-through was attempted for QA, but the external browser automation wallet had insufficient funds, so no runtime result is claimed. Source inspection confirms the updated functions and transitions are committed.
