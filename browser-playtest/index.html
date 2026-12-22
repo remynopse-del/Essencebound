@@ -88,10 +88,69 @@ function render(){
  let vg=ctx.createRadialGradient(W/2,H/2,45,W/2,H/2,190);vg.addColorStop(0,'#00000000');vg.addColorStop(1,'#030704a8');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
  glow(player.x-cam.x,player.y-cam.y,38,'#ffb94b30');
 }
-function introDraw(){rect(0,0,W,H,'#010402');ctx.fillStyle='#61ff88';ctx.font='7px monospace';let n=Math.min(180,Math.floor(timer*45));for(let i=0;i<n;i++){let s=i<70?'SYS/'+['BOOT','PLAYER','WORLD','CHECK','SYNC'][i%5]+' 0x'+(i*997%65535).toString(16):['⟁⌬⋔⟟⧫','ᚷ⟁⟒⌖⟊','⟊⧫⋔⟁⌬'][i%3];ctx.fillText(s,(i*41)%305,8+(i*23)%190)}if(timer>5.5)rect(0,0,W,H,'#000');if(timer>6.4){let r=Math.min(280,(timer-6.4)*140);let g=ctx.createRadialGradient(W/2,H/2,1,W/2,H/2,r);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}if(timer>8){essence=pick(['Hound','Wolf','Mantis','Hare','Salamander','Eagle','Stone','Wind','River','Dawn']);mode='reveal';timer=0}}
+const ESSENCES=[
+ {name:'AQUA',subtitle:'WATER · FLOW / ADAPTATION',color:'#55cfff',dark:'#123d69',motif:'WAVE'},
+ {name:'PYROS',subtitle:'FIRE · TRANSFORMATION / COMBUSTION',color:'#ff783b',dark:'#6c241b',motif:'FLAME'},
+ {name:'ANEMOS',subtitle:'WIND · MOVEMENT / BREATH',color:'#b9f4d9',dark:'#356d62',motif:'GALE'},
+ {name:'TERRA',subtitle:'EARTH · FORMATION / STABILITY',color:'#c49a67',dark:'#59402d',motif:'STONE'},
+ {name:'METALLUM',subtitle:'METAL · STRUCTURE / REFINEMENT',color:'#c5d7e8',dark:'#475b70',motif:'STEEL'},
+ {name:'VIRIDITAS',subtitle:'VITALITY · GROWTH / LIFE',color:'#7ee06d',dark:'#245a35',motif:'BLOOM'},
+ {name:'RUBEDO',subtitle:'BESTIAL LIFE · INSTINCT / ADRENALINE',color:'#e96b57',dark:'#702a31',motif:'FANG'},
+ {name:'ALBEDO',subtitle:'LUNAR · RECEPTIVE / PRIMEVAL',color:'#d5dfff',dark:'#596b9b',motif:'MOON'},
+ {name:'NIGREDO',subtitle:'DECAY · DECOMPOSITION / REACTION',color:'#b38acb',dark:'#39294b',motif:'ASH'},
+ {name:'CITRINITAS',subtitle:'SOLAR · PRIMEVAL / RADIANT',color:'#ffe27a',dark:'#76511e',motif:'SUN'}
+];
+let acquired=null;
+function drawEssenceSigil(x,y,r,e,t){
+ const c=e.color;ctx.save();ctx.translate(x,y);ctx.rotate(t*.18);
+ ctx.shadowColor=c;ctx.shadowBlur=12;
+ ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();
+ for(let i=0;i<8;i++){let a=i*Math.PI/4,rr=i%2?r*.72:r;let xx=Math.cos(a)*rr,yy=Math.sin(a)*rr;if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy)}ctx.closePath();ctx.stroke();
+ ctx.shadowBlur=0;ctx.rotate(-t*.36);
+ for(let i=0;i<6;i++){let a=i*Math.PI/3+t*.25;let rr=r*.58;ctx.fillStyle=c;ctx.globalAlpha=.85;ctx.fillRect(Math.cos(a)*rr-1,Math.sin(a)*rr-1,3,3)}
+ ctx.globalAlpha=1;ctx.fillStyle=e.dark;ctx.beginPath();ctx.arc(0,0,r*.38,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle=c;ctx.beginPath();
+ if(e.motif==='WAVE'){for(let k=-1;k<=1;k++){ctx.moveTo(-r*.25,k*5);ctx.quadraticCurveTo(0,k*5-7,r*.25,k*5)}} 
+ else if(e.motif==='FLAME'){ctx.moveTo(0,r*.25);ctx.bezierCurveTo(-r*.3,0,r*.18,-r*.08,0,-r*.3);ctx.bezierCurveTo(r*.32,-r*.02,r*.25,r*.2,0,r*.25)}
+ else if(e.motif==='GALE'){ctx.arc(0,0,r*.24,-2.5,1.5);ctx.arc(-4,1,r*.12,-2,1.3)}
+ else if(e.motif==='STONE'){ctx.moveTo(-r*.2,r*.18);ctx.lineTo(-r*.12,-r*.2);ctx.lineTo(r*.12,-r*.28);ctx.lineTo(r*.23,r*.18);ctx.closePath()}
+ else if(e.motif==='STEEL'){ctx.moveTo(-r*.2,-r*.24);ctx.lineTo(r*.2,r*.24);ctx.moveTo(r*.2,-r*.24);ctx.lineTo(-r*.2,r*.24)}
+ else if(e.motif==='BLOOM'){for(let i=0;i<5;i++){let a=i*Math.PI*2/5;ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*r*.25,Math.sin(a)*r*.25)}}
+ else if(e.motif==='FANG'){ctx.moveTo(-r*.2,-r*.2);ctx.lineTo(0,r*.23);ctx.lineTo(r*.2,-r*.2)}
+ else if(e.motif==='MOON'){ctx.arc(0,0,r*.22,-1.2,1.2);ctx.arc(r*.1,-r*.02,r*.22,1.8,4.5)}
+ else if(e.motif==='ASH'){for(let i=0;i<3;i++){ctx.moveTo(-r*.2+i*5,r*.18);ctx.lineTo(-r*.12+i*5,-r*.2)}}
+ else {ctx.arc(0,0,r*.23,0,Math.PI*2);for(let i=0;i<8;i++){let a=i*Math.PI/4;ctx.moveTo(Math.cos(a)*r*.27,Math.sin(a)*r*.27);ctx.lineTo(Math.cos(a)*r*.36,Math.sin(a)*r*.36)}}
+ ctx.stroke();ctx.restore();
+}
+function introDraw(){
+ rect(0,0,W,H,'#010402');
+ let phase=timer<3.2?0:timer<6.2?1:timer<7.15?2:3;
+ ctx.fillStyle=phase<2?'#61ff88':'#8feaff';ctx.font='7px monospace';
+ let count=Math.floor(timer*(phase===0?18:phase===1?46:95));
+ for(let i=0;i<Math.min(300,count);i++){
+   let row=i%26,col=Math.floor(i/26),x=(col*47+row*11+(timer*phase*13))%315,y=(row*7+col*19)%196;
+   let line=phase===0?['SYS/BOOT','PLAYER/SCAN','WORLD/SEED','SOUL/SIGNATURE','AWAKEN/READY'][i%5]:phase===1?['TRANSLATING...','REALITY INDEX','AETHERIC SYNC','UNKNOWN GRAMMAR'][i%4]:['⟁⌬⋔⟟⧫','ᚷ⟁⟒⌖⟊','⟊⧫⋔⟁⌬','𐌗⌬⟁⟟'][i%4];
+   ctx.fillText(line,x,y);
+ }
+ if(timer>6.25){let fade=Math.min(1,(timer-6.25)*3);rect(0,0,W,H,'rgba(0,0,0,'+fade+')')}
+ if(timer>7.1){let p=Math.min(1,(timer-7.1)/1.3),r=8+p*180;let g=ctx.createRadialGradient(W/2,H/2,1,W/2,H/2,r);g.addColorStop(0,'#fff');g.addColorStop(.18,'#bff5ff');g.addColorStop(1,'#fff0');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ if(timer>8.6){acquired=pick(ESSENCES);essence=acquired.name;mode='reveal';timer=0}
+}
 function update(dt){
  if(mode==='intro'){timer+=dt;introDraw();if(timer>8.8){mode='reveal';timer=0;essence=pick(['Hound','Wolf','Mantis','Hare','Salamander','Eagle','Stone','Wind','River','Dawn'])}return}
- if(mode==='reveal'){render();rect(52,60,216,80,'#071a22');ctx.strokeStyle='#58dfff';ctx.strokeRect(52,60,216,80);ctx.fillStyle='#8feaff';ctx.font='bold 11px monospace';ctx.fillText('SYSTEM MESSAGE',70,80);ctx.fillStyle='#fff';ctx.font='10px monospace';ctx.fillText('Essence acquired:',70,101);ctx.fillText(essence,70,115);ctx.font='7px monospace';ctx.fillText('PRESS ENTER TO CONTINUE',70,130);if(keys.enter){keys.enter=false;mode='game';say('A faint blue glow pulses beneath the street. The System is watching.')}return}
+ if(mode==='reveal'){
+ render();let e=acquired||ESSENCES.find(q=>q.name===essence)||ESSENCES[0],pulse=1+Math.sin(performance.now()*.003)*.07;
+ rect(0,0,W,H,'rgba(1,5,12,.78)');
+ for(let i=0;i<34;i++){let a=i*2.399+performance.now()*.0002,rr=35+(i*17%95);px(W/2+Math.cos(a)*rr,H/2+Math.sin(a)*rr*.65,e.color)}
+ glow(W/2,78,70,e.color+'55');drawEssenceSigil(W/2,75,31*pulse,e,performance.now()*.001);
+ rect(27,118,266,68,'#06111beF');ctx.strokeStyle=e.color;ctx.lineWidth=1;ctx.strokeRect(27,118,266,68);
+ ctx.fillStyle='#8feaff';ctx.font='bold 7px monospace';ctx.fillText('SYSTEM MESSAGE  /  BONDING COMPLETE',40,131);
+ ctx.fillStyle='#fff';ctx.font='bold 16px monospace';ctx.fillText(e.name,40,151);
+ ctx.fillStyle=e.color;ctx.font='6px monospace';ctx.fillText(e.subtitle,40,163);
+ ctx.fillStyle='#b7d5e8';ctx.font='6px monospace';ctx.fillText('FIRST ORDER ESSENCE  ·  YOUR AWAKENING',40,176);
+ ctx.fillStyle='#fff';ctx.font='6px monospace';ctx.fillText('PRESS ENTER TO CONTINUE',192,196);
+ if(keys.enter){keys.enter=false;mode='game';say(e.name+' Essence bonded. The System has recorded your awakening.')}
+ return}
  if(mode==='game'){
  let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),l=Math.hypot(dx,dy)||1;if(dx||dy){player.dx=dx/l;player.dy=dy/l;player.x+=player.dx*70*dt;player.y+=player.dy*70*dt}
  player.x=Math.max(20,Math.min(MW*T-20,player.x));player.y=Math.max(20,Math.min(MH*T-20,player.y));player.st=Math.min(100,player.st+13*dt);
