@@ -253,24 +253,32 @@ func _draw_reveal() -> void:
         var angle := float(i) * TAU / 18.0 + Time.get_ticks_msec() * 0.00025
         var radius := 62.0 + float(i % 3) * 13.0
         draw_circle(Vector2(480,190) + Vector2(cos(angle),sin(angle)) * radius,2.0,c)
-    # A distinct geometric crystal/sigil, tinted by the acquired essence.
+    # The Essence condenses into a suspended, faceted crystal.
     var center := Vector2(480,190)
-    var points := PackedVector2Array()
-    for i in range(8):
-        var angle := -PI/2.0 + float(i) * TAU / 8.0
-        var radius := (54.0 if i % 2 == 0 else 39.0) * pulse
-        points.append(center + Vector2(cos(angle),sin(angle)) * radius)
-    draw_colored_polygon(points,c.darkened(0.55))
-    draw_polyline(points + PackedVector2Array([points[0]]),c,2.0,true)
-    draw_circle(center,17.0 * pulse,c)
-    draw_circle(center,7.0,Color.WHITE)
+    var tilt := sin(Time.get_ticks_msec() * 0.0007) * 0.08
+    var crystal := PackedVector2Array([
+        center + Vector2(0,-78) * pulse,
+        center + Vector2(43, -27).rotated(tilt) * pulse,
+        center + Vector2(34, 51).rotated(tilt) * pulse,
+        center + Vector2(0, 69) * pulse,
+        center + Vector2(-34, 51).rotated(tilt) * pulse,
+        center + Vector2(-43, -27).rotated(tilt) * pulse
+    ])
+    draw_colored_polygon(crystal,c.darkened(0.48))
+    draw_colored_polygon(PackedVector2Array([crystal[0],crystal[1],crystal[3],crystal[5]]),c)
+    draw_colored_polygon(PackedVector2Array([crystal[1],crystal[2],crystal[3]]),c.lightened(0.28))
+    draw_colored_polygon(PackedVector2Array([crystal[5],crystal[4],crystal[3]]),c.darkened(0.22))
+    draw_polyline(crystal + PackedVector2Array([crystal[0]]),c.lightened(0.35),2.0,true)
+    draw_line(center+Vector2(0,-46),center+Vector2(0,49),Color.WHITE,1.5)
+    draw_line(center+Vector2(-18,-14),center+Vector2(16,22),Color(1,1,1,0.7),1.0)
+    draw_circle(center,5.0,Color.WHITE)
     draw_rect(Rect2(135,285,690,155),Color(0.02,0.08,0.16,0.96))
     draw_rect(Rect2(135,285,690,155),c,false,2)
     _center("SYSTEM MESSAGE  /  BONDING COMPLETE",315,15,Color("#7fcaff"))
     _center("YOUR FIRST ORDER ESSENCE",345,12,Color("#b6d9ff"))
     _center(str(essence.get("name","UNKNOWN")),382,27,c)
     _center(str(essence.get("attribute","—")),410,13,Color("#d8e8f5"))
-    _center("FIRST ORDER ESSENCE  •  AWAKENING RECORDED",462,10,Color("#819bb5"))
+    _center("FIRST ORDER ESSENCE  •  CRYSTALLISED / BONDED",462,10,Color("#819bb5"))
     _center("PRESS ENTER OR CLICK TO CONTINUE",505,12,Color("#8ac8ff"))
 
 func _draw_game() -> void:
