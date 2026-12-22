@@ -92,6 +92,17 @@ Canon and implementation boundaries:
 - Solar, Lunar, Balanced, Mercurial, Extreme, Admixture and Character are variation axes or states, not additional entries in the ten-name First Order pool.
 - No unsupported combination catalogue, rarity odds, or canon ability list is asserted.
 
+## Essence crystal materialisation refinement
+
+The latest browser and Godot pass replaces the flat centre emblem with an original faceted crystal:
+- Dark core, coloured facets, bright edge lines and an internal light seam.
+- Slow subtle tilt and pulse.
+- The crystal scales out of the central light over approximately 2.2 seconds.
+- Orbiting motes expand with the materialisation.
+- Continue input is held until the reveal animation completes.
+
+The geometry is still procedural prototype art, intended to be replaced with polished hand-authored sprite/VFX assets. The browser page is browser-native, and the Godot implementation has not yet been run in-engine during this session.
+
 ## Provenance and status
 
 - `videoplayback.mp4`: user-supplied visual reference.
