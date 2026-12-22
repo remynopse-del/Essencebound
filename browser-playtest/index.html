@@ -31,7 +31,8 @@ function buildWorld(){
  // Fractured asphalt, creeping roots and luminous grass mark the breach.
  for(let i=0;i<24;i++){let x=60+Math.floor(rand(i,41)*8),y=29+Math.floor(rand(i,42)*10);decor.push({type:i%3===0?'flower':'stone',x:x*T+8,y:y*T+8,scale:rand(i,43)})}
 }
-function facingVector(dir){const v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0],'up-left':[-.707,-.707],'up-right':[.707,-.707],'down-left':[-.707,.707],'down-right':[.707,.707]};return v[dir]||[0,1]}\nfunction rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function facingVector(dir){const v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0],'up-left':[-.707,-.707],'up-right':[.707,-.707],'down-left':[-.707,.707],'down-right':[.707,.707]};return v[dir]||[0,1]}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function px(x,y,c){rect(x,y,1,1,c)}
 function drawTile(id,sx,sy,tx,ty){
  let x=sx*T-cam.x,y=sy*T-cam.y,r=rand(sx,sy);
@@ -221,7 +222,7 @@ function update(dt){
 function reset(){player={x:780,y:530,hp:100,st:100,dx:0,dy:-1,dir:'down',moving:false,hitTimer:0};enemy={x:870,y:490,hp:80,max:80,wind:0,dead:false,deathAge:0};loot=false;logs=[];mode='game';say('You return to the street. The glow remains.')}
 function frame(ts){let dt=Math.min(.04,(ts-last)/1000||0);last=ts;if(mode==='intro'){$('state').textContent='INTERFACE INITIALISING';update(dt)}else{if(mode==='game')$('state').textContent='WORLD ACTIVE';if(mode==='reveal')$('state').textContent='ESSENCE AWAKENING';if(mode==='dead')$('state').textContent='PLAYER DOWN';if(mode==='game'||mode==='reveal'||mode==='dead'){$('status').hidden=false;$('tips').hidden=false;$('hotbar').hidden=false}update(dt)}requestAnimationFrame(frame)}
 function start(){$('panel').hidden=true;$('panel').style.display='none';mode='intro';timer=0;$('status').hidden=true;$('tips').hidden=true;$('hotbar').hidden=true;$('message').textContent='';}
-$('start').onclick=start;
+$('start').addEventListener('click',e=>{e.preventDefault();start()});
 window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();keys[k]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault()});
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});b.addEventListener('pointerup',()=>keys[k]=false);b.addEventListener('pointerleave',()=>keys[k]=false)});
