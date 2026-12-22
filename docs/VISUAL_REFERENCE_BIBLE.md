@@ -120,3 +120,26 @@ The geometry is still procedural prototype art, intended to be replaced with pol
 4. Author and refine tiles/animations in Pixelorama.
 5. Import into Godot with explicit frame timing, pivots, collision masks, z-order and light occlusion.
 6. Keep the map readable and preserve the one-street scope until the first area is visually complete.
+
+
+## Player, enemy and map pass — research notes and implementation
+
+### Source-grounded HWFWM visual cues
+
+- The official Penguin sample excerpt describes Jason's initial awakening as bald and unclothed in unusually lush, comfortable grass; later in the same sample, his dark cloak manifests as voluminous living darkness with tiny points of starlight. This supports the visual contrast of an ordinary, vulnerable arrival against uncanny living magic, but it does **not** prescribe the appearance of Ember Street's player avatar. (Penguin Random House UK sample, Book 1: https://cdn.penguin.co.uk/dam-assets/books/9780241835524/9780241835524-sample.pdf)
+- Another excerpt in that sample identifies a Blood Cultist by loose robes and a mask, but does not provide enough detail to treat a new shade creature as that named enemy. The current shade-stalker is therefore explicitly an original game creature, not a canon monster. (Same sample, later excerpt.)
+- Jason's later appearance changes substantially across the series; avoid freezing one later-book look as his universal/canonical design. The prototype player remains an original adventurer silhouette until a specific book-era character is intentionally implemented.
+
+### Core Keeper visual/animation research
+
+- Pugstorm describes Core Keeper's presentation as a combination of 3D-generated world blocks with 2D characters and objects, using camera techniques to make the result read as 2D while retaining rich 3D lighting. Ember Street is currently a 2D pixel prototype, so the transferable lesson is layered depth, directional light and clear occlusion—not a requirement to convert the game to 3D. (Official Core Keeper Steam community post: https://store.steampowered.com/news/posts/?enddate=1693581107&feed=steam_community_announcements)
+- Official Core Keeper patch notes describe a more efficient sprite rendering/animation system, direction-sensitive grass wobble, heavier tall-grass motion and revised boss death animations. These are useful quality targets: environmental animation should react to the actor's movement direction, foliage should have visible weight, and enemy death should communicate mass and impact. (Paws & Claws 0.6.0 patch notes: https://store.steampowered.com/news/app/1621690/view/3703691393800612788)
+- Core Keeper's official store description emphasizes distinct biomes/ecosystems, ancient structures, crystal caverns, vegetation, resources and readable combat encounters. For Ember Street, these translate into a recognisable suburban layout gradually invaded by lush growth, mineral fragments and a cool cyan anomaly; do not copy its exact tiles, props, creatures or UI. (https://store.steampowered.com/app/1621690/Core_Keeper/)
+
+### Current implementation change
+
+- Browser playtest: replaced the simple circle-like player and enemy stand-ins with original layered pixel silhouettes. The player now has separate boots/legs, tunic, mantle, belt/pouch, head/hair and weapon-readability details; the walk cycle uses a four-pose timing loop and idle bob. The enemy is now a hunched, ragged-mantled shade-stalker with a pale mask and ember eyes, plus a visible wind-up ring.
+- Godot script: replaced the placeholder circles with matching original adventurer and shade-stalker pixel silhouettes, with basic bobbing and wind-up feedback.
+- Browser map: increased environmental prop variety and density around the residential lots, preserving the single-street scope and adding a denser overgrown edge around the anomaly.
+- The browser intro transition was corrected so it no longer overwrites the selected First Order Essence with the earlier placeholder creature-name pool.
+- These are still code-drawn prototype sprites, not finished hand-authored sprite sheets. The next quality milestone is dedicated 4/8-direction atlas frames and proper animation states (idle, walk, attack, dodge, hurt, death), then authored tile variations and a screenshot-based visual comparison.
