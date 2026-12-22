@@ -143,3 +143,12 @@ The geometry is still procedural prototype art, intended to be replaced with pol
 - Browser map: increased environmental prop variety and density around the residential lots, preserving the single-street scope and adding a denser overgrown edge around the anomaly.
 - The browser intro transition was corrected so it no longer overwrites the selected First Order Essence with the earlier placeholder creature-name pool.
 - These are still code-drawn prototype sprites, not finished hand-authored sprite sheets. The next quality milestone is dedicated 4/8-direction atlas frames and proper animation states (idle, walk, attack, dodge, hurt, death), then authored tile variations and a screenshot-based visual comparison.
+
+
+## Follow-up milestone: directional player, terrain readability and start-screen fix
+
+- Fixed the start overlay: the page's `#panel { display:grid }` rule overrode the browser's built-in hidden styling. Added an explicit `#panel[hidden] { display:none!important }` rule and also hide the panel directly when Start Game is activated. The intro state is now entered only after the overlay is removed.
+- Player now tracks four cardinal facing directions and the face/hair pixels respond to the direction. Walk-cycle timing is driven by an explicit moving flag, avoiding idle characters accidentally walking because their last movement vector remains non-zero.
+- Terrain pass adds deterministic grass clumps, small flower/stone variation, sidewalk wear, road cracks and occasional road debris. Trees and bushes receive subtle pixel flicker to make the world feel less static without making the whole map constantly animate.
+- These remain procedural code-drawn assets. They are a bridge toward the next authored atlas milestone, not a claim that finished 8-direction sprite sheets are already complete.
+- Visual QA limitation: source-level checks confirm the overlay CSS and JavaScript state transitions are present, but a real browser click-through and Godot engine run have not yet been performed in this environment.
