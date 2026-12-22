@@ -19,7 +19,14 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Serve browser playtest
-        run: python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/ember-http.log 2>&1 &
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/ember-http.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:4173/browser-playtest/index.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/ember-http.log
+          exit 1
       - name: Run startup test
         run: npx playwright test browser-playtest/tests/start.spec.js --reporter=list
       - name: Upload Playwright report on failure
