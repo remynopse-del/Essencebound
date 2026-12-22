@@ -7,12 +7,16 @@ extends Node2D
 const W := 960.0
 const H := 540.0
 const ESSENCES := [
-    {"name":"FIRE ESSENCE","rarity":"COMMON","weight":42,"color":Color("#ff8a36"),"attribute":"Power"},
-    {"name":"STONE ESSENCE","rarity":"COMMON","weight":42,"color":Color("#a7a49a"),"attribute":"Recovery"},
-    {"name":"WIND ESSENCE","rarity":"UNCOMMON","weight":25,"color":Color("#8ce8d1"),"attribute":"Speed"},
-    {"name":"WATER ESSENCE","rarity":"UNCOMMON","weight":25,"color":Color("#58a9ff"),"attribute":"Spirit"},
-    {"name":"SHADOW ESSENCE","rarity":"RARE","weight":12,"color":Color("#b18aff"),"attribute":"Speed"},
-    {"name":"STAR ESSENCE","rarity":"VERY RARE","weight":4,"color":Color("#fff0a0"),"attribute":"Spirit"}
+    {"name":"AQUA","rarity":"FIRST ORDER","weight":10,"color":Color("#55cfff"),"attribute":"Flow / Adaptation"},
+    {"name":"PYROS","rarity":"FIRST ORDER","weight":10,"color":Color("#ff783b"),"attribute":"Transformation / Combustion"},
+    {"name":"ANEMOS","rarity":"FIRST ORDER","weight":10,"color":Color("#b9f4d9"),"attribute":"Movement / Breath"},
+    {"name":"TERRA","rarity":"FIRST ORDER","weight":10,"color":Color("#c49a67"),"attribute":"Formation / Stability"},
+    {"name":"METALLUM","rarity":"FIRST ORDER","weight":10,"color":Color("#c5d7e8"),"attribute":"Structure / Refinement"},
+    {"name":"VIRIDITAS","rarity":"FIRST ORDER","weight":10,"color":Color("#7ee06d"),"attribute":"Vitality / Growth"},
+    {"name":"RUBEDO","rarity":"FIRST ORDER","weight":10,"color":Color("#e96b57"),"attribute":"Bestial Life / Instinct"},
+    {"name":"ALBEDO","rarity":"FIRST ORDER","weight":10,"color":Color("#d5dfff"),"attribute":"Lunar / Receptive"},
+    {"name":"NIGREDO","rarity":"FIRST ORDER","weight":10,"color":Color("#b38acb"),"attribute":"Decay / Decomposition"},
+    {"name":"CITRINITAS","rarity":"FIRST ORDER","weight":10,"color":Color("#ffe27a"),"attribute":"Solar / Radiant"}
 ]
 var state := "menu"
 var intro_time := 0.0
@@ -239,19 +243,34 @@ func _glyph_line(row: int, tick: int) -> String:
 
 func _draw_reveal() -> void:
     draw_rect(Rect2(0,0,W,H),Color("#02050b"))
-    draw_circle(Vector2(480,210),150,Color(0.35,0.62,1.0,0.07))
-    draw_circle(Vector2(480,210),95,Color(0.45,0.7,1.0,0.08))
     var c: Color = essence.get("color",Color.WHITE)
-    draw_circle(Vector2(480,205),42,c.darkened(0.3))
-    draw_circle(Vector2(480,205),28,c)
-    draw_circle(Vector2(480,205),10,Color.WHITE)
-    draw_rect(Rect2(205,285,550,155),Color(0.02,0.08,0.16,0.94))
-    draw_rect(Rect2(205,285,550,155),Color("#62baff"),false,2)
-    _center("SYSTEM INITIALISATION COMPLETE",315,15,Color("#7fcaff"))
-    _center("YOUR FIRST ESSENCE",345,12,Color("#b6d9ff"))
-    _center(str(essence.get("name","UNKNOWN")),382,25,c)
-    _center(str(essence.get("rarity","UNCLASSIFIED"))+"  •  ATTRIBUTE: "+str(essence.get("attribute","—")),410,12,Color("#b7d5f5"))
-    _center("RARITY WEIGHTS ARE ORIGINAL GAME DESIGN, NOT BOOK CANON",462,10,Color("#819bb5"))
+    var pulse := 1.0 + sin(Time.get_ticks_msec() * 0.003) * 0.07
+    for i in range(3):
+        var radius := 145.0 - i * 32.0
+        draw_arc(Vector2(480,190),radius,0.0,TAU,72,Color(c,0.12 + i * 0.07),1.5)
+    # Floating essence motes orbit the awakening sigil.
+    for i in range(18):
+        var angle := float(i) * TAU / 18.0 + Time.get_ticks_msec() * 0.00025
+        var radius := 62.0 + float(i % 3) * 13.0
+        draw_circle(Vector2(480,190) + Vector2(cos(angle),sin(angle)) * radius,2.0,c)
+    # A distinct geometric crystal/sigil, tinted by the acquired essence.
+    var center := Vector2(480,190)
+    var points := PackedVector2Array()
+    for i in range(8):
+        var angle := -PI/2.0 + float(i) * TAU / 8.0
+        var radius := (54.0 if i % 2 == 0 else 39.0) * pulse
+        points.append(center + Vector2(cos(angle),sin(angle)) * radius)
+    draw_colored_polygon(points,c.darkened(0.55))
+    draw_polyline(points + PackedVector2Array([points[0]]),c,2.0,true)
+    draw_circle(center,17.0 * pulse,c)
+    draw_circle(center,7.0,Color.WHITE)
+    draw_rect(Rect2(135,285,690,155),Color(0.02,0.08,0.16,0.96))
+    draw_rect(Rect2(135,285,690,155),c,false,2)
+    _center("SYSTEM MESSAGE  /  BONDING COMPLETE",315,15,Color("#7fcaff"))
+    _center("YOUR FIRST ORDER ESSENCE",345,12,Color("#b6d9ff"))
+    _center(str(essence.get("name","UNKNOWN")),382,27,c)
+    _center(str(essence.get("attribute","—")),410,13,Color("#d8e8f5"))
+    _center("FIRST ORDER ESSENCE  •  AWAKENING RECORDED",462,10,Color("#819bb5"))
     _center("PRESS ENTER OR CLICK TO CONTINUE",505,12,Color("#8ac8ff"))
 
 func _draw_game() -> void:
