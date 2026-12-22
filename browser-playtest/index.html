@@ -70,7 +70,8 @@ function drawShadeStalker(x,y,death=0){
  // ember eyes. Silhouette borrows the book's eerie living-darkness mood,
  // not a named/canonical HWFWM monster.
  const f=Math.floor(animClock*5)%4,bob=death>0?Math.floor(death*9):[0,-1,0,1][f],wind=enemy.wind>0,fade=Math.max(0,1-death/.8);
- if(death>0){glow(x,y,24*(1-death/.8),'#8fcfff99');if(death>.55)return}\n rect(x-9,y+6,18,3,'#10150f');rect(x-7,y+7,14,2,'#263027');
+ if(death>0){glow(x,y,24*(1-death/.8),'#8fcfff99');if(death>.55)return}
+ rect(x-9,y+6,18,3,'#10150f');rect(x-7,y+7,14,2,'#263027');
  rect(x-8,y-3+bob,16,10,'#292b38');rect(x-10,y-1+bob,5,8,'#20232d');rect(x+5,y-1+bob,5,8,'#20232d');
  rect(x-7,y-9+bob,14,9,'#45475a');rect(x-6,y-12+bob,12,6,'#252737');
  rect(x-5,y-10+bob,10,6,'#b8b6a3');rect(x-4,y-8+bob,2,2,'#ffb36a');rect(x+2,y-8+bob,2,2,'#ffb36a');
@@ -115,9 +116,9 @@ function render(){
  // debris, cracks and street markings
  for(let i=0;i<80;i++){let wx=(i*113+37)%(MW*T),wy=(i*71+93)%(MH*T);let sx=wx-cam.x,sy=wy-cam.y;if(sx>0&&sy>0&&sx<W&&sy<H&&tile(Math.floor(wx/T),Math.floor(wy/T))===2)px(sx,sy,i%2?'#82705a':'#39372f')}
  // draw props behind and in front of actors by y sorting
- let items=decor.slice();items.push({type:'player',x:player.x,y:player.y});if(!enemy.dead)if(!enemy.dead||enemy.deathAge<.8)items.push({type:'enemy',x:enemy.x,y:enemy.y});
+ let items=decor.slice();items.push({type:'player',x:player.x,y:player.y});if(!enemy.dead||enemy.deathAge<.8)items.push({type:'enemy',x:enemy.x,y:enemy.y});
  items.sort((a,b)=>a.y-b.y);for(let d of items){if(d.type==='player')spritePerson(d.x-cam.x,d.y-cam.y,'#3c86c5','#4b342b',player.dir,true);else if(d.type==='enemy'){drawShadeStalker(d.x-cam.x,d.y-cam.y,enemy.dead?enemy.deathAge:0)}else drawDecor(d)}
- if(swing>0){ctx.strokeStyle='#fff0b0';ctx.lineWidth=2;ctx.beginPath();ctx.arc(player.x-cam.x,player.y-cam.y,19,-.9,.9);ctx.stroke()}
+ if(swing>0){ctx.strokeStyle='#fff0b0';ctx.lineWidth=2;let px0=player.x-cam.x,py0=player.y-cam.y,a=player.dir==='up'?-Math.PI/2:player.dir==='down'?Math.PI/2:player.dir==='left'?Math.PI:0;ctx.beginPath();ctx.arc(px0,py0,19,a-.75,a+.75);ctx.stroke()}
  // hotbar HUD and health bars are HTML; light vignette keeps the warm cave-like focus
  let vg=ctx.createRadialGradient(W/2,H/2,45,W/2,H/2,190);vg.addColorStop(0,'#00000000');vg.addColorStop(1,'#030704a8');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
  glow(player.x-cam.x,player.y-cam.y,38,'#ffb94b30');
