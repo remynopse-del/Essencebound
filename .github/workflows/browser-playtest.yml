@@ -1,0 +1,31 @@
+name: Browser playtest smoke test
+on:
+  push:
+    branches: [playtest/ember-street-04]
+  pull_request:
+    branches: [playtest/ember-street-04]
+  workflow_dispatch:
+jobs:
+  start-menu-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save @playwright/test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Serve browser playtest
+        run: python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/ember-http.log 2>&1 &
+      - name: Run startup test
+        run: npx playwright test browser-playtest/tests/start.spec.js --reporter=list
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ember-street-playwright-report
+          path: test-results/
+          if-no-files-found: ignore
