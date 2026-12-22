@@ -13,7 +13,7 @@ test('Start Game closes the menu exactly once and begins the terminal intro', as
   await start.click();
   await expect(panel).toBeHidden();
   await expect(page.locator('#state')).toHaveText('INTERFACE INITIALISING');
-  await expect(start).toBeDisabled();
+  await expect(page.locator('#start').evaluate(el => el.disabled)).resolves.toBe(true);
   await expect(page.locator('#game')).toBeVisible();
 
   // A second activation must not restart or corrupt the intro.
@@ -31,8 +31,10 @@ test('Terminal intro reaches the Essence reveal and Enter enters the game', asyn
 
   await expect(page.locator('#state')).toHaveText('ESSENCE AWAKENING', { timeout: 12000 });
   await expect(page.locator('#status')).toBeVisible();
-  await page.waitForTimeout(2400);
-  await page.keyboard.press('Enter');
+  await expect(page.locator('#state')).toHaveText('ESSENCE READY', { timeout: 4000 });
+  await page.keyboard.down('Enter');
+  await page.waitForTimeout(80);
+  await page.keyboard.up('Enter');
   await expect(page.locator('#state')).toHaveText('WORLD ACTIVE', { timeout: 3000 });
   await expect(page.locator('#status')).toContainText('ESSENCE');
   expect(pageErrors, 'Browser JavaScript errors').toEqual([]);
