@@ -43,7 +43,7 @@ function drawTile(id,sx,sy,tx,ty){
 function spritePerson(x,y,shirt,hair,dir=0,torch=false){
  // Original adventurer sprite: readable hood/hair silhouette, layered tunic,
  // belt, bracers, boots and a four-beat walk cycle at native pixel scale.
- const moving=Math.hypot(player.dx||0,player.dy||0)>.02,frame=moving?Math.floor(animClock*9)%4:0;
+ const moving=!!player.moving,frame=moving?Math.floor(animClock*9)%4:0;
  const bob=moving?[0,-1,0,1][frame]:Math.round(Math.sin(animClock*2)*.4);
  const step=moving?[-1,0,1,0][frame]:0, dodgePose=dodge>0;
  rect(x-7,y+6,14,3,'#101a14');rect(x-5,y+7,10,2,'#26382b');
@@ -200,7 +200,7 @@ function update(dt){
  if(keys.enter&&timer>2.2){keys.enter=false;mode='game';say(e.name+' Essence bonded. The System has recorded your awakening.')}
  return}
  if(mode==='game'){
- let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),l=Math.hypot(dx,dy)||1;if(dx||dy){player.dx=dx/l;player.dy=dy/l;player.x+=player.dx*70*dt;player.y+=player.dy*70*dt}
+ let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),l=Math.hypot(dx,dy)||1;player.moving=!!(dx||dy);if(dx||dy){player.dx=dx/l;player.dy=dy/l;player.x+=player.dx*70*dt;player.y+=player.dy*70*dt}
  player.x=Math.max(20,Math.min(MW*T-20,player.x));player.y=Math.max(20,Math.min(MH*T-20,player.y));player.st=Math.min(100,player.st+13*dt);
  if(keys.shift&&dodge<=0&&player.st>=22){dodge=.23;player.st-=22;player.x+=player.dx*28;player.y+=player.dy*28;keys.shift=false}
  if(dodge>0)dodge-=dt;if(keys[' ']&&swing<=0){swing=.3;keys[' ']=false;if(!enemy.dead&&Math.hypot(player.x-enemy.x,player.y-enemy.y)<45){enemy.hp-=25;say('Your strike catches the creature.')}}if(swing>0)swing-=dt;
