@@ -48,6 +48,28 @@ Only bring in code/assets after checking compatibility and each repository's lic
 | `emberglass` | Optional reference for procedural world building, lighting, foliage, props and pixel characters; it is Godot 4.6 .NET/3D HD-2D and is not a drop-in 2D project. |
 | `PROJECT-SYSTEM` | Separate research/simulation system. Keep it separate from the Godot game and integrate only through a documented interface. |
 
+## Latest browser visual pass — December 2026
+
+The browser-native street scene now has an additional original-art pass:
+- Layered house façades with shingled roof rows, chimneys, timber siding, recessed doors and warm lit windows.
+- Garden fence runs and individual path stones linking the lots toward the pavement.
+- More dimensional bushes, flowers and parked cars.
+- Existing nearest-neighbour 320×200 pixel canvas, street tile texture, camera follow, combat and mobile touch controls remain in place.
+
+This is still a procedural prototype, not a finished hand-authored atlas or a frame-by-frame reconstruction of Core Keeper. The browser source is updated on `playtest/ember-street-04`. The browser preview host may show a one-time third-party-content confirmation before serving the page.
+
+## Visual acceptance checklist
+
+Before calling the style pass complete, compare actual screenshots side by side with the uploaded video:
+1. Pixel density and silhouette readability at the same display scale.
+2. Tile palette, material texture, edge treatment and shadow depth.
+3. Character scale, directional facing, walk cycle and idle cadence.
+4. Layered prop occlusion and consistent ground contact.
+5. Warm local light pools, cool anomaly bloom and restrained vignette.
+6. Scene composition and camera framing.
+
+Do not claim a match based only on code review. Capture and compare rendered frames, then iterate on the largest visible differences first.
+
 ## Provenance and status
 
 - `videoplayback.mp4`: user-supplied visual reference.
