@@ -6,7 +6,7 @@
 <script>
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
-const W=320,H=200,T=16,MW=100,MH=70;let world=[],decor=[],keys={},mode='menu',timer=0,last=0,essence='',logs=[],swing=0,dodge=0,loot=false,animClock=0,enemy={x:870,y:490,hp:80,max:80,wind:0,dead:false},player={x:780,y:530,hp:100,st:100,dx:0,dy:-1,dir:'down',moving:false},cam={x:0,y:0};
+const W=320,H=200,T=16,MW=100,MH=70;let world=[],decor=[],keys={},mode='menu',timer=0,last=0,essence='',logs=[],swing=0,dodge=0,loot=false,animClock=0,enemy={x:870,y:490,hp:80,max:80,wind:0,dead:false,deathAge:0},player={x:780,y:530,hp:100,st:100,dx:0,dy:-1,dir:'down',moving:false,hitTimer:0},cam={x:0,y:0};
 const $=id=>document.getElementById(id),rand=(a,b)=>{let v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)},pick=a=>a[Math.floor(Math.random()*a.length)];
 function say(s){logs.unshift(s);logs=logs.slice(0,2);$('message').innerHTML=logs.join('<br>')}
 function tile(x,y,v){if(x<0||y<0||x>=MW||y>=MH)return 0;return world[y][x]}
@@ -46,7 +46,7 @@ function spritePerson(x,y,shirt,hair,dir=0,torch=false){
  const moving=!!player.moving,frame=moving?Math.floor(animClock*9)%4:0,face=player.dir||'down';
  const bob=moving?[0,-1,0,1][frame]:Math.round(Math.sin(animClock*2)*.4);
  const step=moving?[-1,0,1,0][frame]:0, dodgePose=dodge>0;
- rect(x-7,y+6,14,3,'#101a14');rect(x-5,y+7,10,2,'#26382b');
+ if(player.hitTimer>0&&Math.floor(animClock*24)%2===0)shirt='#fff1e8';\n if(dodgePose){rect(x-8,y+4,16,3,'#101a14');rect(x-5,y-2,10,7,shirt);rect(x-4,y-7,8,5,hair);rect(x-6,y+2,12,3,'#d8f8ff');return}\n rect(x-7,y+6,14,3,'#101a14');rect(x-5,y+7,10,2,'#26382b');
  // rear leg and boots
  rect(x-4+step,y+1+bob,3,6,'#344052');rect(x-5+step,y+6+bob,4,2,'#292a32');
  rect(x+1-step,y+1-bob,3,6,'#344052');rect(x+1-step,y+6-bob,4,2,'#292a32');
@@ -61,16 +61,16 @@ function spritePerson(x,y,shirt,hair,dir=0,torch=false){
  if(face==='up'){rect(x-5,y-14+bob,10,7,hair);px(x-2,y-9+bob,'#d6a77f')}else if(face==='left'){rect(x-5,y-13+bob,4,7,hair);px(x-3,y-9+bob,'#29232a')}else if(face==='right'){rect(x+1,y-13+bob,4,7,hair);px(x+3,y-9+bob,'#29232a')}else{px(x+(face==='right'?2:-2),y-10+bob,'#29232a');px(x+(face==='right'?1:-1),y-8+bob,'#f0c49a')}
  // belt pouch and forearm/bracer
  rect(x+4,y-1+bob,3,4,'#79553a');rect(x-7,y-3+bob,2,5,'#b68a54');
- if(swing>0){rect(x+5,y-7+bob,3,8,'#d7dce0');rect(x+7,y-10+bob,2,5,'#f3e6c4')}
+ if(swing>0){let sx=face==='left'?-1:face==='right'?1:0,sy=face==='up'?-1:face==='down'?1:0;rect(x+sx*7-1,y+sy*7-5+bob,3,9,'#d7dce0');rect(x+sx*9-1,y+sy*9-7+bob,2,5,'#f3e6c4')}
  if(dodgePose){rect(x-7,y-4,14,3,'#d8f8ff')}
  if(torch){rect(x+7,y-8,2,6,'#79532c');px(x+7,y-10,'#ffda61');px(x+6,y-11,'#ff8b35')}
 }
-function drawShadeStalker(x,y){
+function drawShadeStalker(x,y,death=0){
  // Original street-born shade: ragged mantle, hunched body, pale mask and
  // ember eyes. Silhouette borrows the book's eerie living-darkness mood,
  // not a named/canonical HWFWM monster.
- const f=Math.floor(animClock*5)%4,bob=[0,-1,0,1][f],wind=enemy.wind>0;
- rect(x-9,y+6,18,3,'#10150f');rect(x-7,y+7,14,2,'#263027');
+ const f=Math.floor(animClock*5)%4,bob=death>0?Math.floor(death*9):[0,-1,0,1][f],wind=enemy.wind>0,fade=Math.max(0,1-death/.8);
+ if(death>0){glow(x,y,24*(1-death/.8),'#8fcfff99');if(death>.55)return}\n rect(x-9,y+6,18,3,'#10150f');rect(x-7,y+7,14,2,'#263027');
  rect(x-8,y-3+bob,16,10,'#292b38');rect(x-10,y-1+bob,5,8,'#20232d');rect(x+5,y-1+bob,5,8,'#20232d');
  rect(x-7,y-9+bob,14,9,'#45475a');rect(x-6,y-12+bob,12,6,'#252737');
  rect(x-5,y-10+bob,10,6,'#b8b6a3');rect(x-4,y-8+bob,2,2,'#ffb36a');rect(x+2,y-8+bob,2,2,'#ffb36a');
@@ -115,8 +115,8 @@ function render(){
  // debris, cracks and street markings
  for(let i=0;i<80;i++){let wx=(i*113+37)%(MW*T),wy=(i*71+93)%(MH*T);let sx=wx-cam.x,sy=wy-cam.y;if(sx>0&&sy>0&&sx<W&&sy<H&&tile(Math.floor(wx/T),Math.floor(wy/T))===2)px(sx,sy,i%2?'#82705a':'#39372f')}
  // draw props behind and in front of actors by y sorting
- let items=decor.slice();items.push({type:'player',x:player.x,y:player.y});if(!enemy.dead)items.push({type:'enemy',x:enemy.x,y:enemy.y});
- items.sort((a,b)=>a.y-b.y);for(let d of items){if(d.type==='player')spritePerson(d.x-cam.x,d.y-cam.y,'#3c86c5','#4b342b',player.dir,true);else if(d.type==='enemy'){drawShadeStalker(d.x-cam.x,d.y-cam.y)}else drawDecor(d)}
+ let items=decor.slice();items.push({type:'player',x:player.x,y:player.y});if(!enemy.dead)if(!enemy.dead||enemy.deathAge<.8)items.push({type:'enemy',x:enemy.x,y:enemy.y});
+ items.sort((a,b)=>a.y-b.y);for(let d of items){if(d.type==='player')spritePerson(d.x-cam.x,d.y-cam.y,'#3c86c5','#4b342b',player.dir,true);else if(d.type==='enemy'){drawShadeStalker(d.x-cam.x,d.y-cam.y,enemy.dead?enemy.deathAge:0)}else drawDecor(d)}
  if(swing>0){ctx.strokeStyle='#fff0b0';ctx.lineWidth=2;ctx.beginPath();ctx.arc(player.x-cam.x,player.y-cam.y,19,-.9,.9);ctx.stroke()}
  // hotbar HUD and health bars are HTML; light vignette keeps the warm cave-like focus
  let vg=ctx.createRadialGradient(W/2,H/2,45,W/2,H/2,190);vg.addColorStop(0,'#00000000');vg.addColorStop(1,'#030704a8');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
@@ -203,9 +203,9 @@ function update(dt){
  let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),l=Math.hypot(dx,dy)||1;player.moving=!!(dx||dy);if(dx||dy){player.dx=dx/l;player.dy=dy/l;if(Math.abs(dx)>Math.abs(dy))player.dir=dx>0?'right':'left';else player.dir=dy>0?'down':'up';player.x+=player.dx*70*dt;player.y+=player.dy*70*dt}
  player.x=Math.max(20,Math.min(MW*T-20,player.x));player.y=Math.max(20,Math.min(MH*T-20,player.y));player.st=Math.min(100,player.st+13*dt);
  if(keys.shift&&dodge<=0&&player.st>=22){dodge=.23;player.st-=22;player.x+=player.dx*28;player.y+=player.dy*28;keys.shift=false}
- if(dodge>0)dodge-=dt;if(keys[' ']&&swing<=0){swing=.3;keys[' ']=false;if(!enemy.dead&&Math.hypot(player.x-enemy.x,player.y-enemy.y)<45){enemy.hp-=25;say('Your strike catches the creature.')}}if(swing>0)swing-=dt;
- if(enemy.hp<=0&&!enemy.dead){enemy.dead=true;say('The creature dissolves into smoke. A core remains.')}
- if(!enemy.dead){let d=Math.hypot(player.x-enemy.x,player.y-enemy.y);if(d<125){if(enemy.wind<=0)enemy.wind=.8;else{enemy.wind-=dt;if(enemy.wind<=0&&d<28&&dodge<=0){player.hp-=16;say('The creature strikes. Dodge its next wind-up.');enemy.wind=.65}}}}
+ if(dodge>0)dodge-=dt;if(player.hitTimer>0)player.hitTimer-=dt;if(keys[' ']&&swing<=0){swing=.34;keys[' ']=false;let ax=player.x+(player.dir==='left'?-22:player.dir==='right'?22:0),ay=player.y+(player.dir==='up'?-22:player.dir==='down'?22:0);if(!enemy.dead&&Math.hypot(ax-enemy.x,ay-enemy.y)<38){enemy.hp-=25;say('Your committed strike catches the creature.')}}if(swing>0)swing-=dt;
+ if(enemy.hp<=0&&!enemy.dead){enemy.dead=true;enemy.deathAge=0;say('The creature unravels into smoke. A core remains.')}if(enemy.dead&&enemy.deathAge<.8)enemy.deathAge+=dt;
+ if(!enemy.dead){let d=Math.hypot(player.x-enemy.x,player.y-enemy.y);if(d<125){if(enemy.wind<=0)enemy.wind=.8;else{enemy.wind-=dt;if(enemy.wind<=0&&d<28&&dodge<=0){player.hp-=16;player.hitTimer=.28;say('The creature strikes. Dodge its next wind-up.');enemy.wind=.65}}}}
  if(keys.e&&enemy.dead&&!loot&&Math.hypot(player.x-enemy.x,player.y-enemy.y)<65){loot=true;keys.e=false;say('Lesser monster core collected.')}
  if(player.hp<=0){mode='dead';say('You have fallen. Press R to awaken again.')}
  cam.x+=(player.x-W/2-cam.x)*Math.min(1,dt*7);cam.y+=(player.y-H/2-cam.y)*Math.min(1,dt*7);cam.x=Math.max(0,Math.min(MW*T-W,cam.x));cam.y=Math.max(0,Math.min(MH*T-H,cam.y));render();
@@ -213,7 +213,7 @@ function update(dt){
  }
  if(mode==='dead'){render();rect(58,70,204,55,'#130b0b');ctx.strokeStyle='#c35a46';ctx.strokeRect(58,70,204,55);ctx.fillStyle='#ff9b7e';ctx.font='bold 12px monospace';ctx.fillText('YOU HAVE FALLEN',92,93);ctx.font='8px monospace';ctx.fillText('PRESS R TO RETRY',107,110);if(keys.r){keys.r=false;reset()}}
 }
-function reset(){player={x:780,y:530,hp:100,st:100,dx:0,dy:-1};enemy={x:870,y:490,hp:80,max:80,wind:0,dead:false};loot=false;logs=[];mode='game';say('You return to the street. The glow remains.')}
+function reset(){player={x:780,y:530,hp:100,st:100,dx:0,dy:-1,dir:'down',moving:false,hitTimer:0};enemy={x:870,y:490,hp:80,max:80,wind:0,dead:false,deathAge:0};loot=false;logs=[];mode='game';say('You return to the street. The glow remains.')}
 function frame(ts){let dt=Math.min(.04,(ts-last)/1000||0);last=ts;if(mode==='intro'){$('state').textContent='INTERFACE INITIALISING';update(dt)}else{if(mode==='game')$('state').textContent='WORLD ACTIVE';if(mode==='reveal')$('state').textContent='ESSENCE AWAKENING';if(mode==='dead')$('state').textContent='PLAYER DOWN';if(mode==='game'||mode==='reveal'||mode==='dead'){$('status').hidden=false;$('tips').hidden=false;$('hotbar').hidden=false}update(dt)}requestAnimationFrame(frame)}
 function start(){$('panel').hidden=true;$('panel').style.display='none';mode='intro';timer=0;$('status').hidden=true;$('tips').hidden=true;$('hotbar').hidden=true;$('message').textContent='';}
 $('start').onclick=start;
