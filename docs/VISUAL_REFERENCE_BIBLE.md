@@ -161,3 +161,11 @@ The geometry is still procedural prototype art, intended to be replaced with pol
 - The shade-stalker remains visible briefly as it unravels into a cyan-lit residue effect instead of disappearing on the exact hit that defeats it.
 - The combat changes preserve the existing wind-up telegraph and stamina cost. They are prototype animation beats, not a completed combat animation atlas.
 - A live browser click-through was attempted for QA, but the external browser automation wallet had insufficient funds, so no runtime result is claimed. Source inspection confirms the updated functions and transitions are committed.
+
+
+## Startup repair and directional animation pass — December 2026
+
+- A follow-up inspection found malformed literal backslash-n sequences inside the browser JavaScript, introduced during a previous source edit. Those sequences made the script fail to parse, so the Start Game handler never ran. Replaced the malformed sequences with real line breaks.
+- Rebound Start Game with an explicit click listener and guarded the transition so it only runs from the menu state. The handler hides the overlay, resets the intro timer and updates the interface status.
+- Added eight-direction movement facing (cardinal plus diagonals). Attack targeting and the visual attack arc now use the same facing vector, so diagonal strikes point toward the diagonal being faced.
+- The browser source has been committed, but live browser execution remains unverified because the TinyFish automation wallet has a negative balance. Do not mark the start-menu issue runtime-verified until a click-through succeeds.
