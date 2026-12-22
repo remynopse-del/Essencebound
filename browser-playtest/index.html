@@ -27,7 +27,9 @@ function buildWorld(){
  for(let i=0;i<220;i++){let x=4+Math.floor(rand(i,8)*90),y=4+Math.floor(rand(i,9)*60);if((y<24||y>44)&&tile(x,y)===0)decor.push({type:pick(['tree','tree','bush','bush','flower','flower','stone']),x:x*T+8,y:y*T+8,scale:rand(i,10)})}
  for(let x=5;x<96;x+=11){decor.push({type:'lamp',x:x*T+8,y:24*T+8});decor.push({type:'lamp',x:x*T+8,y:44*T+8})}
  for(let x of [13,34,56,78]){decor.push({type:'car',x:x*T+8,y:31*T+8});decor.push({type:'mail',x:(x+5)*T,y:24*T})}
- decor.push({type:'core',x:63*T,y:34*T});\n // Fractured asphalt, creeping roots and luminous grass mark the breach.\n for(let i=0;i<24;i++){let x=60+Math.floor(rand(i,41)*8),y=29+Math.floor(rand(i,42)*10);decor.push({type:i%3===0?'flower':'stone',x:x*T+8,y:y*T+8,scale:rand(i,43)})}
+ decor.push({type:'core',x:63*T,y:34*T});
+ // Fractured asphalt, creeping roots and luminous grass mark the breach.
+ for(let i=0;i<24;i++){let x=60+Math.floor(rand(i,41)*8),y=29+Math.floor(rand(i,42)*10);decor.push({type:i%3===0?'flower':'stone',x:x*T+8,y:y*T+8,scale:rand(i,43)})}
 }
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function px(x,y,c){rect(x,y,1,1,c)}
@@ -46,7 +48,9 @@ function spritePerson(x,y,shirt,hair,dir=0,torch=false){
  const moving=!!player.moving,frame=moving?Math.floor(animClock*9)%4:0,face=player.dir||'down';
  const bob=moving?[0,-1,0,1][frame]:Math.round(Math.sin(animClock*2)*.4);
  const step=moving?[-1,0,1,0][frame]:0, dodgePose=dodge>0;
- if(player.hitTimer>0&&Math.floor(animClock*24)%2===0)shirt='#fff1e8';\n if(dodgePose){rect(x-8,y+4,16,3,'#101a14');rect(x-5,y-2,10,7,shirt);rect(x-4,y-7,8,5,hair);rect(x-6,y+2,12,3,'#d8f8ff');return}\n rect(x-7,y+6,14,3,'#101a14');rect(x-5,y+7,10,2,'#26382b');
+ if(player.hitTimer>0&&Math.floor(animClock*24)%2===0)shirt='#fff1e8';
+ if(dodgePose){rect(x-8,y+4,16,3,'#101a14');rect(x-5,y-2,10,7,shirt);rect(x-4,y-7,8,5,hair);rect(x-6,y+2,12,3,'#d8f8ff');return}
+ rect(x-7,y+6,14,3,'#101a14');rect(x-5,y+7,10,2,'#26382b');
  // rear leg and boots
  rect(x-4+step,y+1+bob,3,6,'#344052');rect(x-5+step,y+6+bob,4,2,'#292a32');
  rect(x+1-step,y+1-bob,3,6,'#344052');rect(x+1-step,y+6-bob,4,2,'#292a32');
