@@ -20,6 +20,7 @@ const ESSENCES := [
 ]
 var state := "menu"
 var intro_time := 0.0
+var reveal_time := 0.0
 var intro_phase := 0
 var essence: Dictionary = {}
 var player := Vector2(480, 330)
@@ -55,7 +56,12 @@ func _process(delta: float) -> void:
             intro_phase = 2
         else:
             state = "reveal"
+            reveal_time = 0.0
             essence = _roll_essence()
+        queue_redraw()
+        return
+    if state == "reveal":
+        reveal_time += delta
         queue_redraw()
         return
     if state != "game":
@@ -143,7 +149,7 @@ func _input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo:
         if state == "menu" and event.keycode in [KEY_ENTER, KEY_SPACE]:
             _start_intro()
-        elif state == "reveal" and event.keycode in [KEY_ENTER, KEY_SPACE]:
+        elif state == "reveal" and reveal_time > 2.2 and event.keycode in [KEY_ENTER, KEY_SPACE]:
             state = "game"
             message = "Essence bonded. Something has noticed you."
             message_time = 3.0
@@ -153,7 +159,7 @@ func _input(event: InputEvent) -> void:
 func _click() -> void:
     if state == "menu":
         _start_intro()
-    elif state == "reveal":
+    elif state == "reveal" and reveal_time > 2.2:
         state = "game"
         message = "Essence bonded. Something has noticed you."
         message_time = 3.0
@@ -244,14 +250,16 @@ func _glyph_line(row: int, tick: int) -> String:
 func _draw_reveal() -> void:
     draw_rect(Rect2(0,0,W,H),Color("#02050b"))
     var c: Color = essence.get("color",Color.WHITE)
-    var pulse := 1.0 + sin(Time.get_ticks_msec() * 0.003) * 0.07
+    var materialise := clampf(reveal_time / 2.2,0.0,1.0)
+    var ease := 1.0 - pow(1.0 - materialise,3.0)
+    var pulse := (1.0 + sin(Time.get_ticks_msec() * 0.003) * 0.07) * ease
     for i in range(3):
         var radius := 145.0 - i * 32.0
         draw_arc(Vector2(480,190),radius,0.0,TAU,72,Color(c,0.12 + i * 0.07),1.5)
     # Floating essence motes orbit the awakening sigil.
     for i in range(18):
         var angle := float(i) * TAU / 18.0 + Time.get_ticks_msec() * 0.00025
-        var radius := 62.0 + float(i % 3) * 13.0
+        var radius := (62.0 + float(i % 3) * 13.0) * maxf(ease,0.08)
         draw_circle(Vector2(480,190) + Vector2(cos(angle),sin(angle)) * radius,2.0,c)
     # The Essence condenses into a suspended, faceted crystal.
     var center := Vector2(480,190)
@@ -279,7 +287,7 @@ func _draw_reveal() -> void:
     _center(str(essence.get("name","UNKNOWN")),382,27,c)
     _center(str(essence.get("attribute","—")),410,13,Color("#d8e8f5"))
     _center("FIRST ORDER ESSENCE  •  CRYSTALLISED / BONDED",462,10,Color("#819bb5"))
-    _center("PRESS ENTER OR CLICK TO CONTINUE",505,12,Color("#8ac8ff"))
+    _center("PRESS ENTER OR CLICK TO CONTINUE" if reveal_time > 2.2 else "ESSENCE COALESCING...",505,12,Color("#8ac8ff"))
 
 func _draw_game() -> void:
     draw_rect(Rect2(0,0,W,H),Color("#17231d"))
