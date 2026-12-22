@@ -24,6 +24,7 @@ var stamina := 100.0
 var health := 100.0
 var attack_time := 0.0
 var dodge_time := 0.0
+var shift_was_down := false
 var attack_cooldown := 0.0
 var enemy_pos := Vector2(690, 330)
 var enemy_hp := 60.0
@@ -75,9 +76,11 @@ func _update_game(delta: float) -> void:
         move = move.normalized()
     if move.length() > 0.05:
         facing = move.normalized()
-    if Input.is_action_just_pressed("dodge") and stamina >= 28.0 and dodge_time <= 0.0:
+    var shift_down := Input.is_key_pressed(KEY_SHIFT)
+    if shift_down and not shift_was_down and stamina >= 28.0 and dodge_time <= 0.0:
         stamina -= 28.0
         dodge_time = 0.22
+    shift_was_down = shift_down
     if dodge_time > 0.0:
         player += facing * 440.0 * delta
     else:
@@ -272,7 +275,7 @@ func _draw_game() -> void:
     for i in range(18):
         var px := float((i*137+31)%930+15)
         var py := float((i*71+27)%400+75)
-        draw_ellipse(Vector2(px,py),Vector2(4,2),Color("#9b8d63",0.55))
+        draw_circle(Vector2(px,py),2.5,Color("#9b8d63",0.55))
     # corrupted crystal patch
     for i in range(7):
         var q := Vector2(840+i*9,205+(i%2)*8)
