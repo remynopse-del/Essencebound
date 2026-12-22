@@ -70,6 +70,28 @@ Before calling the style pass complete, compare actual screenshots side by side 
 
 Do not claim a match based only on code review. Capture and compare rendered frames, then iterate on the largest visible differences first.
 
+## Essence-awakening cutscene visual direction
+
+The browser and Godot playtests now use the ten First Order Essence names supplied in the research brief:
+Aqua, Pyros, Anemos, Terra, Metallum, Viriditas, Rubedo, Albedo, Nigredo and Citrinitas.
+
+The awakening sequence is staged as:
+1. Green terminal boot output and player/world diagnostics.
+2. Increasing code density and speed as readable English fragments give way to unfamiliar glyph-like strings.
+3. A brief blackout.
+4. A bright point of light expands into the awakening.
+5. The selected First Order Essence appears as a colour-coded geometric sigil with orbiting motes.
+6. A blue System message names the Essence and displays its thematic descriptor.
+
+The browser implementation has a distinct original motif for each of the ten entries. Godot has the matching ten-entry pool and an animated geometric crystal reveal. The current selection is random and equally weighted in this prototype; that is a temporary gameplay decision, not a claim about canonical acquisition odds.
+
+Canon and implementation boundaries:
+- The ten names are treated as the supplied First Order list.
+- Descriptors are concise visual/gameplay interpretations of the supplied research brief.
+- Pneuma, Fulgor, Blood Essence and Bonefire are not included in the random First Order pool. They are retained as separate precursor/derived/extreme-expression concepts for later research and implementation.
+- Solar, Lunar, Balanced, Mercurial, Extreme, Admixture and Character are variation axes or states, not additional entries in the ten-name First Order pool.
+- No unsupported combination catalogue, rarity odds, or canon ability list is asserted.
+
 ## Provenance and status
 
 - `videoplayback.mp4`: user-supplied visual reference.
