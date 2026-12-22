@@ -37,6 +37,7 @@ var enemy_state := "approach"
 var enemy_windup := 0.0
 var enemy_cooldown := 1.0
 var hit_flash := 0.0
+var animation_time := 0.0
 var message := "A presence stirs in the street."
 var message_time := 3.0
 var rng := RandomNumberGenerator.new()
@@ -71,6 +72,7 @@ func _process(delta: float) -> void:
     queue_redraw()
 
 func _update_game(delta: float) -> void:
+    animation_time += delta
     attack_time = maxf(0.0, attack_time - delta)
     dodge_time = maxf(0.0, dodge_time - delta)
     attack_cooldown = maxf(0.0, attack_cooldown - delta)
@@ -320,22 +322,13 @@ func _draw_game() -> void:
         if enemy_state == "windup":
             draw_circle(enemy_pos,54,Color("#ff5533",0.15))
             draw_arc(enemy_pos,48,0,TAU,36,Color("#ff6c48"),3)
-        draw_circle(enemy_pos+Vector2(0,7),15,Color("#090c0a",0.45))
-        draw_circle(enemy_pos,13,Color("#8e4aab"))
-        draw_circle(enemy_pos+Vector2(-4,-4),4,Color("#e5b4ff"))
-        draw_circle(enemy_pos+Vector2(4,-4),4,Color("#e5b4ff"))
+        _draw_shade_stalker(enemy_pos)
         draw_rect(Rect2(enemy_pos.x-22,enemy_pos.y-30,44,5),Color("#171717"))
         draw_rect(Rect2(enemy_pos.x-22,enemy_pos.y-30,44*enemy_hp/60.0,5),Color("#d75b62"))
     else:
         draw_circle(enemy_pos,14,Color("#8e4aab",0.35))
     # player
-    var pc := Color("#8fe5d4") if dodge_time <= 0.0 else Color("#d5ffff")
-    if hit_flash > 0.0:
-        pc = Color("#ff5d5d")
-    draw_circle(player+Vector2(0,8),13,Color("#080b09",0.55))
-    draw_circle(player,11,pc)
-    draw_circle(player+Vector2(-3,-3),3,Color("#f4fff9"))
-    draw_line(player,player+facing*18,Color("#e5fff5"),3)
+    _draw_player_sprite(player)
     if attack_time > 0.0:
         draw_arc(player+facing*25,35,-1.2,1.2,20,Color("#fff0b0"),5)
     # HUD
@@ -354,6 +347,51 @@ func _draw_game() -> void:
         _center(message,491,12,Color("#e0f0e6"))
     if enemy_hp <= 0.0:
         _center("CLICK NEAR THE REMAINS TO CLAIM LOOT",438,11,Color("#f2d9a2"))
+
+
+# Original pixel-silhouette sprites, designed to be replaced by authored atlas frames.
+# The shade-stalker is an original encounter, not a named HWFWM canon creature.
+func _draw_player_sprite(p: Vector2) -> void:
+    var step := int(animation_time * 9.0) % 4
+    var bob := [-1, 0, 1, 0][step] if facing.length() > 0.05 else 0
+    var cloth := Color("#8fe5d4") if dodge_time <= 0.0 else Color("#d5ffff")
+    if hit_flash > 0.0:
+        cloth = Color("#ff5d5d")
+    draw_rect(Rect2(p.x-7,p.y+7,14,3),Color("#080b09",0.6))
+    draw_rect(Rect2(p.x-5,p.y+1+bob,4,7),Color("#344052"))
+    draw_rect(Rect2(p.x+1,p.y+1-bob,4,7),Color("#344052"))
+    draw_rect(Rect2(p.x-6,p.y+6+bob,5,3),Color("#292a32"))
+    draw_rect(Rect2(p.x+1,p.y+6-bob,5,3),Color("#292a32"))
+    draw_rect(Rect2(p.x-6,p.y-7+bob,12,12),cloth)
+    draw_rect(Rect2(p.x-7,p.y-5+bob,3,7),Color("#263b4a"))
+    draw_rect(Rect2(p.x+4,p.y-5+bob,3,7),Color("#263b4a"))
+    draw_rect(Rect2(p.x-5,p.y-9+bob,10,3),Color("#bd9a58"))
+    draw_rect(Rect2(p.x-4,p.y-15+bob,8,7),Color("#d6a77f"))
+    draw_rect(Rect2(p.x-5,p.y-16+bob,10,4),Color("#302a32"))
+    draw_rect(Rect2(p.x-4,p.y-18+bob,8,3),Color("#4b342b"))
+    draw_rect(Rect2(p.x-6,p.y-12+bob,2,4),Color("#4b342b"))
+    draw_rect(Rect2(p.x+2,p.y-12+bob,2,2),Color("#29232a"))
+    draw_rect(Rect2(p.x+4,p.y-1+bob,3,4),Color("#79553a"))
+    if attack_time > 0.0:
+        draw_rect(Rect2(p.x+8,p.y-9,3,12),Color("#d7dce0"))
+        draw_rect(Rect2(p.x+10,p.y-12,2,5),Color("#f3e6c4"))
+
+func _draw_shade_stalker(p: Vector2) -> void:
+    var bob := int(sin(animation_time * 7.0) * 1.5)
+    draw_rect(Rect2(p.x-10,p.y+7,20,3),Color("#090c0a",0.55))
+    draw_rect(Rect2(p.x-8,p.y-3+bob,16,11),Color("#292b38"))
+    draw_rect(Rect2(p.x-10,p.y-1+bob,5,9),Color("#20232d"))
+    draw_rect(Rect2(p.x+5,p.y-1+bob,5,9),Color("#20232d"))
+    draw_rect(Rect2(p.x-7,p.y-10+bob,14,9),Color("#45475a"))
+    draw_rect(Rect2(p.x-6,p.y-13+bob,12,6),Color("#252737"))
+    draw_rect(Rect2(p.x-5,p.y-10+bob,10,6),Color("#b8b6a3"))
+    draw_rect(Rect2(p.x-4,p.y-8+bob,2,2),Color("#ffb36a"))
+    draw_rect(Rect2(p.x+2,p.y-8+bob,2,2),Color("#ffb36a"))
+    draw_rect(Rect2(p.x-8,p.y+5+bob,5,4),Color("#171923"))
+    draw_rect(Rect2(p.x+3,p.y+5-bob,5,4),Color("#171923"))
+    if enemy_state == "windup":
+        draw_arc(p,16,0.0,TAU,32,Color("#ff805b"),2.0)
+        draw_circle(p+Vector2(0,-18),2,Color("#ff986a"))
 
 func _house(pos: Vector2) -> void:
     draw_rect(Rect2(pos.x,pos.y,220,88),Color("#51483f"))
