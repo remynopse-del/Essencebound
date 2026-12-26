@@ -175,7 +175,7 @@ func _draw_restored_buildings(camera: Vector2) -> void:
 		{"id": "monster_research", "stage": 4, "grid": [53, 50], "source": Rect2(1692, 0, 132, 320)}
 	]
 	# Draw in depth order by logical row, not catalogue order.
-	building_defs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.grid[0]) + int(a.grid[1]) < int(b.grid[0]) + int(b.grid[1]))
+	building_defs.sort_custom(_building_depth_before)
 	for building in building_defs:
 		if restoration_stage < int(building.stage):
 			continue
@@ -185,6 +185,11 @@ func _draw_restored_buildings(camera: Vector2) -> void:
 		var draw_size := source.size * BUILDING_SCALE
 		var destination := Rect2(base - Vector2(draw_size.x * 0.5, draw_size.y), draw_size)
 		draw_texture_rect_region(building_atlas, destination, source)
+
+func _building_depth_before(a: Dictionary, b: Dictionary) -> bool:
+	var a_grid: Array = a["grid"]
+	var b_grid: Array = b["grid"]
+	return int(a_grid[0]) + int(a_grid[1]) < int(b_grid[0]) + int(b_grid[1])
 
 func _draw_points_of_interest(camera: Vector2) -> void:
 	var font := ThemeDB.fallback_font
