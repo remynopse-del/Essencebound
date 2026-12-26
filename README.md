@@ -34,14 +34,26 @@ Design and data records:
 - `docs/art/ESSENCEBOUND_COMPLETE_ASSET_INTAKE.md` (60 retrieved email attachments, four failed retrievals, two Drive links pending)
 - `docs/art/TERRA_ART_IMPORT_GUIDE.md` and `tools/import_terra_art_starter_kit.py`
 
+## Native Terra rendering scene
+
+A separate first-pass isometric Terra scene is available at `godot/scenes/terra_overworld.tscn`. It uses the 80×60 design layout and the supplied 32×32 isometric terrain atlas, with biome dressing, POI labels and keyboard/drag-touch movement. It does not replace the configured Guild Refuge startup scene.
+
+Before opening it, import the private art starter kit:
+
+```bash
+python tools/import_terra_art_starter_kit.py --archive /path/to/Essencebound_Terra_Art_Starter_Kit.zip --project-root .
+```
+
+Then open `godot/scenes/terra_overworld.tscn` from the Godot editor. This renderer is an early scene prototype, not a finished TileSet or full gameplay implementation.
+
 ## Run the native project
 
-Open `godot/project.godot` in Godot 4.7.x and run the main scene.
+Open `godot/project.godot` in Godot 4.7.x and run the configured main scene (Guild Refuge). To inspect Terra separately, open `godot/scenes/terra_overworld.tscn`.
 
 ## Current limitations
 
 - Native Godot parsing, scene import, runtime, Android touch behaviour and APK export have not yet been verified in this environment.
-- The current native map and characters are graybox drawings, not final sprite art.
+- The Guild Refuge startup map remains a graybox. The separate Terra scene uses the supplied terrain atlas but is still a first renderer with visual POI markers, no building collisions, and no full gameplay loop.
 - The first Guild Steward supply objective is a prototype and is not yet saved across sessions.
 - The browser playtest is a separate HTML implementation; it is not evidence that the native Godot project works.
 - The supplied top-down map JSON remains authoritative for source geography. Any isometric conversion must preserve and document its points of interest and resource relationships.
