@@ -1073,44 +1073,69 @@
   },
   "asset_sources": [
     {
-      "file": "isometric tileset.zip",
+      "file": "Essencebound_Guild_Refuge_Map.json and annotated PNG",
       "source": "Gmail subject R, 26 Dec 2026",
-      "use": "Primary terrain/shoreline/vegetation candidates; tile indices need validation"
+      "use": "Source geography and existing POI relationships for the prior Guild Refuge area; preserved as a reference, not replaced by Terra island."
     },
     {
       "file": "FL_Houses_Demo_v1.0.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "use": "Later settlement buildings/workshop shells; preserve licence and credits"
+      "license": "Commercial use and modification allowed; no standalone resale; credit appreciated.",
+      "use": "Approved later settlement buildings/workshop shells; not embedded in public source repo."
     },
     {
-      "file": "Small Forest Asset Pack.zip",
+      "file": "RF_Catacombs_v1.0.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "use": "Forest props only after perspective and scale check"
-    },
-    {
-      "file": "Enemy_Animations_Set.zip",
-      "source": "Gmail subject R, 26 Dec 2026",
-      "use": "Skeleton/vampire dungeon animation candidates; not imported"
-    },
-    {
-      "file": "Dungeon Gathering Free Version.rar",
-      "source": "Gmail subject R, 26 Dec 2026",
-      "use": "Dungeon art candidate; archive not inspected"
+      "license": "Public licence; commercial use/edit allowed; no resale of pack; credit optional.",
+      "use": "Approved dungeon/interior prop candidates; separate compatible scene."
     },
     {
       "file": "basic caves and dungeons 32x32 standard - v1.0.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "use": "Dungeon tile candidate; inspect archive/licence"
+      "license": "Commercial use/edit allowed; no redistribution; creator requests credit.",
+      "use": "Approved separate 32px top-down dungeon tile candidate; not for isometric overworld."
+    },
+    {
+      "file": "isometric tileset.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "license": "No embedded licence file found.",
+      "use": "Visual direction reviewed; hold from actual integration pending source licence."
+    },
+    {
+      "file": "Small Forest Asset Pack.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "license": "No embedded licence file found.",
+      "use": "Top-down scale/perspective mismatch; hold pending licence and scene fit."
+    },
+    {
+      "file": "Enemy_Animations_Set.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "license": "No embedded licence file found.",
+      "use": "Skeleton/vampire animation candidates; hold pending licence."
     },
     {
       "file": "2D Pixel Dungeon Asset Pack v2.0.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "use": "Top-down dungeon/interior assets; keep separate from isometric overworld"
+      "license": "No embedded licence file found.",
+      "use": "Reserve for separate top-down dungeon experiment; hold pending licence."
+    },
+    {
+      "file": "Dungeon Gathering Free Version.rar",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "license": "Not verified; archive not inspected.",
+      "use": "Hold."
     },
     {
       "file": "Pixel_16_interiors_v2_free.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "use": "16px interior props; matching-scale interiors only"
+      "license": "Not verified in this pass.",
+      "use": "Hold pending licence and scale review."
+    },
+    {
+      "file": "Lords Of Pain - Old School Isometric Assets.zip and dungeon-pack-free_version.zip",
+      "source": "Drive links in newest Gmail subject R",
+      "license": "Not inspected; no connected Drive file action available.",
+      "use": "Not downloaded or used."
     }
   ],
   "source_policy": {
