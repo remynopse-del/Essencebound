@@ -25,7 +25,7 @@ function showStewardDialogue(){
  document.getElementById('ptitle').textContent='Guild Steward';
  document.getElementById('ptext').textContent=stewardTaskCompleted?'“Thank you for delivering the supplies. The infirmary can begin preparing for the next arrivals.”':stewardTaskReady?'“You have the supplies. Thank you for bringing them back to the Guild.”':'“We have walls, a roof and enough hands to keep the refuge running. Beyond the East Gate, the forest is still unknown.”';
  const options=[['Ask about the refuge','refuge'],['Ask about the forest','forest'],['Accept a supply request','task'],['End conversation','leave']];
- for(const [label,id] of options){const b=document.createElement('button');b.textContent=label;b.onclick=()=>chooseSteward(id,b);choices.appendChild(b)}
+ for(const [label,id] of options){const b=document.createElement('button');b.textContent=label;if(id==='task'&&stewardTaskCompleted){b.textContent='Supply request completed';b.disabled=true}else if(id==='task'&&stewardTaskActive){b.textContent='Supply request accepted';b.disabled=true}b.onclick=()=>chooseSteward(id,b);choices.appendChild(b)}
  document.getElementById('panel').classList.add('show');say('Speaking with the Guild Steward.');
 }
 function chooseSteward(id,button){
