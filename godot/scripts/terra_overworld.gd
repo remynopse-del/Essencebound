@@ -81,6 +81,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
 		_interact_nearby()
 	if event is InputEventScreenTouch:
+		if event.pressed and event.position.x <= 300.0 and event.position.y <= 430.0:
+			touch_active = false
+			touch_direction = Vector2.ZERO
+			return
 		touch_active = event.pressed
 		if event.pressed:
 			touch_origin = event.position
@@ -186,6 +190,8 @@ func _interact_nearby() -> void:
 	var nearest_resource: Dictionary = {}
 	var resource_distance := 999.0
 	for node in layout.get("resources", []):
+		if restoration_manager.gathered_nodes.has(str(node.get("id", ""))):
+			continue
 		var grid: Array = node.get("grid", [0, 0])
 		var distance := player_grid.distance_to(Vector2(float(grid[0]), float(grid[1])))
 		if distance < resource_distance:
