@@ -27,7 +27,7 @@ def install(archive_path: Path) -> int:
         if manifest_name not in names:
             raise ValueError("Dungeon art manifest is missing.")
         manifest = json.loads(archive.read(manifest_name))
-        expected = {entry["path"]: entry for entry in manifest["files"]}
+        expected = {entry["path"].removeprefix("godot/assets/dungeon/pixel_dungeon/"): entry for entry in manifest["files"] if entry["path"].startswith("godot/assets/dungeon/pixel_dungeon/")}
         selected = [name for name in names if name.startswith(ASSET_PREFIX) and not name.endswith("/")]
         if len(selected) != len(expected):
             raise ValueError("Archive contents do not match the asset manifest.")
