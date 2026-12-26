@@ -420,7 +420,7 @@
   ],
   "collision": {
     "blocked_cells_file": "guild_refuge_v2.blocked.csv",
-    "blocked_cell_count": 197,
+    "blocked_cell_count": 196,
     "note": "Coarse water/wall hints only; create explicit building and prop collision polygons in GDevelop. Bridge cells remain walkable."
   },
   "gdevelop_layers": [
