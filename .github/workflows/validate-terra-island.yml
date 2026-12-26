@@ -10,6 +10,10 @@ on:
       - 'tests/test_terra_island.py'
       - 'tests/test_terra_art_import.py'
       - 'tools/import_terra_art_starter_kit.py'
+      - 'godot/data/terra_island.layout.json'
+      - 'godot/scenes/terra_overworld.tscn'
+      - 'godot/scripts/terra_overworld.gd'
+      - 'tests/test_terra_native_scene.py'
       - 'playtest/terra-island/index-v01.html'
       - '.github/workflows/validate-terra-island.yml'
   pull_request:
