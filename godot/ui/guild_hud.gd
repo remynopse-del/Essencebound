@@ -2,6 +2,7 @@ extends Control
 ## Reusable Essencebound exploration HUD. UI shell only; gameplay data is supplied by the parent.
 signal panel_requested(panel_name: String)
 signal interaction_requested
+signal steward_choice_requested(choice_id: String)
 
 const GOLD := Color("#c7a86a")
 const GOLD_LIGHT := Color("#ecd8a6")
@@ -22,6 +23,10 @@ var creation_status: Label
 var creation_preview := false
 var creation_controls: VBoxContainer
 var confirm_button: Button
+var dialogue_controls: VBoxContainer
+var world_resources := {"wood": 0, "stone": 0, "herbs": 0, "forage": 0}
+var objective_active := false
+var objective_completed := false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -30,6 +35,14 @@ func _ready() -> void:
 	_build_panel()
 	if profile != null:
 		profile.profile_changed.connect(_refresh_profile)
+	var world := get_parent().get_parent()
+	if world != null:
+		if world.has_signal("world_state_changed"):
+			world.world_state_changed.connect(set_world_state)
+		if world.has_signal("steward_dialogue_requested"):
+			world.steward_dialogue_requested.connect(_show_steward_dialogue)
+		if world.has_signal("location_interacted"):
+			world.location_interacted.connect(_show_location_interaction)
 	_refresh_profile()
 	_resized()
 
@@ -165,6 +178,7 @@ func _build_panel() -> void:
 	panel_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel_column.add_child(panel_body)
 	_build_creation_controls()
+	_build_dialogue_controls()
 
 func _open_panel(panel_name: String) -> void:
 	if panel_name == "talk":
@@ -173,13 +187,15 @@ func _open_panel(panel_name: String) -> void:
 	var descriptions := {
 		"character": _character_summary(),
 		"inventory": _inventory_summary(),
-		"journal": "JOURNAL\nFirst Days\nSurvivors have gathered behind the Guild's walls. The forest beyond the East Gate remains unexplored.",
+		"journal": _journal_summary(),
 		"map": "THE GUILD REFUGE\nKnown: Guild Hall, Wayfarer Inn, Field Infirmary, Market Row and East Gate.\nBeyond the walls: unexplored.",
 		"abilities": "ABILITIES\nEssence: Dormant\nBasic attack: available\nNo Essence abilities have been learned."
 	}
 	panel_title.text = panel_name.to_upper()
 	panel_body.text = descriptions.get(panel_name, "No details available.")
 	creation_controls.visible = panel_name == "create"
+	if dialogue_controls != null:
+		dialogue_controls.visible = false
 	panel_body.visible = panel_name != "create"
 	if panel_name == "create":
 		_reset_creation_form()
@@ -236,9 +252,16 @@ func _character_summary() -> String:
 	return "\n".join(lines)
 
 func _inventory_summary() -> String:
+	var lines := ["GATHERED SUPPLIES"]
+	for key in ["wood", "stone", "herbs", "forage"]:
+		lines.append("• %s: %s" % [key.capitalize(), world_resources.get(key, 0)])
 	if profile == null or not profile.loaded:
-		return "NO CHARACTER SAVE LOADED\nStarting equipment will appear here after character creation."
-	var lines := ["STARTING EQUIPMENT"]
+		lines.append("")
+		lines.append("NO CHARACTER SAVE LOADED")
+		lines.append("Starting equipment appears after character creation.")
+		return "\n".join(lines)
+	lines.append("")
+	lines.append("STARTING EQUIPMENT")
 	for item in profile.get_equipment():
 		lines.append("• %s" % str(item).replace("_", " ").capitalize())
 	lines.append("")
@@ -333,3 +356,77 @@ func _confirm_character() -> void:
 		_refresh_profile()
 	else:
 		creation_status.text = profile.last_error if profile != null else "Character service unavailable."
+
+
+func _build_dialogue_controls() -> void:
+	dialogue_controls = VBoxContainer.new()
+	dialogue_controls.visible = false
+	dialogue_controls.add_theme_constant_override("separation", 7)
+	panel_column.add_child(dialogue_controls)
+
+func _show_steward_dialogue() -> void:
+	panel_title.text = "GUILD STEWARD"
+	panel_body.text = "The Steward studies you for a moment. “We have walls, a roof and enough hands to keep the refuge running. Beyond the East Gate, the forest is still unknown.”"
+	panel_body.visible = true
+	creation_controls.visible = false
+	dialogue_controls.visible = true
+	for child in dialogue_controls.get_children():
+		child.queue_free()
+	_add_dialogue_choice("Ask about the refuge", "refuge")
+	_add_dialogue_choice("Ask about the forest", "forest")
+	_add_dialogue_choice("Accept a supply request", "accept_supply_task")
+	_add_dialogue_choice("End conversation", "leave")
+	panel_layer.show()
+
+func _add_dialogue_choice(caption: String, choice_id: String) -> void:
+	var button := Button.new()
+	button.text = caption
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.pressed.connect(_on_dialogue_choice.bind(choice_id))
+	dialogue_controls.add_child(button)
+
+func _on_dialogue_choice(choice_id: String) -> void:
+	match choice_id:
+		"refuge":
+			panel_body.text = "“The Guild is the last human sanctuary we know. Everyone who survived Initialization has gathered here. Keep the gates secure and help where you can.”"
+		"forest":
+			panel_body.text = "“No one from the refuge has surveyed the forest. Stay close to the walls until you are prepared. We know very little about what lies beyond.”"
+		"accept_supply_task":
+			steward_choice_requested.emit(choice_id)
+			panel_body.text = "“The infirmary needs supplies. Bring us at least one bundle of wood and a handful of herbs. Return when you have them.”"
+			for child in dialogue_controls.get_children():
+				if child is Button and child.text == "Accept a supply request":
+					child.disabled = true
+		"leave":
+			dialogue_controls.visible = false
+			panel_layer.hide()
+
+func _show_location_interaction(location_name: String, description: String) -> void:
+	panel_title.text = location_name.to_upper()
+	panel_body.text = description
+	panel_body.visible = true
+	creation_controls.visible = false
+	if dialogue_controls != null:
+		dialogue_controls.visible = false
+	panel_layer.show()
+
+func set_world_state(resource_counts: Dictionary, status_message: String) -> void:
+	world_resources = resource_counts.duplicate(true)
+	if panel_layer != null and panel_layer.visible and panel_title.text == "INVENTORY":
+		panel_body.text = _inventory_summary()
+
+func set_objective_state(is_active: bool, is_completed: bool) -> void:
+	objective_active = is_active
+	objective_completed = is_completed
+	if panel_layer != null and panel_layer.visible and panel_title.text == "JOURNAL":
+		panel_body.text = _journal_summary()
+
+func _journal_summary() -> String:
+	var lines := ["JOURNAL", "First Days", "Survivors have gathered behind the Guild's walls. The forest beyond the East Gate remains unexplored.", "", "CURRENT OBJECTIVE"]
+	if objective_completed:
+		lines.append("✓ Supply request completed. The infirmary has received wood and herbs.")
+	elif objective_active:
+		lines.append("Gather at least 1 wood and 1 herb, then return to the Guild Steward.")
+	else:
+		lines.append("Speak with the Guild Steward in the Guild Hall to learn how you can help.")
+	return "\n".join(lines)
