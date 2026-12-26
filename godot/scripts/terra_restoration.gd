@@ -90,6 +90,9 @@ func gather_node(node_id: String, resource: String, amount: int) -> Dictionary:
 	return {"success": true, "inventory": inventory.duplicate(true), "reason": "Gathered %d %s." % [amount, resource]}
 
 
+func has_processed_expedition(expedition_id: String) -> bool:
+	return processed_expeditions.has(expedition_id)
+
 func deposit_expedition_salvage(expedition_id: String, salvage: Dictionary) -> Dictionary:
 	if expedition_id.is_empty():
 		return {"success": false, "reason": "Expedition ID is missing."}
