@@ -13,12 +13,12 @@
     },
     "law": {
       "repository": "https://github.com/remynopse-del/-LAW-Dungeon",
-      "status": "No complete LAW Essence catalogue or complete LAW codex located in inspected repository. One Dark Essence Book 1 observation exists; it is not a full LAW rule set.",
+      "status": "Inspected LAW-Dungeon M27 gate permits execution only for evidence_class=law_verified, status=verified, executable=true and approved_for_runtime=true. The repository contains one Dark Essence-related Book 1 observation (Midnight Eyes) that is book_canon/reference_only with effects unverified and executable=false; no complete LAW Essence catalogue was located.",
       "runtime_policy": "Do not label HWFWM entries LAW-verified."
     },
     "scofox": {
       "repository": "https://github.com/remynopse-del/PROJECT-SYSTEM",
-      "status": "Inspected repository tree and accessible Notion context did not expose a complete Scofox Essence catalogue. No missing entries are invented.",
+      "status": "Inspected PROJECT-SYSTEM source tree and accessible Notion context did not expose a complete Scofox Essence catalogue. Its import layer permits game_design only after review and explicit approval; book_canon and inference remain reference-only. No missing entries are invented.",
       "runtime_policy": "Await exact Scofox rule records before applying Scofox-only mechanics."
     },
     "community_index": {
@@ -60,8 +60,8 @@
         "Sin"
       ],
       "unresolved_or_descriptive": [
-        "Wing (highly sought after/much rarer; wiki maps Epic)",
-        "Vast (among highest rarity; wiki maps Legendary)"
+        "Wing (book says highly sought-after/much rarer; wiki maps Epic)",
+        "Vast (book says among highest rarity; wiki maps Legendary)"
       ]
     },
     "caution": "The five-tier vocabulary is attested for awakening-stone rarity and the source notes that Essences use the same rarity words. Exact rarity for many individual Essences is not stated in the book-derived catalogue; community values remain labelled."
@@ -407,7 +407,7 @@
       "id": "dark",
       "name": "Dark",
       "rarity": "Uncommon",
-      "rarity_source": "book_text",
+      "rarity_source": "community_index",
       "book_attested": true,
       "book_locator": "Book 1, chapter 6, line 34",
       "community_index_rarity": "Uncommon",
@@ -425,7 +425,8 @@
       "community_index_rarity": "Uncommon",
       "restricted": true,
       "gacha_eligible": true,
-      "runtime_status": "research_candidate"
+      "runtime_status": "research_candidate",
+      "restriction_note": "Restricted by itself in the Adventure Society list (Book 1, Ch20 L42-44)."
     },
     {
       "id": "deep",
@@ -1655,13 +1656,14 @@
       "id": "vast",
       "name": "Vast",
       "rarity": "Legendary",
-      "rarity_source": "book_text",
+      "rarity_source": "community_index",
       "book_attested": true,
       "book_locator": "Book 2, chapter 56, line 46",
       "community_index_rarity": "Legendary",
       "restricted": false,
       "gacha_eligible": true,
-      "runtime_status": "research_candidate"
+      "runtime_status": "research_candidate",
+      "rarity_note": "Book text says among the highest rarity; exact tier is from the community index."
     },
     {
       "id": "vehicle",
@@ -1787,13 +1789,14 @@
       "id": "wing",
       "name": "Wing",
       "rarity": "Epic",
-      "rarity_source": "book_text",
+      "rarity_source": "community_index",
       "book_attested": true,
       "book_locator": "Book 2, chapter 9, line 139",
       "community_index_rarity": "Epic",
       "restricted": false,
       "gacha_eligible": true,
-      "runtime_status": "research_candidate"
+      "runtime_status": "research_candidate",
+      "rarity_note": "Book text says highly sought-after and much rarer; exact tier is from the community index."
     },
     {
       "id": "wolf",
