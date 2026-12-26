@@ -85,7 +85,15 @@
           "evidence": "CANON",
           "source": "Book 1, Chapter 85"
         }
-      ]
+      ],
+      "selection_enabled": true,
+      "starting_attribute_allocation": {
+        "power": 1,
+        "speed": 1,
+        "spirit": 1,
+        "recovery": 1
+      },
+      "attribute_allocation_evidence": "ESSENCEBOUND_ORIGINAL"
     },
     {
       "id": "leonid",
@@ -155,7 +163,15 @@
           "evidence": "UNVERIFIED",
           "source": null
         }
-      ]
+      ],
+      "selection_enabled": true,
+      "starting_attribute_allocation": {
+        "power": 2,
+        "speed": 2,
+        "spirit": 0,
+        "recovery": 0
+      },
+      "attribute_allocation_evidence": "ESSENCEBOUND_ORIGINAL"
     },
     {
       "id": "elf",
@@ -219,7 +235,15 @@
           "evidence": "UNVERIFIED",
           "source": null
         }
-      ]
+      ],
+      "selection_enabled": true,
+      "starting_attribute_allocation": {
+        "power": 0,
+        "speed": 1,
+        "spirit": 2,
+        "recovery": 1
+      },
+      "attribute_allocation_evidence": "ESSENCEBOUND_ORIGINAL"
     },
     {
       "id": "celestine",
@@ -283,7 +307,15 @@
           "evidence": "CANON",
           "source": "Book 2, Chapter 67"
         }
-      ]
+      ],
+      "selection_enabled": true,
+      "starting_attribute_allocation": {
+        "power": 0,
+        "speed": 2,
+        "spirit": 2,
+        "recovery": 0
+      },
+      "attribute_allocation_evidence": "ESSENCEBOUND_ORIGINAL"
     },
     {
       "id": "smoulder",
@@ -341,7 +373,15 @@
           "evidence": "UNVERIFIED",
           "source": null
         }
-      ]
+      ],
+      "selection_enabled": true,
+      "starting_attribute_allocation": {
+        "power": 1,
+        "speed": 1,
+        "spirit": 1,
+        "recovery": 1
+      },
+      "attribute_allocation_evidence": "ESSENCEBOUND_ORIGINAL"
     },
     {
       "id": "draconian",
@@ -398,7 +438,10 @@
           "evidence": "UNVERIFIED",
           "source": null
         }
-      ]
+      ],
+      "selection_enabled": false,
+      "starting_attribute_allocation": null,
+      "attribute_allocation_evidence": "UNVERIFIED_LOCKED"
     },
     {
       "id": "goblin",
@@ -455,7 +498,10 @@
           "evidence": "UNVERIFIED",
           "source": null
         }
-      ]
+      ],
+      "selection_enabled": false,
+      "starting_attribute_allocation": null,
+      "attribute_allocation_evidence": "UNVERIFIED_LOCKED"
     },
     {
       "id": "lehenik",
@@ -512,7 +558,10 @@
           "evidence": "UNVERIFIED",
           "source": null
         }
-      ]
+      ],
+      "selection_enabled": false,
+      "starting_attribute_allocation": null,
+      "attribute_allocation_evidence": "UNVERIFIED_LOCKED"
     },
     {
       "id": "merfolk",
@@ -569,7 +618,10 @@
           "evidence": "UNVERIFIED",
           "source": null
         }
-      ]
+      ],
+      "selection_enabled": false,
+      "starting_attribute_allocation": null,
+      "attribute_allocation_evidence": "UNVERIFIED_LOCKED"
     },
     {
       "id": "runic",
@@ -626,7 +678,10 @@
           "evidence": "UNVERIFIED",
           "source": null
         }
-      ]
+      ],
+      "selection_enabled": false,
+      "starting_attribute_allocation": null,
+      "attribute_allocation_evidence": "UNVERIFIED_LOCKED"
     },
     {
       "id": "valash",
@@ -683,7 +738,10 @@
           "evidence": "UNVERIFIED",
           "source": null
         }
-      ]
+      ],
+      "selection_enabled": false,
+      "starting_attribute_allocation": null,
+      "attribute_allocation_evidence": "UNVERIFIED_LOCKED"
     },
     {
       "id": "outworlder",
@@ -748,7 +806,10 @@
           "evidence": "CANON",
           "source": "Book 1, Chapter 1"
         }
-      ]
+      ],
+      "selection_enabled": false,
+      "starting_attribute_allocation": null,
+      "attribute_allocation_evidence": "UNVERIFIED_LOCKED"
     }
   ]
 }
