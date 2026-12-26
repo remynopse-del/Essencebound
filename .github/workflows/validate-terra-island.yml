@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'docs/data/terra_island.layout.json'
+      - 'docs/design/TERRA_ISLAND_AND_RECLAMATION.md'
       - 'docs/data/hwfwm_essence_catalogue.json'
       - 'docs/data/hwfwm_boss_candidates.json'
       - 'docs/data/hwfwm_dungeon_poi_catalogue.json'
