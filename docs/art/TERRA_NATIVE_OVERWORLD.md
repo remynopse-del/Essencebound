@@ -1,23 +1,42 @@
-# Terra native overworld — first renderer
+# Terra native overworld — terrain and settlement restoration pass
 
-This scene is an additional native Godot scene. It does not replace the Guild Refuge scene or its 32×24 top-down authoritative source map.
+This is a separate native Godot scene. It does not replace the Guild Refuge scene or its 32×24 authoritative source map.
 
 ## Import artwork
 
-Run the curated asset importer from the repository root:
+Run the curated private art-kit importer from the repository root:
 
 ```bash
 python tools/import_terra_art_starter_kit.py --archive /path/to/Essencebound_Terra_Art_Starter_Kit.zip --project-root .
 ```
 
+The renderer expects these imported files:
+
+- `godot/assets/terra/Terra_Overworld/Terrain/spritesheet.png`
+- `godot/assets/terra/Terra_Overworld/Buildings/ready_to_use_houses.png`
+
 ## Open the scene
 
-Open `godot/scenes/terra_overworld.tscn` in Godot 4.7.x. The scene loads `godot/data/terra_island.layout.json` and the supplied 352×352 terrain atlas. It draws the 80×60 island in back-to-front isometric order, applies the authored biome polygons, places POI labels and a movable player marker, and accepts keyboard or drag-to-move touch input.
+Open `godot/scenes/terra_overworld.tscn` in Godot 4.7.x. The scene reads `godot/data/terra_island.layout.json`, an exact copy of the authoritative `docs/data/terra_island.layout.json`.
 
-## Scope and limitations
+The first renderer draws the 80×60 island in 2:1 dimetric order, applies the six authored biome polygons, places POI labels, and supports keyboard plus drag-to-move touch input.
 
-- This is the first native terrain-rendering pass, not a finished TileMap/TileSet.
-- Terrain variants and vegetation placement are deterministic visual dressing. They do not alter the authoritative map data or create gameplay resources.
-- POI markers are labels, not collision shapes or functional buildings. Settlement construction, player collision, gathering, NPCs, combat, persistence, zoom and camera bounds are future milestones.
-- The Guild Refuge scene remains intact and is still the configured startup scene.
-- Godot import, parsing, rendering, Android touch and APK export have not been tested in this environment. The Python tests validate data/asset references only.
+## Restoration-stage visuals
+
+The scene exposes `set_restoration_stage(stage)` for a future restoration manager or debug control. It clamps to stages 0–4 and redraws:
+
+- Stage 0 — barren landing: no permanent settlement buildings are shown.
+- Stage 1 — Survivor Outpost: Guild Hall, Wayfarer Inn, Field Infirmary and Market Row.
+- Stage 2 — Working Settlement: Blacksmith, Carpenter, Alchemist and Tailor.
+- Stage 3 — Guild Town: Ritual Hall, Stables, Adventure Society, Magic Society, Watchtower and Archive.
+- Stage 4 — Terra Sanctuary: Monster Research Pens.
+
+The selected building crops are drawn from the supplied `ready_to_use_houses.png` atlas, at half source resolution, sorted by logical depth. These are visual stand-ins chosen for composition and settlement readability; they do not assert that the original art depicts the named institutions. The restoration-stage definitions and costs remain authoritative in the layout JSON.
+
+## Current scope and limitations
+
+- This is still a custom `Node2D` renderer, not a completed Godot TileSet/TileMap.
+- POIs are labels; building sprites are stage-gated visuals. No construction UI, material deduction, restoration save persistence, building collision, NPC pathing, gathering, combat, zoom or camera bounds are implemented here.
+- The scene's startup remains separate from Guild Refuge.
+- The GitHub CI suite checks data parity and static references. It does not parse or run GDScript.
+- Godot import, GDScript parsing, scene rendering, Android touch and APK export still require a real Godot 4.7.x runtime/device test.
