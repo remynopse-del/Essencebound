@@ -978,7 +978,27 @@
       "rescue_event",
       "faction_encampment",
       "boss_gate",
-      "boss_arena"
+      "boss_arena",
+      "adventure_society_jobs_hall",
+      "magic_society_living_document",
+      "mirage_chamber",
+      "ritual_circle_room",
+      "permanent_formation_array",
+      "astral_aperture",
+      "proto_astral_pocket",
+      "transformation_zone",
+      "genesis_space_territory",
+      "monster_surge_breach",
+      "awakening_stone_cache",
+      "skill_book_archive",
+      "monster_core_depot",
+      "spirit_coin_hoard",
+      "quintessence_vein",
+      "familiar_ritual_chamber",
+      "restricted_essence_vault",
+      "monster_warren",
+      "aperture_expedition_camp",
+      "reaper_trial_chamber"
     ],
     "floor_rules": [
       "Use sourced monster species and abilities only when source records exist.",
@@ -1009,7 +1029,10 @@
         "status": "candidate_only",
         "variant_status": "ESSENCEBOUND ORIGINAL boss adaptation; no abilities copied until exact source review"
       }
-    ]
+    ],
+    "poi_catalogue_ref": "docs/data/hwfwm_dungeon_poi_catalogue.json",
+    "boss_catalogue_ref": "docs/data/hwfwm_boss_candidates.json",
+    "boss_candidates_ref": "docs/data/hwfwm_boss_candidates.json"
   },
   "essence_acquisition": {
     "first_draw": "One forced first Essence at character creation, as already designed.",
@@ -1030,83 +1053,23 @@
           "weight_percent": 20
         },
         {
-          "rarity": "Epic",
+          "rarity": "Rare",
           "weight_percent": 8
         },
         {
+          "rarity": "Epic",
+          "weight_percent": 1.5
+        },
+        {
           "rarity": "Legendary",
-          "weight_percent": 2
+          "weight_percent": 0.5
         }
       ],
-      "note": "Original Essencebound prototype weights, not book or LAW odds; not a complete rarity ladder. Rarity is scarcity, not a power multiplier."
+      "note": "Original Essencebound prototype weights. Not HWFWM canon, not LAW odds. Rarity is scarcity, not a power multiplier."
     },
-    "catalogue_seed": [
-      {
-        "name": "Might",
-        "rarity": "Common",
-        "source": "HWFWM Book 1 Ch.79; Book 5 Ch.47"
-      },
-      {
-        "name": "Dark",
-        "rarity": "Uncommon",
-        "source": "HWFWM Book 1 Ch.7"
-      },
-      {
-        "name": "Feast",
-        "rarity": "Uncommon",
-        "source": "HWFWM Book 4 Ch.69"
-      },
-      {
-        "name": "Rune",
-        "rarity": "Epic",
-        "source": "HWFWM Book 2 Ch.9"
-      },
-      {
-        "name": "Discord",
-        "rarity": "Epic",
-        "source": "HWFWM Book 3 Ch.14"
-      },
-      {
-        "name": "Sin",
-        "rarity": "Legendary",
-        "source": "HWFWM Book 1 Ch.20"
-      },
-      {
-        "name": "Myriad",
-        "rarity": "Legendary",
-        "source": "HWFWM Book 2 Ch.48; Book 3 Ch.8"
-      },
-      {
-        "name": "Dimension",
-        "rarity": "Legendary",
-        "source": "HWFWM Book 6 Ch.13"
-      },
-      {
-        "name": "Blood",
-        "rarity": "Unclassified",
-        "source": "HWFWM Book 1 Ch.13; rarity not confirmed"
-      },
-      {
-        "name": "Doom",
-        "rarity": "Unclassified / Confluence candidate",
-        "source": "HWFWM Book 3 character sheet; exact derivation requires review"
-      },
-      {
-        "name": "Renewal",
-        "rarity": "Second-highest descriptor; map to Epic only after taxonomy verification",
-        "source": "HWFWM Book 6 Ch.13"
-      },
-      {
-        "name": "Potent",
-        "rarity": "Extremely rare descriptor; category mapping unresolved",
-        "source": "HWFWM Book 5 Ch.47"
-      },
-      {
-        "name": "Vast",
-        "rarity": "Exceptionally unusual descriptor; category mapping unresolved",
-        "source": "HWFWM Book 5 Ch.47"
-      }
-    ]
+    "catalogue_ref": "docs/data/hwfwm_essence_catalogue.json",
+    "confluence_exception": "After the third primary Essence is absorbed, the HWFWM book-derived Confluence event is separate from the boss gacha: it manifests from the three absorbed Essences, is offered once, and may be claimed or rejected. It is not a loose drop or purchasable Essence.",
+    "primary_essence_slots": "Three chosen primary Essences; a derived Confluence is the fourth. Once absorbed, a primary Essence cannot be relinquished or replaced. Boss gacha items after slots are full remain inventory items for gift/sale/decline."
   },
   "asset_sources": [
     {
@@ -1159,8 +1122,9 @@
       "game_design",
       "unverified"
     ],
-    "law_boundary": "Inspected LAW repository has a fail-closed rule registry and progression event ledger, but no complete LAW codex. No detailed Essence, boss, ability, rank threshold or crafting rule is claimed LAW-verified.",
-    "book_boundary": "HWFWM source extraction and chapter review remain incomplete. This is an initial indexed Essence set, not a complete series catalogue.",
-    "execution": "Only exact, reviewed and approved source rules may drive mechanics. Book canon, community claims and inference are not silently promoted to LAW."
+    "law_boundary": "LAW-Dungeon M27 registry executes only law_verified + verified + executable=true + approved_for_runtime=true. Book observations, inference, game_design and unverified records are reference-only in that registry. The repo has one Dark Essence-related Book 1 observation (Midnight Eyes) with unverified effects and executable=false; no complete LAW Essence catalogue/codex was located.",
+    "book_boundary": "HWFWM compendium index is draft, based on chapter notes, and explicitly not the full Magic Society living document. Current index has 147 names: 67 book-attested names and 80 community-index-only candidates. 66 book-attested entries have a known rarity field for prototype gacha; some rarity labels remain community-index-derived and need direct-text review.",
+    "execution": "Only exact, reviewed and approved source rules may drive mechanics. Book canon, community claims and inference are not silently promoted to LAW.",
+    "scofox_boundary": "PROJECT-SYSTEM import layer allows game_design only after human review and explicit approval; book_canon and inference remain reference-only. No complete Scofox Essence catalogue was found in inspected repository/Notion context."
   }
 }
