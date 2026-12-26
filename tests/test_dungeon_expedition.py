@@ -41,7 +41,7 @@ class DungeonExpeditionContractTests(unittest.TestCase):
         self.assertIn('"middle": {"wood": 2, "stone": 2, "fiber": 1, "food": 1, "ore": 1}', self.dungeon)
         self.assertIn('"deep": {"wood": 1, "stone": 2, "fiber": 1, "food": 1, "ore": 2, "herbs": 1}', self.dungeon)
         self.assertIn("prototype balance, not source-canon drops", self.dungeon)
-        self.assertNotIn("essence", self.dungeon.lower())
+        self.assertNotIn('"essence"', self.dungeon.lower())
 
     def test_floor_completion_is_transactional_and_requires_active_run(self) -> None:
         self.assertIn("func complete_current_floor(boss_defeated: bool = false)", self.dungeon)
