@@ -87,9 +87,9 @@ Do not claim these are the exact universal definitions of the attributes in ever
 
 ### Starting budget
 
-Use a neutral baseline of 10 in each attribute, plus 4 background allocation points. Race does not add raw points in the first balancing pass; its natural advantages are expressed through verified racial gifts and traits. This avoids double-counting a racial advantage as both an attribute bonus and a racial ability.
+Use a neutral baseline of 10 in each attribute, plus 4 race allocation points and 4 background allocation points. Race contributes its own four-point allocation, based on verified broad traits where available. These allocations are ESSENCEBOUND ORIGINAL balancing choices, not canon numerical stats. Unverified race candidates remain disabled until their profile can be researched. This ensures race and background both affect starting stats without inventing attributes for unverified races.
 
-The 10 baseline and +4 budget are temporary ESSENCEBOUND ORIGINAL tuning values. Store the budget in configuration, not hard-coded event logic. After a vertical slice, run controlled tests to ensure no background is a strict upgrade.
+The 10 baseline and each +4 budget are temporary ESSENCEBOUND ORIGINAL tuning values. Store the budget in configuration, not hard-coded event logic. After a vertical slice, run controlled tests to ensure no background is a strict upgrade.
 
 ## 6. Character creation flow
 
@@ -148,10 +148,10 @@ Sources:
 - Every race record has exactly six gift slots.
 - Every displayed canon claim has an evidence label and source location.
 - Unverified gifts never appear as confirmed powers.
-- Every background has the same total starting-point budget.
+- Every selectable race and background has the same four-point starting allocation budget.
 - Every race/background combination can be selected.
 - Background cannot grant Essence or supernatural powers.
-- The four attributes and all modifiers are visible on the review screen.
+- The four attributes and race/background modifiers are visible on the review screen.
 - Character choice survives app restart and scene transition.
 - First boss reward is generated once by the host and cannot be rerolled by disconnect/reconnect.
 - A client cannot edit another player's race, background, attributes, gifts or Essence reward.
