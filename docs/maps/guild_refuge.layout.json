@@ -1,141 +1,242 @@
 {
   "project": "Essencebound",
-  "map_id": "guild_refuge",
-  "title": "The Guild Refuge",
-  "status": "visual_layout_prototype_not_engine_scene",
+  "map_id": "guild_refuge_isometric_prototype_01",
+  "name": "The Guild Refuge — Isometric Prototype",
+  "status": "visual_prototype_not_gdevelop_scene",
   "engine": "GDevelop",
-  "target_platform": "Android",
-  "reference_image": {
-    "width_px": 1536,
-    "height_px": 1152
+  "projection": "2:1 isometric diamond grid",
+  "dimensions_px": {
+    "width": 1400,
+    "height": 860
   },
-  "logical_grid": {
-    "columns": 32,
-    "rows": 24,
-    "reference_cell_px": 48
+  "grid": {
+    "columns": 36,
+    "rows": 28,
+    "tile_sprite_px": [
+      32,
+      32
+    ],
+    "projection_step_px": [
+      16,
+      8
+    ]
   },
-  "suggested_player_spawn_px": {
-    "x": 744,
-    "y": 680,
-    "description": "Southern approach to the central plaza; verify against source map before implementation."
+  "player_spawn": {
+    "grid": [
+      15,
+      18
+    ],
+    "description": "South-west approach to the System Beacon plaza."
   },
-  "visual_style_note": "Top-down pixel-art prototype made from top-down source packs; not the final angled/isometric art direction.",
   "points_of_interest": [
     {
-      "id": "guild_hall",
       "name": "The Guild Hall",
-      "role": "sanctuary, onboarding, bounties and quests"
+      "grid": [
+        17,
+        8
+      ],
+      "role": "sanctuary, onboarding, bounties, quests"
     },
     {
-      "id": "wayfarer_inn",
       "name": "The Wayfarer Inn",
+      "grid": [
+        9,
+        12
+      ],
       "role": "rest and social hub"
     },
     {
-      "id": "field_infirmary",
       "name": "Field Infirmary",
-      "role": "medical services and recovery"
+      "grid": [
+        25,
+        14
+      ],
+      "role": "medical services"
     },
     {
-      "id": "blacksmith",
       "name": "Blacksmith",
-      "role": "equipment services and crafting"
+      "grid": [
+        10,
+        19
+      ],
+      "role": "equipment and crafting"
     },
     {
-      "id": "stables",
       "name": "Stables",
-      "role": "future transport and animal services"
+      "grid": [
+        23,
+        19
+      ],
+      "role": "future mounts and transport"
     },
     {
-      "id": "system_beacon",
       "name": "System Beacon",
+      "grid": [
+        17,
+        15
+      ],
       "role": "Initialization focal point"
     },
     {
-      "id": "old_well",
-      "name": "Old Well",
-      "role": "central landmark"
-    },
-    {
-      "id": "market_row",
       "name": "Market Row",
-      "role": "merchants and supplies"
+      "grid": [
+        17,
+        20
+      ],
+      "role": "trade and supplies"
     },
     {
-      "id": "survivor_camp",
       "name": "Survivor Camp",
-      "role": "tents and noncombatant NPCs"
+      "grid": [
+        13,
+        23
+      ],
+      "role": "survivor NPCs and temporary shelters"
     },
     {
-      "id": "system_scar",
-      "name": "System Scar / Dungeon Rift",
-      "role": "gated dungeon entrance"
-    },
-    {
-      "id": "river_bridge",
-      "name": "River Bridge",
-      "role": "walkable river crossing and choke point"
-    },
-    {
-      "id": "community_fields",
       "name": "Community Fields",
+      "grid": [
+        6,
+        22
+      ],
       "role": "food production and gathering"
-    }
-  ],
-  "resource_marker_categories": [
-    "stone",
-    "wood",
-    "herbs",
-    "forage"
-  ],
-  "resource_marker_coordinates_status": "Use the original map manifest when recovered; coordinates are intentionally not fabricated in this repository draft.",
-  "collision_guidance": {
-    "water": "blocked except at bridge",
-    "bridge": "walkable narrow crossing",
-    "buildings": "solid footprints with explicit door interaction points",
-    "trees_and_rocks": "simple collision shapes aligned to gameplay grid",
-    "system_beacon": "interaction radius; collision only if pedestal geometry requires it",
-    "system_scar": "explicit interactable transition, not ordinary walkable background"
-  },
-  "recommended_gdevelop_layers": [
-    "Ground",
-    "Water",
-    "WorldProps",
-    "Buildings",
-    "Interactables",
-    "Actors",
-    "Foreground",
-    "HUD"
-  ],
-  "implementation_status": {
-    "visual_composition": "created in prior working session; generated PNG not available in current session",
-    "gdevelop_scene": false,
-    "collision": false,
-    "npc_routes": false,
-    "resource_harvesting": false,
-    "dungeon_transition": false,
-    "android_test": false
-  },
-  "asset_sources": [
-    {
-      "name": "Medieval Village Exterior RPG Tileset v1.0",
-      "creator": "Hypnobius",
-      "use": "village ground, buildings and settlement props"
     },
     {
-      "name": "Edinnu: Small Forest",
-      "creator": "rowdy41",
-      "use": "trees, vegetation, rocks and outdoor details",
-      "license_url": "https://rowdy41.itch.io/small-forest"
+      "name": "River Bridge",
+      "grid": [
+        29,
+        14
+      ],
+      "role": "crossing and choke point"
     },
     {
-      "name": "Basic Caves & Dungeons Tileset 32x32 v1.0",
-      "creator": "schwarnhild (as identified in supplied licence)",
-      "use": "bridge element"
+      "name": "System Scar / Dungeon Rift",
+      "grid": [
+        32,
+        5
+      ],
+      "role": "gated dungeon entrance"
     }
   ],
-  "original_additions": [
-    "System Beacon",
-    "survivor tents"
+  "resources": [
+    {
+      "type": "stone",
+      "grid": [
+        6,
+        4
+      ]
+    },
+    {
+      "type": "stone",
+      "grid": [
+        25,
+        4
+      ]
+    },
+    {
+      "type": "wood",
+      "grid": [
+        5,
+        21
+      ]
+    },
+    {
+      "type": "herbs",
+      "grid": [
+        25,
+        22
+      ]
+    },
+    {
+      "type": "stone",
+      "grid": [
+        26,
+        20
+      ]
+    },
+    {
+      "type": "wood",
+      "grid": [
+        32,
+        20
+      ]
+    },
+    {
+      "type": "forage",
+      "grid": [
+        8,
+        24
+      ]
+    },
+    {
+      "type": "herbs",
+      "grid": [
+        4,
+        17
+      ]
+    }
+  ],
+  "asset_inputs": [
+    {
+      "file": "isometric tileset.zip",
+      "use": "primary terrain, vegetation, rocks, water and ground forms"
+    },
+    {
+      "file": "FL_Houses_Demo_v1.0.zip",
+      "use": "main settlement buildings; commercial/personal use and modification permitted; no pack resale"
+    },
+    {
+      "file": "Tiny Blocks_1.0.zip",
+      "use": "small isometric props, market stalls and survivor-camp details; commercial licence condition noted in pack README"
+    },
+    {
+      "file": "2D HD Character Knight.zip",
+      "use": "eight-direction player sprite preview; replace/adapt for race-specific player design"
+    },
+    {
+      "file": "Monster_Pack_21.zip",
+      "use": "candidate forest boar/pig wildlife; verify scale and orientation"
+    },
+    {
+      "file": "Enemy_Animations_Set.zip",
+      "use": "candidate skeleton/vampire dungeon enemies; verify orientation and scale"
+    },
+    {
+      "file": "Monster_Pack_83.zip",
+      "use": "seasonal Christmas-themed event assets only"
+    },
+    {
+      "file": "Animated Chests.zip",
+      "use": "candidate animated loot containers after frame/scale validation"
+    },
+    {
+      "file": "RF_Catacombs_v1.0.zip",
+      "use": "top-down dungeon assets; do not mix directly into isometric overworld"
+    },
+    {
+      "file": "2D Pixel Dungeon Asset Pack v2.0.zip",
+      "use": "top-down dungeon assets; separate compatible scene only"
+    },
+    {
+      "file": "DungeonTale.zip",
+      "use": "top-down hero/torch/spike/effect assets; selective use only"
+    },
+    {
+      "file": "Pixel_16_interiors_v2_free.zip",
+      "use": "16px interior assets; scale/perspective validation required"
+    },
+    {
+      "file": "PixelPack_Tiles.zip",
+      "use": "secondary 32px terrain palette; perspective validation required"
+    }
+  ],
+  "art_direction": "Use the isometric terrain set as the overworld foundation, FL Houses for settlement architecture, Tiny Blocks for small props, and the 8-direction character set as the player animation base. Avoid mixing top-down environment sheets into the isometric overworld.",
+  "implementation_notes": [
+    "Flattened preview only; no GDevelop scene or collision polygons created.",
+    "Ground projection: screen_x=origin_x+(column-row)*16; screen_y=origin_y+(column+row)*8.",
+    "Water blocked except at bridge.",
+    "Building footprints use compact collision shapes and explicit door triggers.",
+    "Use Y-sort/depth sorting for actors and occluding props.",
+    "Monster sprite sheets require scale/orientation validation before adoption."
   ]
 }
