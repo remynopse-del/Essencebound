@@ -6,6 +6,7 @@ const LAYOUT_PATH := "res://data/terra_island.layout.json"
 const TERRAIN_ATLAS_PATH := "res://assets/terra/Terra_Overworld/Terrain/spritesheet.png"
 const BUILDING_ATLAS_PATH := "res://assets/terra/Terra_Overworld/Buildings/ready_to_use_houses.png"
 const TILE_PX := 32
+const BUILDING_SCALE := 0.5
 const GRID_STEP_X := 16.0
 const GRID_STEP_Y := 8.0
 const WALK_SPEED := 5.0
@@ -169,7 +170,9 @@ func _draw_restored_buildings(camera: Vector2) -> void:
 		{"id": "stables", "stage": 3, "grid": [52, 47], "source": Rect2(1692, 0, 132, 320)},
 		{"id": "adventure_society", "stage": 3, "grid": [59, 36], "source": Rect2(12, 0, 378, 320)},
 		{"id": "magic_society", "stage": 3, "grid": [47, 27], "source": Rect2(656, 0, 186, 320)},
-		{"id": "watchtower", "stage": 3, "grid": [58, 52], "source": Rect2(1472, 0, 191, 320)}
+		{"id": "watchtower", "stage": 3, "grid": [58, 52], "source": Rect2(1472, 0, 191, 320)},
+		{"id": "archive", "stage": 3, "grid": [44, 27], "source": Rect2(417, 0, 223, 320)},
+		{"id": "monster_research", "stage": 4, "grid": [53, 50], "source": Rect2(1692, 0, 132, 320)}
 	]
 	# Draw in depth order by logical row, not catalogue order.
 	building_defs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.grid[0]) + int(a.grid[1]) < int(b.grid[0]) + int(b.grid[1]))
@@ -179,7 +182,8 @@ func _draw_restored_buildings(camera: Vector2) -> void:
 		var grid: Array = building.grid
 		var base := _grid_to_iso(Vector2(float(grid[0]), float(grid[1]))) + camera
 		var source: Rect2 = building.source
-		var destination := Rect2(base - Vector2(source.size.x * 0.5, source.size.y), source.size)
+		var draw_size := source.size * BUILDING_SCALE
+		var destination := Rect2(base - Vector2(draw_size.x * 0.5, draw_size.y), draw_size)
 		draw_texture_rect_region(building_atlas, destination, source)
 
 func _draw_points_of_interest(camera: Vector2) -> void:
