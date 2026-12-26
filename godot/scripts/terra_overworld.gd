@@ -164,7 +164,7 @@ func _point_in_polygon(point: Vector2, polygon: Array) -> bool:
 		var ay := float(a[1])
 		var bx := float(b[0])
 		var by := float(b[1])
-		var crosses := ((ay > point.y) != (by > point.y)) and (point.x < (bx - ax) * (point.y - ay) / maxf(by - ay, 0.0001) + ax)
+		var crosses := ((ay > point.y) != (by > point.y)) and (point.x < (bx - ax) * (point.y - ay) / (by - ay) + ax)
 		if crosses:
 			inside = not inside
 		j = i
