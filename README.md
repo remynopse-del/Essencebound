@@ -1,33 +1,39 @@
 # Essencebound
 
-A mobile-first 2D fantasy action RPG built with GDevelop.
+A phone-first 2D fantasy RPG. The active native development track is **Godot 4.7.x + GDScript + GL Compatibility**, with Android as the primary target.
 
-## Current development status
+## Current development tracks
 
-- Engine/editor: GDevelop (browser editor on Android).
-- Starting point: GDevelop's Top Down RPG example.
-- Verified: the imported example opens and its preview runs on the developer's Android phone; movement and visible touch controls were reported working.
-- Not yet added: original Essencebound scenes, custom art, progression systems, combat, save system, or Android release build.
+- **Native game:** `godot/` — Godot project, mobile-oriented HUD, character profile/creation, Guild Refuge graybox, gathering, and the first Guild Steward dialogue/objective slice.
+- **Browser playtests:** `playtest/guild-refuge/` — standalone HTML prototypes for quick iteration and feedback. They are not the native Godot runtime and do not share native save data.
+- **Character creation foundation:** PR #1 — existing schema, catalogue and tests remain authoritative.
+- **Guild Refuge map foundation:** PR #2 — supplied 32×24 top-down JSON remains the source geography; the 44×36 isometric layout is an alternate projection experiment.
+- **Godot foundation:** PR #3 — current native branch and HUD work. All three PRs remain reviewable; do not assume they are merged.
+
+## Latest browser playtest
+
+[**Open Combined Guild Refuge Playtest 0.4**](https://raw.githack.com/remynopse-del/Essencebound/feature/godot-mobile-foundation/playtest/guild-refuge/combined-v04.html)
+
+Includes movement, gathering, Guild Steward dialogue, an optional supply request, and Character / Inventory / Abilities / Journal / Map panels. Browser state is temporary and resets on reload.
+
+## Run the native project
+
+Open `godot/project.godot` in Godot 4.7.x and run the main scene.
+
+## Current limitations
+
+- Native Godot parsing, scene import, runtime, Android touch behaviour and APK export have not yet been verified in this environment.
+- The current native map and characters are graybox drawings, not final sprite art.
+- The first Guild Steward supply objective is a prototype and is not yet saved across sessions.
+- The browser playtest is a separate HTML implementation; it is not evidence that the native Godot project works.
+- The supplied top-down map JSON remains authoritative for source geography. Any isometric conversion must preserve and document its points of interest and resource relationships.
 
 ## Project principles
 
-1. Preserve the working template as a baseline; make changes incrementally.
-2. Build and test on the target Android phone throughout development.
-3. Keep original Essencebound material distinct from adaptations and inspirations.
-4. Use original or properly licensed art, audio, fonts, and other assets.
-5. Record design decisions, evidence, uncertainties, and test results.
-6. Do not describe features as implemented or tested until they have actually been verified.
-
-## Planned first milestone
-
-Create a small, polished house interior with player movement, collision, camera behaviour, one interactable NPC, and a reliable return path to the overworld.
-
-## Documentation
-
-- `docs/design/PROJECT_BIBLE.md` — game vision and design pillars.
-- `docs/technical/ROADMAP.md` — staged implementation and test gates.
-- `docs/research/SOURCES.md` — source register and evidence labels.
-
-## Working on Android
-
-The project is currently edited in GDevelop's browser editor. Keep a separate saved copy of the original template and avoid destructive edits until the new scenes and systems are verified.
+1. Build small, reviewable milestones on feature branches.
+2. Preserve existing character schema and source catalogues.
+3. Keep established design facts distinct from original implementation decisions.
+4. Preserve asset licences, attribution and provenance.
+5. Provide a browser playtest whenever feasible, and clearly report what was actually tested.
+6. Never claim device compatibility or successful runtime tests without evidence.
+7. Do not merge pull requests without explicit approval.
