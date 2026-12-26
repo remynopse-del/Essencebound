@@ -1,0 +1,44 @@
+name: Validate Terra island and browser playtest
+
+on:
+  push:
+    paths:
+      - 'docs/data/terra_island.layout.json'
+      - 'tests/test_terra_island.py'
+      - 'playtest/terra-island/index-v01.html'
+      - '.github/workflows/validate-terra-island.yml'
+  pull_request:
+    paths:
+      - 'docs/data/terra_island.layout.json'
+      - 'tests/test_terra_island.py'
+      - 'playtest/terra-island/index-v01.html'
+      - '.github/workflows/validate-terra-island.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Terra layout and progression data
+        run: python -m unittest discover -s tests -p 'test_terra_island.py' -v
+      - name: Check browser playtest JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('playtest/terra-island/index-v01.html').read_text(encoding='utf-8')
+          match = re.search(r'<script>(.*?)</script>', html, re.S)
+          if not match:
+              raise SystemExit('No inline script found')
+          Path('/tmp/terra-playtest.js').write_text(match.group(1), encoding='utf-8')
+          PY
+          node --check /tmp/terra-playtest.js
