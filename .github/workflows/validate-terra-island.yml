@@ -28,6 +28,7 @@ on:
       - 'tools/import_terra_art_starter_kit.py'
       - 'tests/test_terra_native_scene.py'
       - 'godot/scripts/terra_overworld.gd'
+      - 'godot/scripts/terra_restoration.gd'
       - 'godot/scenes/terra_overworld.tscn'
       - 'godot/data/terra_island.layout.json'
       - 'playtest/terra-island/index-v01.html'
