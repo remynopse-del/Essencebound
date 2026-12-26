@@ -32,10 +32,10 @@ func _ready() -> void:
 		push_error("Terra layout dimensions must remain 80x60.")
 		return
 	var atlas_image := load(TERRAIN_ATLAS_PATH)
-	if atlas_image == null or not atlas_image is Texture2D:
+	if atlas_image == null or not (atlas_image is Texture2D):
 		push_warning("Terra art is not imported yet. Run the Terra starter-kit importer first.")
 		return
-	terrain_atlas = atlas_image
+	terrain_atlas = atlas_image as Texture2D
 	var spawn: Array = layout.get("start", {}).get("spawn", [37, 48])
 	player_grid = Vector2(float(spawn[0]), float(spawn[1]))
 	map_valid = true
