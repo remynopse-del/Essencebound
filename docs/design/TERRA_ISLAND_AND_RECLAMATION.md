@@ -57,7 +57,7 @@ HWFWM distinguishes attributes, individual ability ranks, overall rank, Essences
 
 Each dungeon floor targets an **80 × 60** logical map and 12–18 POIs. Room/corridor generation is seed-stable, but authored constraints ensure routes, optional discoveries and floor progression remain readable.
 
-POI families include entrances/exits, safe rooms, monster nests/lairs, resource veins, herb patches, monster-core caches, spirit-coin caches, ritual sites, magical-density anomalies, saturation surges, archives, hidden vaults, trap/puzzle rooms, faction camps, rescue events, merchant encounters, boss gates and boss arenas.
+POI families include entrances/exits, safe rooms, monster nests/lairs, resource veins, herb patches, monster-core caches, spirit-coin caches, ritual sites, magical-density anomalies, saturation surges, archives, hidden vaults, trap/puzzle rooms, faction camps, rescue events, merchant encounters, boss gates and boss arenas. The expanded 23-entry source-tagged POI catalogue adds Adventure Society jobs halls, Magic Society living documents, Mirage Chambers, astral apertures, proto-astral pockets, transformation zones, genesis-space territories, skill-book archives, Awakening Stone caches, quintessence deposits and more.
 
 Every tenth floor (10, 20, 30, ...) guarantees a boss arena and one floor boss. This is an **Essencebound original schedule**. Bosses are selected from a source-tagged candidate pool. Book creatures can inspire or supply a species reference, but any boss variant, new ability, rank, arena mechanic or loot rule is marked as an adaptation unless the exact source establishes it.
 
@@ -79,12 +79,12 @@ Current direction:
 ### HWFWM book canon / direct observations
 Current indexed Essence candidates include Might (Common), Dark (Uncommon), Feast (Uncommon), Rune (Epic), Discord (Epic), Sin (Legendary), Myriad (Legendary), Dimension (Legendary), plus Blood, Doom, Renewal, Potent and Vast where rarity mapping remains unresolved. Source locators are recorded in the JSON.
 
-The available Codex is explicitly incomplete. Books 1–4 and 6 have partial or focused review; Book 5 is not in the current Library source inventory; later-volume primary-text coverage is incomplete. This is not yet the complete Essence catalogue.
+The available HWFWM research compendium is explicitly a draft and its book-attested Essence catalogue is not the full Magic Society living document. The current index has 147 names: 67 with book locators and 80 community-index-only candidates. The 66 gacha candidates are book-attested names with a known rarity field; some rarity labels remain community-derived and need direct-text review. See docs/data/hwfwm_essence_catalogue.json.
 
 ### Scofox / LAW
-The inspected LAW repository has a strict rule registry: a rule is executable only when its evidence class is LAW-verified, its status is verified, and it is explicitly marked executable and approved. Its progression ledger records append-only events and deliberately contains no generic XP or rank formula.
+The inspected LAW-Dungeon M27 registry executes only law_verified + verified + executable=true + approved_for_runtime=true. Its progression ledger records append-only events and deliberately contains no generic XP or rank formula. The repository has one Dark Essence-related Book 1 observation for Midnight Eyes, but its effects are unverified and it is reference-only.
 
-The repository inspection did **not** locate a complete LAW codex. Therefore no Essence, boss, rank threshold, ability, crafting recipe or numerical progression rule is claimed LAW-verified here. Book canon and community material remain separate from LAW.
+The repository inspection did **not** locate a complete LAW codex. PROJECT-SYSTEM's separate import layer permits original game_design rules only after review and explicit approval; book_canon and inference remain reference-only. Therefore no detailed Essence, boss, rank threshold, ability, crafting recipe or numerical progression rule is claimed LAW-verified here. No complete Scofox Essence catalogue was located. Book canon and community material remain separate from LAW.
 
 ### Original game design
 Terra, its protection/portal, barren-start premise, restoration stages, POI layout, dungeon floor dimensions, every-tenth-floor boss schedule, optional boss Essence offer, NPC gift/sale choices and provisional gacha weights are Essencebound design decisions.
@@ -99,7 +99,7 @@ Terra, its protection/portal, barren-start premise, restoration stages, POI layo
 - Vendors do not sell Essences to players; an Essence sold to an NPC cannot be bought back by the player.
 - Absorption, number of slots, Confluence formation, awakening and ability unlocks are blocked behind exact source verification. An accepted item does not grant unverified abilities.
 
-The current prototype uses Common 70%, Uncommon 20%, Epic 8% and Legendary 2% as **provisional original balance weights only**. The books do not provide universal gacha percentages. These weights are not canon, not LAW and not final balance. The five-star Awakening Stone convention must not be confused with Essence rarity.
+The current prototype uses Common 70%, Uncommon 20%, Rare 8%, Epic 1.5% and Legendary 0.5% as **provisional original balance weights only**. The research registry currently indexes 147 Essence names (67 book-locator entries, 80 community-only); 66 book-attested names with known rarity are gacha candidates, although some rarity labels remain community-derived pending direct-text review. The books do not provide universal gacha percentages. These weights are not canon, not LAW and not final balance. The five-star Awakening Stone convention must not be confused with Essence rarity.
 
 ## Next research and implementation gates
 
