@@ -139,13 +139,15 @@ func extract_to_terra(terra_manager: RefCounted) -> Dictionary:
 		return {"success": false, "reason": "Clear at least one floor before extracting."}
 	var result: Dictionary = terra_manager.deposit_expedition_salvage(expedition_id, salvage)
 	if not bool(result.get("success", false)):
-		return result
+		# If Terra already recorded this expedition, a previous extraction saved
+		# the supplies but failed before the dungeon run could be closed.
+		if not terra_manager.has_processed_expedition(expedition_id):
+			return result
 	active = false
 	var err := _save()
 	if err != OK:
-		# Terra's idempotent expedition ledger prevents duplicate delivery if
-		# the inactive state cannot be written and extraction is retried.
-		return {"success": true, "reason": "Salvage deposited; run-state cleanup will retry.", "terra": result}
+		active = true
+		return {"success": false, "reason": "Salvage is safely recorded in Terra, but expedition cleanup could not be saved (error %s)." % err}
 	var deposited := salvage.duplicate(true)
 	salvage.clear()
 	expedition_changed.emit(snapshot())
