@@ -96,6 +96,8 @@ func _floor_reward(floor_number: int) -> Dictionary:
 func complete_current_floor(boss_defeated: bool = false) -> Dictionary:
 	if not active:
 		return {"success": false, "reason": "No expedition is active."}
+	if current_floor >= MAX_FLOOR and cleared_floors.has(current_floor):
+		return {"success": false, "reason": "The prototype dungeon depth limit has been reached."}
 	if cleared_floors.has(current_floor):
 		return {"success": false, "reason": "This floor is already cleared."}
 	if is_boss_floor() and not boss_defeated:
@@ -111,24 +113,23 @@ func complete_current_floor(boss_defeated: bool = false) -> Dictionary:
 	var next_bosses := boss_victories.duplicate()
 	if is_boss_floor():
 		next_bosses.append(current_floor)
-	var old_salvage := salvage
-	var old_cleared := cleared_floors
-	var old_bosses := boss_victories
+	var old_salvage := salvage.duplicate(true)
+	var old_cleared := cleared_floors.duplicate()
+	var old_bosses := boss_victories.duplicate()
+	var old_floor := current_floor
 	salvage = next_salvage
 	cleared_floors = next_cleared
 	boss_victories = next_bosses
+	var cleared_floor := current_floor
+	current_floor = mini(current_floor + 1, MAX_FLOOR)
 	var err := _save()
 	if err != OK:
 		salvage = old_salvage
 		cleared_floors = old_cleared
 		boss_victories = old_bosses
+		current_floor = old_floor
 		return {"success": false, "reason": "Could not save cleared floor (error %s)." % err}
-	var cleared_floor := current_floor
-	current_floor = mini(current_floor + 1, MAX_FLOOR)
-	err = _save()
-	if err != OK:
-		current_floor = cleared_floor
-		return {"success": false, "reason": "Floor cleared but next-floor state could not be saved (error %s)." % err}
+
 	expedition_changed.emit(snapshot())
 	return {"success": true, "floor": cleared_floor, "next_floor": current_floor, "salvage": reward, "boss_floor": is_boss_floor(cleared_floor), "reason": "Floor %d cleared. Salvage secured until extraction." % cleared_floor}
 
@@ -143,13 +144,14 @@ func extract_to_terra(terra_manager: RefCounted) -> Dictionary:
 		# the supplies but failed before the dungeon run could be closed.
 		if not terra_manager.has_processed_expedition(expedition_id):
 			return result
+	var deposited := salvage.duplicate(true)
 	active = false
+	salvage.clear()
 	var err := _save()
 	if err != OK:
 		active = true
+		salvage = deposited
 		return {"success": false, "reason": "Salvage is safely recorded in Terra, but expedition cleanup could not be saved (error %s)." % err}
-	var deposited := salvage.duplicate(true)
-	salvage.clear()
 	expedition_changed.emit(snapshot())
 	return {"success": true, "reason": "Returned safely to Terra. Salvage transferred.", "salvage": deposited, "terra": result}
 
