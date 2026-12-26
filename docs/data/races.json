@@ -45,12 +45,12 @@
         },
         {
           "slot": 2,
-          "gift_id": "human_essence_gift",
-          "name": "Essence Gift / Essence-adaptive gift",
-          "state": "latent_or_adaptive",
+          "gift_id": "human_essence_advancement",
+          "name": "Faster Essence Advancement",
+          "state": "innate",
           "evidence": "CANON",
-          "source": "Book 1, Chapter 85; Book 2, Chapters 67-68",
-          "notes": "Individual human gift evolutions include Adventurer's Tools and Quick Learner; do not assume every human receives these exact outcomes."
+          "source": "Book 1, Chapter 85",
+          "notes": "This is the second known human racial advantage described in the research. Individual human latent gifts can evolve into different utilities; Essence Gift, Adventurer's Tools, and Quick Learner are character-specific examples, not a universal fixed gift for all humans."
         },
         {
           "slot": 3,
