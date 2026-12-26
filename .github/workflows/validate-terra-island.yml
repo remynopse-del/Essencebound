@@ -1,0 +1,79 @@
+name: Validate Terra island and browser playtest
+
+on:
+  push:
+    paths:
+      - 'docs/data/terra_island.layout.json'
+      - 'docs/design/TERRA_ISLAND_AND_RECLAMATION.md'
+      - 'docs/data/hwfwm_essence_catalogue.json'
+      - 'docs/data/hwfwm_boss_candidates.json'
+      - 'docs/data/hwfwm_dungeon_poi_catalogue.json'
+      - 'tests/test_terra_island.py'
+      - 'tests/test_terra_art_import.py'
+      - 'tools/import_terra_art_starter_kit.py'
+      - 'godot/data/terra_island.layout.json'
+      - 'godot/scenes/terra_overworld.tscn'
+      - 'godot/scripts/terra_overworld.gd'
+      - 'godot/scripts/terra_restoration.gd'
+      - 'godot/scripts/dungeon_expedition.gd'
+      - 'godot/scripts/dungeon_exploration.gd'
+      - 'godot/scenes/dungeon_expedition.tscn'
+      - 'tools/import_dungeon_art_starter_kit.py'
+      - 'tests/test_dungeon_exploration.py'
+      - 'docs/art/DUNGEON_EXPLORATION.md'
+      - 'tests/test_dungeon_expedition.py'
+      - 'tests/test_terra_native_scene.py'
+      - 'playtest/terra-island/index-v01.html'
+      - '.github/workflows/validate-terra-island.yml'
+  pull_request:
+    paths:
+      - 'docs/data/terra_island.layout.json'
+      - 'docs/data/hwfwm_essence_catalogue.json'
+      - 'docs/data/hwfwm_boss_candidates.json'
+      - 'docs/data/hwfwm_dungeon_poi_catalogue.json'
+      - 'tests/test_terra_island.py'
+      - 'tests/test_terra_art_import.py'
+      - 'tools/import_terra_art_starter_kit.py'
+      - 'tests/test_dungeon_expedition.py'
+      - 'tests/test_terra_native_scene.py'
+      - 'godot/scripts/terra_overworld.gd'
+      - 'godot/scripts/terra_restoration.gd'
+      - 'godot/scripts/dungeon_expedition.gd'
+      - 'godot/scripts/dungeon_exploration.gd'
+      - 'godot/scenes/dungeon_expedition.tscn'
+      - 'tools/import_dungeon_art_starter_kit.py'
+      - 'tests/test_dungeon_exploration.py'
+      - 'docs/art/DUNGEON_EXPLORATION.md'
+      - 'godot/scenes/terra_overworld.tscn'
+      - 'godot/data/terra_island.layout.json'
+      - 'playtest/terra-island/index-v01.html'
+      - '.github/workflows/validate-terra-island.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Terra and art importer
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Check browser playtest JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('playtest/terra-island/index-v01.html').read_text(encoding='utf-8')
+          match = re.search(r'<script>(.*?)</script>', html, re.S)
+          if not match:
+              raise SystemExit('No inline script found')
+          Path('/tmp/terra-playtest.js').write_text(match.group(1), encoding='utf-8')
+          PY
+          node --check /tmp/terra-playtest.js
