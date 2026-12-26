@@ -68,10 +68,13 @@ Initial HWFWM creature candidates for later review include the Carnivorous Mandr
 The two most recent Gmail messages with exact subject R were checked. The earlier message contains the annotated Guild Refuge map, its JSON and map pack. The newer message contains dungeon, interior, enemy-animation and forest assets.
 
 Current direction:
-- Keep the established isometric terrain and FL Houses buildings for Terra's main overworld.
-- Use Small Forest Asset Pack only after checking its perspective/scale against the isometric tiles.
-- Keep top-down dungeon and 16px interior assets in separate scenes until their projection and pixel scale are compatible.
-- Use Enemy Animations Set as a dungeon-animation candidate, not as evidence for a monster's identity, rank or powers.
+- FL Houses Demo is approved for in-game commercial use by its embedded licence (no standalone resale; credit appreciated).
+- RF Catacombs is approved for commercial use in a compatible dungeon/interior scene (no standalone resale; credit optional).
+- Basic Caves and Dungeons 32px is approved for a separate top-down dungeon scene (no redistribution; creator requests credit).
+- The isometric tileset, Small Forest Asset Pack, Enemy Animations Set and 2D Pixel Dungeon pack have no embedded licence file in the inspected archives; hold them from integration until terms are confirmed. The top-down forest and dungeon art also remain separate from the isometric overworld until projection/scale is validated.
+- Dungeon Gathering RAR and Pixel 16 interiors were not fully reviewed; hold.
+- The newest R email contains two Google Drive links for Old School Isometric Assets and a dungeon pack; these were not downloaded because no connected Drive file action was available.
+- The browser preview uses procedural graybox shapes only. No third-party sprite files or raw asset packs were committed to the public repo.
 - Preserve included licences and attribution; do not redistribute raw asset packs.
 
 ## Source boundaries
