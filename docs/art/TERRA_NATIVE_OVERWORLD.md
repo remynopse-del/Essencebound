@@ -23,7 +23,7 @@ The first renderer draws the 80×60 island in 2:1 dimetric order, applies the si
 
 ## Restoration-stage visuals
 
-The scene now connects `godot/scripts/terra_restoration.gd`, which loads the authoritative stage costs from the Terra layout, checks resource requirements, deducts from a returned inventory copy, persists the stage in `user://terra_restoration.cfg`, and emits `stage_changed`. The scene exposes `try_advance_restoration(inventory)` for gameplay/UI integration and `set_restoration_stage(stage)` as a preview/debug hook. A failed requirement or failed save does not advance the stage or deduct resources.
+The scene now connects `godot/scripts/terra_restoration.gd`. It persists the current stage, resource inventory and gathered-node ledger together in `user://terra_restoration.cfg`. The HUD displays supplies and the next stage's exact material costs; the player can gather nearby authored resource nodes with **E** or the on-screen button, and request restoration from the HUD. A resource node can only be gathered once, including across reloads. Restoration checks the saved inventory, deducts the exact layout-defined costs, and writes the stage and inventory together. A failed requirement or failed save does not advance the stage or deduct resources.
 
 - Stage 0 — barren landing: no permanent settlement buildings are shown.
 - Stage 1 — Survivor Outpost: Guild Hall, Wayfarer Inn, Field Infirmary and Market Row.
