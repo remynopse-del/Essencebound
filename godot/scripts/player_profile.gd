@@ -50,6 +50,9 @@ func available_backgrounds() -> Array:
 
 func create_draft(display_name: String, race_id: String, background_id: String) -> bool:
 	last_error = ""
+	if loaded:
+		last_error = "A confirmed character already exists in this save slot. It will not be overwritten."
+		return false
 	var race: Dictionary = _find_by_id(races, race_id)
 	var background: Dictionary = _find_by_id(backgrounds, background_id)
 	if race.is_empty():
