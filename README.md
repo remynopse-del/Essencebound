@@ -12,9 +12,9 @@ A phone-first 2D fantasy RPG. The active native development track is **Godot 4.7
 
 ## Latest browser playtest
 
-[**Open Combined Guild Refuge Playtest 0.4**](https://raw.githack.com/remynopse-del/Essencebound/feature/godot-mobile-foundation/playtest/guild-refuge/combined-v04.html)
+[**Open Combined Guild Refuge Playtest 0.5**](https://raw.githack.com/remynopse-del/Essencebound/feature/godot-mobile-foundation/playtest/guild-refuge/combined-v05.html)
 
-Includes movement, gathering, Guild Steward dialogue, an optional supply request, and Character / Inventory / Abilities / Journal / Map panels. Browser state is temporary and resets on reload.
+Includes movement, gathering, Guild Steward dialogue, an optional supply request that requires returning to the Steward to complete, and Character / Inventory / Abilities / Journal / Map panels. Browser state is temporary and resets on reload.
 
 ## Run the native project
 
