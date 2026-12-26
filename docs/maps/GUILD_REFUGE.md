@@ -1,131 +1,156 @@
-# The Guild Refuge — isometric map foundation
+# The Guild Refuge — fortified isometric starting region
 
 **Project:** Essencebound  
 **Engine target:** GDevelop  
 **Platform target:** Android  
-**Status:** visual prototype; not a playable scene or collision-ready tilemap
+**Status:** visual prototype with structured tile/layout data; not yet a playable GDevelop scene
 
-## Current visual direction
+## Current art direction
 
-The earlier top-down Guild Refuge composition is superseded as the primary art-direction reference. The current prototype rebuild uses the newly supplied isometric terrain tiles, the FL Houses building sprites, Tiny Blocks for smaller structures/props, and an eight-direction knight sprite as a scale/perspective test.
+The earlier top-down composition is superseded as the primary overworld direction. The current rebuild uses the 32×32 dimetric terrain tiles from `isometric tileset.zip` and the angled settlement buildings from `FL_Houses_Demo_v1.0.zip`.
 
-The new image is named `Essencebound_Guild_Refuge_Isometric_Prototype.png` in the current working deliverables. It is a composition/layout study, not a GDevelop scene.
+The v2 map deliberately does **not** use Tiny Blocks in the main settlement. Their glossy voxel cubes are individually isometric, but they clash with the textured terrain and hand-detailed buildings at gameplay scale. Keep them available for a separate voxel-style construction experiment or a deliberately distinct sub-area.
 
-## Map dimensions and grid
+Preview deliverables created in the working session:
+- `Essencebound_Guild_Refuge_Isometric_v2.png` — labelled presentation map.
+- `Essencebound_Guild_Refuge_Isometric_v2_Raw.png` — clean raw composite.
+- `Essencebound_Guild_Refuge_Isometric_v2.layout.json` — complete layout manifest including the tile grid, POIs, resources and collision hints.
+- `Essencebound_Enemy_Boss_Asset_Review.png` — monster/boss visual review sheet.
 
-- Presentation image: 1400 × 860 px.
-- Logical world grid: 36 columns × 28 rows.
-- Terrain source tile sprites: 32 × 32 px.
-- Isometric projection step: 16 px horizontally and 8 px vertically per grid step.
-- Projection: 2:1 diamond grid.
-- Suggested player spawn: grid (15, 18), on the south-west approach to the System Beacon plaza.
+## World premise and map intent
 
-Coordinate conversion for the terrain grid:
+**USER-DEFINED ESSENCEBOUND PREMISE:** The Guild is the only remaining human sanctuary after Initialization. The survivors have not explored beyond its walls. The dense forest immediately outside is the first dangerous region, with low-tier wildlife; danger increases as players travel farther away.
+
+The v2 layout therefore shows:
+- A fortified Guild compound with a single guarded east gate.
+- The Guild Hall, Wayfarer Inn, Field Infirmary, Blacksmith, Stables, Market Row, Survivor Camp, Community Fields, Old Well and System Beacon.
+- A river and guarded crossing beyond the east gate.
+- Dense forest beyond the walls, a few low-tier wildlife candidates and nearby gathering resources.
+- A faint distant anomaly as visual foreshadowing only; it is not an accessible dungeon entrance.
+
+The starting-zone level 1–2 wildlife band is an **ESSENCEBOUND ORIGINAL implementation target**, not a claim about book canon. The broader world and progression still need their own source/evidence review.
+
+## Grid and projection
+
+- Presentation image: 1800 × 1320 px.
+- Raw composite: 1800 × 1280 px.
+- Logical grid: 44 columns × 36 rows.
+- Source terrain sprite: 32 × 32 px.
+- Projection: 2:1 dimetric/isometric; grid step 16 px horizontally and 8 px vertically.
+- Origin: (900, 135) px in the raw composite.
+- Suggested player spawn: grid (21, 23), inside the walls and south of the System Beacon.
+
+Coordinate conversion:
 - `screen_x = origin_x + (column - row) * 16`
 - `screen_y = origin_y + (column + row) * 8`
 
-The flattened prototype should be treated as a visual reference only. Rebuild the ground, structures, collision and interactions as separate GDevelop objects/layers.
+Tile source pattern:
+`isometric tileset/separated images/tile_{index:03d}.png`
 
-## Settlement layout
+Repository data files:
+- `guild_refuge_v2.layout.json` — POIs, object anchors, resource nodes and integration metadata.
+- `guild_refuge_v2.tiles.csv` — 44×36 tile-index grid, one row per logical map row.
+- `guild_refuge_v2.blocked.csv` — coarse water/wall blocked-cell hints.
 
-1. **The Guild Hall** — large sanctuary, onboarding, bounties and quest hub; grid (17, 8).
-2. **The Wayfarer Inn** — rest and social hub; grid (9, 12).
-3. **Field Infirmary** — medical services and recovery; grid (25, 14).
-4. **Blacksmith** — equipment and crafting; grid (10, 19).
-5. **Stables** — future mounts and transport; grid (23, 19).
-6. **System Beacon** — Initialization focal point; grid (17, 15).
-7. **Market Row** — trade and supplies; grid (17, 20).
-8. **Survivor Camp** — survivor NPCs and temporary shelters; around grid (13, 23).
-9. **Community Fields** — food production and gathering; around grid (6, 22).
-10. **River Bridge** — only safe crossing over the river; grid (29, 14).
-11. **System Scar / Dungeon Rift** — gated dungeon entrance on the far bank; grid (32, 5).
+## Points of interest
 
-The settlement remains a refuge surrounded by dense forest, a river crossing, nearby resources and unexplored danger. The first playable region should communicate that the Guild is a sanctuary and the forest beyond its boundaries is not yet safe.
+| Location | Grid | Purpose |
+|---|---:|---|
+| The Guild Hall | (22, 10) | Sanctuary administration, bounties and quests |
+| The Wayfarer Inn | (13, 15) | Rest and social hub |
+| Field Infirmary | (30, 15) | Medical aid and recovery |
+| Blacksmith | (14, 25) | Equipment repair and crafting |
+| Stables | (29, 25) | Future mounts and transport |
+| System Beacon | (21, 19) | Initialization focal point |
+| Old Well | (18, 20) | Settlement landmark and water source |
+| Market Row | (21, 24) | Trade and supplies |
+| Survivor Camp | (11, 26) | Temporary shelter and survivor NPCs |
+| Community Fields | (12, 24) | Food production and gathering |
+| East Gate | (35, 19) | Guarded exit from the sanctuary |
+| River Bridge | (41, 19) | Crossing beyond the gate |
+| Distant System Scar | (43, 7) | Obscured visual foreshadowing only |
 
-## Resource nodes
+Suggested door/interaction anchors are in the JSON manifest and must be verified against the final sprite placements.
 
-The current prototype marks these resource categories and grid positions:
+## Resources and wildlife
 
-| Resource | Grid |
-|---|---:|
-| Stone | (6, 4) |
-| Stone | (25, 4) |
-| Wood | (5, 21) |
-| Herbs | (25, 22) |
-| Stone | (26, 20) |
-| Wood | (32, 20) |
-| Forage | (8, 24) |
-| Herbs | (4, 17) |
+Resource marker positions:
+- Wood: (5, 22), (39, 27)
+- Stone: (4, 10), (38, 8)
+- Herbs: (4, 27), (38, 31)
+- Forage: (6, 17), (38, 22)
 
-These are layout markers, not a finished harvesting system. Before implementation, validate each node against walkability and define harvest duration, tool requirements, respawn/persistence and multiplayer authority.
+These are layout markers, not a completed harvesting system. Harvest duration, tool requirements, respawn, persistence and host authority are still to be designed and tested.
 
-## Art asset decisions
+Wildlife visual candidates:
+- Boar: `Monster_Pack_21.zip`; suitable as a forest wildlife candidate, but verify scale, facing and animation in GDevelop.
+- Brown rabbit: `Monster_Pack_Free.zip`; ambient wildlife candidate, not hostile by default.
 
-### Primary overworld assets
-- **Isometric tileset.zip:** 32 × 32 isometric terrain, grass, dirt, vegetation, rocks and water forms. This is the terrain foundation.
-- **FL_Houses_Demo_v1.0.zip:** use the angled house sprites for the Guild Hall, inn, infirmary, blacksmith and stables. Its supplied licence allows commercial/personal use and modifications, while prohibiting resale of the pack itself; credit is optional but appreciated.
-- **Tiny Blocks_1.0.zip:** 48 isometric 18 × 18 block tiles. Use for market stalls, survivor-camp details, small sheds, retaining walls and custom map props—not as the main building style where the FL Houses sprites are better. Its README says commercial use requires the paid commercial licence; retain proof of the applicable rights. Do not redistribute the pack.
-- **2D HD Character Knight.zip:** eight-direction character animation sheet. A frame is used as a player-scale preview. Treat it as a temporary character base/animation reference, not the final race-agnostic player design.
+Skeletons, vampires, bats, rats, slimes and other dungeon creatures are reserved for separate encounter/dungeon tests. Do not place high-tier boss sprites near the starting sanctuary.
 
-### Monster and animation candidates
-- **Monster_Pack_21.zip:** boar, pig and piglet sprites with idle/movement/attack sheets. Good candidates for low-danger forest wildlife, subject to a GDevelop in-world scale and directional test. The current map does not bake them into the terrain image.
-- **Enemy_Animations_Set.zip:** skeleton and vampire idle, movement, attack, damage and death strips. Candidate dungeon enemies. Validate facing directions and scale before placing them in the isometric overworld.
-- **Monster_Pack_83.zip:** Christmas-themed ghost/human/reindeer content. Reserve for an optional seasonal event; not part of the standard monster ecology.
-- **Animated Chests.zip:** candidate animated loot container. Integrate only after frame timing and pixel scale are checked.
-- **RF_Catacombs_v1.0.zip** and **2D Pixel Dungeon Asset Pack v2.0.zip:** top-down dungeon art. Do not mix their full environment sheets directly into the isometric overworld. Keep them as references or for a separate compatible dungeon scene if that visual mode is deliberately chosen.
-- **DungeonTale.zip**, **Pixel_16_interiors_v2_free.zip**, and **PixelPack_Tiles.zip:** secondary top-down/interior/terrain resources. Use selectively where the perspective and pixel scale match; do not force them into the overworld.
+## Asset decisions
 
-### Asset handling and rights
-The user states they own the rights to the supplied resources and authorizes their use in Essencebound. Preserve each pack's included licence and attribution notes anyway. Do not commit or publicly redistribute raw third-party asset archives. Commit only original game-ready derivatives and the project's own metadata once the relevant rights and licence conditions are confirmed.
+- **Primary terrain:** `isometric tileset.zip`.
+- **Primary settlement buildings:** `FL_Houses_Demo_v1.0.zip`.
+- **Tiny Blocks:** reviewed, not used in v2's main map due to style mismatch.
+- **Player preview:** one frame from `2D HD Character Knight.zip`; temporary scale/facing reference only.
+- **Wildlife previews:** boar and rabbit; full animation integration remains outstanding.
+- **Chest:** `Animated Chests.zip`; preview frame only, animation not wired.
+
+See `docs/art/EMAIL_ASSET_AUDIT.md` for the complete review of terrain, wildlife, dungeon enemies, bosses, seasonal assets, backgrounds, UI packs and licence/rights notes.
 
 ## GDevelop scene structure
 
 Recommended layers:
 - `Ground`: isometric grass, dirt paths, plaza and field ground.
-- `Water`: river surface and shoreline.
-- `TerrainProps`: rocks, vegetation, logs and resource nodes.
-- `Buildings`: building sprites and their static shadows.
-- `Actors`: player, NPCs, wildlife and monsters.
-- `Occlusion`: foreground canopies and roof/overhang elements.
-- `Interactables`: doors, beacon, resource nodes, bridge and dungeon entrance.
-- `Effects`: spell, environmental and combat effects.
-- `HUD`: Android touch controls, interaction prompt and minimap.
+- `Water`: river and shoreline.
+- `Walls`: perimeter walls, towers and gate.
+- `WorldProps`: trees, rocks, logs and gathering nodes.
+- `Buildings`: building sprites and shadows.
+- `Interactables`: doors, beacon, resource nodes and bridge trigger.
+- `Actors`: player, NPCs and wildlife.
+- `Foreground`: canopy/roof occlusion.
+- `HUD`: Android controls, interaction prompt and minimap.
 
-### Movement and collision rules
-- Water is non-walkable except at the bridge.
-- Building collision should use compact footprints, not the transparent sprite rectangle.
-- Doors and service entrances are explicit interaction points.
-- Tree collision should normally cover trunks; canopies belong on the occlusion layer.
-- The bridge is walkable and is a tactical choke point.
-- The System Beacon has an interaction radius; the crystal visual itself should not block the player.
-- The System Scar is a gated interaction/transition, not a walk-through background.
-- Resource nodes need explicit collision, harvest and respawn state.
-- Use a Y-sort or equivalent depth rule for actors and props so characters pass behind/foreground of objects correctly.
+### Collision, movement and depth
+
+- Water is blocked except at the bridge; the CSV is a coarse starting hint.
+- The perimeter wall blocks movement except at the east gate.
+- Building footprints must use compact custom collision polygons, not transparent sprite rectangles.
+- Doors are explicit interaction points.
+- Tree collision should cover trunks; canopies belong on the foreground/occlusion layer.
+- Use Y-sort/depth sorting for actors and props.
+- The beacon is interactable but should not block movement.
+- The distant scar is not accessible in this starting map.
+- Resource nodes need explicit harvest and persistence state.
 
 ### Android camera
-- Use a camera dead-zone around the player.
-- Clamp the camera to the isometric map bounds.
-- Verify touch target sizes and interaction reach at phone resolution.
-- Test foreground occlusion and label readability on a small screen.
-- Avoid scaling pixel art with non-integer blur; use nearest-neighbour scaling.
 
-## Implementation sequence
+- Use a player camera dead-zone and clamp to map bounds.
+- Test at the phone's actual aspect ratio and minimum supported resolution.
+- Keep interaction targets large enough for touch.
+- Use nearest-neighbour scaling and avoid sub-pixel shimmer.
+- Check roof/canopy occlusion and label/HUD readability on a small screen.
 
-1. Import the selected terrain tiles and house sprites as separate GDevelop assets.
-2. Rebuild the 36 × 28 isometric ground grid and river.
-3. Add bridge deck and verify path continuity.
-4. Place buildings and define compact collision footprints/door triggers.
-5. Add depth sorting, tree canopy occlusion and player movement.
-6. Test the knight animation at final in-world scale, then replace/adapt it for character creation races.
-7. Add Guild, inn, infirmary, blacksmith and stable NPC/service interactions.
+## Implementation order
+
+1. Import the selected isometric terrain tiles and FL Houses sprites into the GDevelop project.
+2. Rebuild the 44×36 ground grid from the tile CSV.
+3. Add the river, bridge, perimeter wall, towers and east gate.
+4. Place buildings and define their footprints and door triggers.
+5. Implement player movement, Y-sort, camera bounds and touch controls.
+6. Verify the knight animation at gameplay scale; replace/adapt it for the chosen player race and appearance.
+7. Add Guild/inn/infirmary/blacksmith/stable service NPC interactions.
 8. Add resource nodes and persistent harvesting.
-9. Add forest wildlife and dungeon enemy animations only after perspective validation.
-10. Add the System Scar transition and Android camera/touch tests.
+9. Integrate low-tier wildlife and test their full animations.
+10. Build a separate dungeon test scene for skeleton/vampire/Enemy Galore sprites.
+11. Add the distant System Scar transition only when progression is ready.
+12. Test on Android.
 
 ## Known limitations
 
 - No editable GDevelop project was available in this task.
-- The map is a flattened visual prototype, not a playable GDevelop scene.
-- Collision polygons, navigation, NPC schedules, harvesting, doors, transitions, save/load and multiplayer authority are not implemented.
-- Monster animation sheets have not yet been imported or tested in GDevelop.
-- The Google Drive links for the Lords Of Pain old-school isometric demo and the additional dungeon pack could not be downloaded because the connected browser automation wallet had insufficient funds. Do not claim those linked packs were inspected or used.
+- The map image is a flattened visual prototype; the CSV and JSON are engine-friendly data, not a GDevelop scene.
+- Collision polygons, NPC schedules, harvesting, doors, transitions, save/load and multiplayer authority are not implemented.
+- Monster and boss animation sheets have been inspected but not imported or tested in GDevelop.
+- The two Google Drive links in the first `R` email have not yet been retrieved; their assets and licence terms remain unknown.
