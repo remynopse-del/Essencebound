@@ -37,28 +37,31 @@
 
 **Gate:** Movement, facing, interaction, and camera remain reliable on the phone.
 
-## Stage 3 — Core RPG data
+## Stage 3 — Core RPG data and character creation
 
-- [ ] Define player data structure and variable naming.
-- [ ] Add health and resource values.
-- [ ] Add attributes and character panel.
-- [ ] Add inventory data and a basic inventory screen.
-- [ ] Add equipment slots only after inventory data works.
-- [ ] Add save/load only after data structures are stable.
+- [ ] Import and validate `docs/data/races.json`, `backgrounds.json`, and `character.schema.json` into the GDevelop data layer.
+- [ ] Build the race/Nature selection screen.
+- [ ] Build the Earth background selection screen.
+- [ ] Build appearance and character review screens.
+- [ ] Calculate attributes from baseline + race allocation + background allocation.
+- [ ] Display six racial-gift slots with verified/latent/unknown states.
+- [ ] Persist the confirmed character before entering Initialization.
+- [ ] Add save/load and schema versioning.
 
-**Gate:** Values persist correctly across scene changes and a save/reload test.
+**Gate:** Every enabled race and every background can be selected; totals match the data; all six gift slots display correctly; save/reload preserves the character.
 
 ## Stage 4 — Essence and abilities
 
 - [ ] Write a documented Essencebound rules specification.
 - [ ] Separate source-supported inspiration from original mechanics.
-- [ ] Define essence acquisition and combination rules.
+- [ ] Define boss-only Essence acquisition and reward-claim persistence.
 - [ ] Define ability data: name, description, cost, cooldown, targeting, effect.
 - [ ] Build one test ability end-to-end.
 - [ ] Add ability UI and feedback.
-- [ ] Test edge cases: insufficient resource, cooldown, scene change, invalid target.
+- [ ] Add an ability-specific tutorial after the introductory boss.
+- [ ] Test edge cases: insufficient resource, cooldown, scene change, invalid target, reconnect during reward reveal.
 
-**Gate:** One ability can be acquired, displayed, activated, and tested reliably.
+**Gate:** One ability can be acquired, displayed, activated, and tested reliably; a boss reward cannot be rerolled by reconnecting.
 
 ## Stage 5 — Combat and enemies
 
@@ -70,15 +73,26 @@
 
 **Gate:** A complete small encounter can be played and repeated without soft-locks.
 
-## Stage 6 — Content and progression
+## Stage 6 — Local Wi-Fi multiplayer prototype
+
+- [ ] Build a separate two-phone LAN test scene.
+- [ ] Compare THNK/Geckos host-IP networking with other documented options.
+- [ ] Test with internet disconnected on the same Wi-Fi network.
+- [ ] Test host authority, reconnect, latency, Android permissions, and app pause/resume.
+- [ ] Integrate only after the test passes; defer host migration.
+
+**Gate:** Two Android devices can join a local session reliably and the host validates shared outcomes.
+
+## Stage 7 — Content and progression
 
 - [ ] Add progression and rank rules.
 - [ ] Add loot and rewards.
 - [ ] Add quests and dialogue choices.
 - [ ] Expand environments only after the core loop is stable.
 - [ ] Add audio and visual effects with clear licences.
+- [ ] Continue race-by-race book verification before unlocking incomplete racial gift profiles.
 
-## Stage 7 — Release preparation
+## Stage 8 — Release preparation
 
 - [ ] Complete device testing.
 - [ ] Test save/reload and scene transitions.
