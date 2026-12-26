@@ -1,13 +1,13 @@
 # The Guild Refuge — fortified isometric starting region
 
 **Project:** Essencebound  
-**Engine target:** GDevelop  
+**Engine target:** Godot 4.7.x (GDScript, GL Compatibility)  
 **Platform target:** Android  
-**Status:** visual prototype with structured tile/layout data; not yet a playable GDevelop scene
+**Status:** visual prototype + structured map data; initial native Godot graybox scaffold added in PR #3, not yet Godot-runtime-tested
 
 ## Current art direction
 
-The earlier top-down composition is superseded as the primary overworld direction. The current rebuild uses the 32×32 dimetric terrain tiles from `isometric tileset.zip` and the angled settlement buildings from `FL_Houses_Demo_v1.0.zip`.
+The supplied `Essencebound_Guild_Refuge_Map.json` identifies the source concept as a 32×24 top-down map (1536×1152 px, 48 px reference grid) with its own POI and resource coordinates. Preserve that source layout as the settlement-design reference. The 44×36 isometric v2 is a separate projection/art exploration using the 32×32 dimetric terrain tiles from `isometric tileset.zip` and angled settlement buildings from `FL_Houses_Demo_v1.0.zip`; it must not silently replace the source map's geography. Any final isometric conversion should map the original POI/resource relationships deliberately and document coordinate changes.
 
 The v2 map deliberately does **not** use Tiny Blocks in the main settlement. Their glossy voxel cubes are individually isometric, but they clash with the textured terrain and hand-detailed buildings at gameplay scale. Keep them available for a separate voxel-style construction experiment or a deliberately distinct sub-area.
 
@@ -83,7 +83,7 @@ Resource marker positions:
 These are layout markers, not a completed harvesting system. Harvest duration, tool requirements, respawn, persistence and host authority are still to be designed and tested.
 
 Wildlife visual candidates:
-- Boar: `Monster_Pack_21.zip`; suitable as a forest wildlife candidate, but verify scale, facing and animation in GDevelop.
+- Boar: `Monster_Pack_21.zip`; suitable as a forest wildlife candidate, but verify scale, facing and animation in Godot.
 - Brown rabbit: `Monster_Pack_Free.zip`; ambient wildlife candidate, not hostile by default.
 
 Skeletons, vampires, bats, rats, slimes and other dungeon creatures are reserved for separate encounter/dungeon tests. Do not place high-tier boss sprites near the starting sanctuary.
@@ -99,7 +99,7 @@ Skeletons, vampires, bats, rats, slimes and other dungeon creatures are reserved
 
 See `docs/art/EMAIL_ASSET_AUDIT.md` for the complete review of terrain, wildlife, dungeon enemies, bosses, seasonal assets, backgrounds, UI packs and licence/rights notes.
 
-## GDevelop scene structure
+## Godot scene structure
 
 Recommended layers:
 - `Ground`: isometric grass, dirt paths, plaza and field ground.
@@ -134,7 +134,7 @@ Recommended layers:
 
 ## Implementation order
 
-1. Import the selected isometric terrain tiles and FL Houses sprites into the GDevelop project.
+1. Import the selected isometric terrain tiles and FL Houses sprites into the Godot project.
 2. Rebuild the 44×36 ground grid from the tile CSV.
 3. Add the river, bridge, perimeter wall, towers and east gate.
 4. Place buildings and define their footprints and door triggers.
@@ -149,7 +149,7 @@ Recommended layers:
 
 ## Browser playtest prototype
 
-A separate browser graybox is available at `playtest/guild-refuge/index.html`. It is a lightweight interaction test, not the GDevelop runtime or final art. It currently exercises:
+A separate browser graybox is available at `playtest/guild-refuge/index.html`. It is a lightweight interaction test, not the Godot runtime or final art. It currently exercises:
 - Isometric map rendering and player movement (keyboard and touch-pad controls).
 - Basic blocking at the wall perimeter, buildings and river.
 - Nearby POI interaction panels.
@@ -157,12 +157,13 @@ A separate browser graybox is available at `playtest/guild-refuge/index.html`. I
 
 Live browser preview: https://raw.githack.com/remynopse-del/Essencebound/feature/guild-refuge-map-foundation/playtest/guild-refuge/index.html
 
-Browser checks performed: canvas renders; keyboard movement; touch-pad movement simulation; System Beacon and East Gate interaction panels; resource HUD displays a separate forage counter; no page horizontal overflow was reported by the browser harness. The automated browser harness reported no runtime errors. This is a graybox smoke test only; it does not verify GDevelop import, Android device performance, or the full 44×36 collision model.
+Browser checks performed: canvas renders; keyboard movement; touch-pad movement simulation; System Beacon and East Gate interaction panels; resource HUD displays a separate forage counter; the browser harness reported no horizontal overflow in its mobile viewport check. The automated browser harness reported no runtime errors. This is a graybox smoke test only; it does not verify Godot import, Android device performance, or the full 44×36 collision model.
 
 ## Known limitations
 
 - No editable GDevelop project was available in this task.
-- The map image is a flattened visual prototype; the CSV and JSON are engine-friendly data, not a GDevelop scene.
+- The map image is a flattened visual prototype; the CSV and JSON are engine-friendly data, not a Godot scene.
 - Collision polygons, NPC schedules, harvesting, doors, transitions, save/load and multiplayer authority are not implemented.
 - Monster and boss animation sheets have been inspected but not imported or tested in GDevelop.
 - The two Google Drive links in the first `R` email have not yet been retrieved; their assets and licence terms remain unknown.
+\n\n## Native Godot foundation\n\nThe first Godot 4.7.x scaffold is in `godot/` on [PR #3](https://github.com/remynopse-del/Essencebound/pull/3). It contains a graybox scene, basic movement, approximate collision, POI interactions, gathering counters and first-pass touch input. It has not yet been opened or run in Godot; do not treat it as runtime-verified. The browser build is a separate HTML smoke-test prototype and does not test the GDScript project.\n
