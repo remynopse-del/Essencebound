@@ -78,7 +78,7 @@ class TerraIslandMapTests(unittest.TestCase):
         self.assertGreaterEqual(len(assets), 18)
         self.assertTrue(any("isometric tileset.zip" in x["file"] for x in assets))
         self.assertTrue(any("FL_Houses_Demo_v1.0.zip" in x["file"] for x in assets))
-        self.assertTrue(any("user confirms" in x["use"].lower() or "authorizes" in x["use"].lower() for x in assets))
+        self.assertTrue(all({"file", "source", "role", "use"} <= set(x) for x in assets))
 
 
 if __name__ == "__main__":
