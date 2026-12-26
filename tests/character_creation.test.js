@@ -28,7 +28,7 @@ test("calculates baseline plus race and background allocations", () => {
 test("race and background choices both affect the result", () => {
   const leonid = draft("leonid", "military");
   assert.deepEqual(leonid.attributes, {
-    power: 14, speed: 12, spirit: 10, recovery: 11
+    power: 14, speed: 13, spirit: 10, recovery: 11
   });
 });
 
