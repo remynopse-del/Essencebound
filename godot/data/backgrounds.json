@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "evidence": "ESSENCEBOUND_ORIGINAL",
+  "design_rule": "Backgrounds represent the player's pre-Initialization life on Earth. They grant learned skills and mundane equipment, never Essence abilities or racial gifts.",
+  "attribute_model": {
+    "baseline": {
+      "power": 10,
+      "speed": 10,
+      "spirit": 10,
+      "recovery": 10
+    },
+    "allocation_points": 4,
+    "notes": "Temporary balance values. Each background spends exactly four points; revise only through playtesting."
+  },
+  "backgrounds": [
+    {
+      "id": "military",
+      "name": "Military",
+      "attributes": {
+        "power": 2,
+        "speed": 1,
+        "spirit": 0,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "weapon_handling",
+        "tactical_awareness",
+        "field_discipline"
+      ],
+      "equipment": [
+        "field_kit",
+        "utility_knife"
+      ],
+      "context_tags": [
+        "military",
+        "discipline"
+      ]
+    },
+    {
+      "id": "police",
+      "name": "Police",
+      "attributes": {
+        "power": 1,
+        "speed": 1,
+        "spirit": 1,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "observation",
+        "de_escalation",
+        "restraint"
+      ],
+      "equipment": [
+        "flashlight",
+        "first_aid_pouch"
+      ],
+      "context_tags": [
+        "law_enforcement",
+        "investigation"
+      ]
+    },
+    {
+      "id": "paramedic",
+      "name": "Paramedic",
+      "attributes": {
+        "power": 0,
+        "speed": 1,
+        "spirit": 1,
+        "recovery": 2
+      },
+      "proficiencies": [
+        "first_aid",
+        "triage",
+        "emergency_response"
+      ],
+      "equipment": [
+        "medical_kit",
+        "trauma_shears"
+      ],
+      "context_tags": [
+        "medical",
+        "emergency"
+      ]
+    },
+    {
+      "id": "doctor",
+      "name": "Doctor",
+      "attributes": {
+        "power": 0,
+        "speed": 0,
+        "spirit": 2,
+        "recovery": 2
+      },
+      "proficiencies": [
+        "diagnosis",
+        "anatomy",
+        "clinical_knowledge"
+      ],
+      "equipment": [
+        "medical_bag",
+        "notebook"
+      ],
+      "context_tags": [
+        "medical",
+        "research"
+      ]
+    },
+    {
+      "id": "scientist",
+      "name": "Scientist",
+      "attributes": {
+        "power": 0,
+        "speed": 0,
+        "spirit": 3,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "analysis",
+        "experimentation",
+        "research"
+      ],
+      "equipment": [
+        "field_notebook",
+        "sample_vials"
+      ],
+      "context_tags": [
+        "science",
+        "research"
+      ]
+    },
+    {
+      "id": "engineer",
+      "name": "Engineer",
+      "attributes": {
+        "power": 1,
+        "speed": 0,
+        "spirit": 2,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "mechanical_analysis",
+        "repair",
+        "structural_knowledge"
+      ],
+      "equipment": [
+        "multitool",
+        "measuring_kit"
+      ],
+      "context_tags": [
+        "engineering",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "programmer",
+      "name": "Programmer",
+      "attributes": {
+        "power": 0,
+        "speed": 1,
+        "spirit": 2,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "computing",
+        "logic",
+        "troubleshooting"
+      ],
+      "equipment": [
+        "phone",
+        "portable_power_bank"
+      ],
+      "context_tags": [
+        "technology",
+        "computing"
+      ]
+    },
+    {
+      "id": "athlete",
+      "name": "Athlete",
+      "attributes": {
+        "power": 1,
+        "speed": 2,
+        "spirit": 0,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "athletics",
+        "coordination",
+        "conditioning"
+      ],
+      "equipment": [
+        "training_clothes",
+        "water_bottle"
+      ],
+      "context_tags": [
+        "sport",
+        "fitness"
+      ]
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "attributes": {
+        "power": 1,
+        "speed": 2,
+        "spirit": 1,
+        "recovery": 0
+      },
+      "proficiencies": [
+        "tracking",
+        "fieldcraft",
+        "animal_sign"
+      ],
+      "equipment": [
+        "hunting_knife",
+        "field_pack"
+      ],
+      "context_tags": [
+        "wilderness",
+        "wildlife"
+      ]
+    },
+    {
+      "id": "farmer",
+      "name": "Farmer",
+      "attributes": {
+        "power": 2,
+        "speed": 0,
+        "spirit": 0,
+        "recovery": 2
+      },
+      "proficiencies": [
+        "agriculture",
+        "animal_handling",
+        "weather_sense"
+      ],
+      "equipment": [
+        "work_gloves",
+        "hand_tool"
+      ],
+      "context_tags": [
+        "agriculture",
+        "animals"
+      ]
+    },
+    {
+      "id": "mechanic",
+      "name": "Mechanic",
+      "attributes": {
+        "power": 1,
+        "speed": 1,
+        "spirit": 1,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "vehicle_repair",
+        "mechanical_diagnosis",
+        "improvisation"
+      ],
+      "equipment": [
+        "tool_roll",
+        "work_gloves"
+      ],
+      "context_tags": [
+        "vehicles",
+        "machinery"
+      ]
+    },
+    {
+      "id": "craftsman",
+      "name": "Craftsman",
+      "attributes": {
+        "power": 1,
+        "speed": 1,
+        "spirit": 1,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "crafting",
+        "material_knowledge",
+        "precision_work"
+      ],
+      "equipment": [
+        "tool_kit",
+        "utility_apron"
+      ],
+      "context_tags": [
+        "craft",
+        "materials"
+      ]
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "attributes": {
+        "power": 0,
+        "speed": 1,
+        "spirit": 2,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "communication",
+        "instruction",
+        "research"
+      ],
+      "equipment": [
+        "notebook",
+        "stationery"
+      ],
+      "context_tags": [
+        "education",
+        "communication"
+      ]
+    },
+    {
+      "id": "business_owner",
+      "name": "Business Owner",
+      "attributes": {
+        "power": 0,
+        "speed": 1,
+        "spirit": 2,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "negotiation",
+        "organisation",
+        "resource_management"
+      ],
+      "equipment": [
+        "ledger",
+        "personal_bag"
+      ],
+      "context_tags": [
+        "business",
+        "trade"
+      ]
+    },
+    {
+      "id": "security_guard",
+      "name": "Security Guard",
+      "attributes": {
+        "power": 1,
+        "speed": 1,
+        "spirit": 1,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "situational_awareness",
+        "access_control",
+        "de_escalation"
+      ],
+      "equipment": [
+        "flashlight",
+        "whistle"
+      ],
+      "context_tags": [
+        "security",
+        "observation"
+      ]
+    },
+    {
+      "id": "civilian",
+      "name": "Ordinary Civilian",
+      "attributes": {
+        "power": 1,
+        "speed": 1,
+        "spirit": 1,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "adaptability",
+        "everyday_problem_solving",
+        "local_knowledge"
+      ],
+      "equipment": [
+        "phone",
+        "everyday_bag"
+      ],
+      "context_tags": [
+        "civilian",
+        "local_community"
+      ]
+    },
+    {
+      "id": "firefighter",
+      "name": "Firefighter",
+      "attributes": {
+        "power": 1,
+        "speed": 1,
+        "spirit": 0,
+        "recovery": 2
+      },
+      "proficiencies": [
+        "rescue",
+        "hazard_awareness",
+        "team_response"
+      ],
+      "equipment": [
+        "rescue_gloves",
+        "utility_knife"
+      ],
+      "context_tags": [
+        "emergency_services",
+        "rescue"
+      ]
+    },
+    {
+      "id": "martial_artist",
+      "name": "Martial Artist",
+      "attributes": {
+        "power": 1,
+        "speed": 2,
+        "spirit": 0,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "unarmed_combat",
+        "balance",
+        "discipline"
+      ],
+      "equipment": [
+        "training_wraps",
+        "training_clothes"
+      ],
+      "context_tags": [
+        "martial_arts",
+        "discipline"
+      ]
+    },
+    {
+      "id": "chef",
+      "name": "Chef",
+      "attributes": {
+        "power": 0,
+        "speed": 1,
+        "spirit": 1,
+        "recovery": 2
+      },
+      "proficiencies": [
+        "cooking",
+        "ingredient_knowledge",
+        "kitchen_tool_use"
+      ],
+      "equipment": [
+        "chef_knife",
+        "small_kit"
+      ],
+      "context_tags": [
+        "food",
+        "hospitality"
+      ]
+    },
+    {
+      "id": "miner",
+      "name": "Miner",
+      "attributes": {
+        "power": 2,
+        "speed": 0,
+        "spirit": 0,
+        "recovery": 2
+      },
+      "proficiencies": [
+        "ore_recognition",
+        "heavy_work",
+        "cave_safety"
+      ],
+      "equipment": [
+        "work_lamp",
+        "work_gloves"
+      ],
+      "context_tags": [
+        "mining",
+        "geology"
+      ]
+    },
+    {
+      "id": "criminal",
+      "name": "Criminal",
+      "attributes": {
+        "power": 0,
+        "speed": 2,
+        "spirit": 1,
+        "recovery": 1
+      },
+      "proficiencies": [
+        "stealth",
+        "lock_mechanics",
+        "streetwise"
+      ],
+      "equipment": [
+        "plain_clothes",
+        "small_tool"
+      ],
+      "context_tags": [
+        "underworld",
+        "streetwise"
+      ]
+    }
+  ]
+}
