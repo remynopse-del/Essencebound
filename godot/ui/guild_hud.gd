@@ -11,11 +11,18 @@ const PAPER := Color("#d9c79e")
 var panel_layer: PanelContainer
 var panel_title: Label
 var panel_body: Label
+var vitals_label: Label
+var essence_label: Label
+var profile: Node
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_hud()
 	_build_panel()
+	profile = get_node_or_null("/root/PlayerProfile")
+	if profile != null:
+		profile.profile_changed.connect(_refresh_profile)
+	_refresh_profile()
 	_resized()
 
 func _notification(what: int) -> void:
@@ -48,10 +55,10 @@ func _build_hud() -> void:
 	var vitals := VBoxContainer.new()
 	vitals.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(vitals)
-	var health := Label.new()
-	health.text = "♥  100 / 100     •     LEVEL 1"
-	health.add_theme_color_override("font_color", GOLD_LIGHT)
-	vitals.add_child(health)
+	vitals_label = Label.new()
+	vitals_label.text = "♥  NO CHARACTER SAVE LOADED"
+	vitals_label.add_theme_color_override("font_color", GOLD_LIGHT)
+	vitals.add_child(vitals_label)
 	var hp := ProgressBar.new()
 	hp.max_value = 100
 	hp.value = 100
@@ -60,11 +67,11 @@ func _build_hud() -> void:
 	hp.add_theme_stylebox_override("background", _style(Color("#49352c"), Color("#49352c"), 0, 3))
 	hp.add_theme_stylebox_override("fill", _style(Color("#a84b3e"), Color("#a84b3e"), 0, 3))
 	vitals.add_child(hp)
-	var essence := Label.new()
-	essence.text = "✦  ESSENCE: DORMANT     •     XP 0 / 100"
-	essence.add_theme_color_override("font_color", GOLD_LIGHT)
-	essence.add_theme_font_size_override("font_size", 12)
-	vitals.add_child(essence)
+	essence_label = Label.new()
+	essence_label.text = "✦  ESSENCE: NONE"
+	essence_label.add_theme_color_override("font_color", GOLD_LIGHT)
+	essence_label.add_theme_font_size_override("font_size", 12)
+	vitals.add_child(essence_label)
 
 	var left := VBoxContainer.new()
 	left.anchor_left = 0.02
@@ -152,8 +159,8 @@ func _open_panel(panel_name: String) -> void:
 		interaction_requested.emit()
 		return
 	var descriptions := {
-		"character": "ADVENTURER  •  LEVEL 1\nHealth 100 / 100\nEssence dormant\nAttributes and equipment will be connected to the character save.",
-		"inventory": "INVENTORY\nWeapons  •  Armour  •  Consumables\nMaterials: Wood 0   Stone 0   Herbs 0   Forage 0",
+		"character": _character_summary(),
+		"inventory": _inventory_summary(),
 		"journal": "JOURNAL\nFirst Days\nSurvivors have gathered behind the Guild's walls. The forest beyond the East Gate remains unexplored.",
 		"map": "THE GUILD REFUGE\nKnown: Guild Hall, Wayfarer Inn, Field Infirmary, Market Row and East Gate.\nBeyond the walls: unexplored.",
 		"abilities": "ABILITIES\nEssence: Dormant\nBasic attack: available\nNo Essence abilities have been learned."
@@ -188,3 +195,38 @@ func _style(fill: Color, border: Color, border_size: int, radius: int) -> StyleB
 	box.content_margin_top = 7
 	box.content_margin_bottom = 7
 	return box
+
+func _refresh_profile() -> void:
+	if vitals_label == null or essence_label == null:
+		return
+	if profile == null or not profile.loaded:
+		vitals_label.text = "♥  NO CHARACTER SAVE LOADED"
+		essence_label.text = "✦  CREATE A CHARACTER TO BEGIN"
+		return
+	var attrs: Dictionary = profile.get_attributes()
+	vitals_label.text = "♙  %s  •  %s / %s" % [profile.get_display_name(), profile.get_race_id().capitalize(), profile.get_background_id().replace("_", " ").capitalize()]
+	essence_label.text = "✦  POWER %s   SPEED %s   SPIRIT %s   RECOVERY %s" % [attrs.get("power", 0), attrs.get("speed", 0), attrs.get("spirit", 0), attrs.get("recovery", 0)]
+
+func _character_summary() -> String:
+	if profile == null or not profile.loaded:
+		return "NO CHARACTER SAVE\nCreate a character using the existing character-creation flow.\nExpected save: user://character.json (schema version 1)."
+	var attrs: Dictionary = profile.get_attributes()
+	var lines := ["%s  •  LEVEL 1" % profile.get_display_name(), "Nature: %s" % profile.get_race_id().capitalize(), "Background: %s" % profile.get_background_id().replace("_", " ").capitalize(), "", "ATTRIBUTES"]
+	for key in ["power", "speed", "spirit", "recovery"]:
+		lines.append("%s: %s" % [key.capitalize(), attrs.get(key, 0)])
+	lines.append("")
+	lines.append("Racial gift slots: %s" % profile.get_racial_gifts().size())
+	lines.append("Essences: %s" % profile.get_essences().size())
+	return "\n".join(lines)
+
+func _inventory_summary() -> String:
+	if profile == null or not profile.loaded:
+		return "NO CHARACTER SAVE LOADED\nStarting equipment will appear here after character creation."
+	var lines := ["STARTING EQUIPMENT"]
+	for item in profile.get_equipment():
+		lines.append("• %s" % str(item).replace("_", " ").capitalize())
+	lines.append("")
+	lines.append("BACKGROUND SKILLS")
+	for skill in profile.get_background_skills():
+		lines.append("• %s" % str(skill.get("skill_id", "unknown")).replace("_", " ").capitalize())
+	return "\n".join(lines)
