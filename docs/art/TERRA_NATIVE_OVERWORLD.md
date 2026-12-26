@@ -33,6 +33,12 @@ The scene now connects `godot/scripts/terra_restoration.gd`. It persists the cur
 
 The selected building crops are drawn from the supplied `ready_to_use_houses.png` atlas, at half source resolution, sorted by logical depth. These are visual stand-ins chosen for composition and settlement readability; they do not assert that the original art depicts the named institutions. The restoration-stage definitions and costs remain authoritative in the layout JSON.
 
+## Dungeon expedition connection
+
+The System Dungeon gate becomes usable after the Survivor Outpost (restoration stage 1). Interacting with the gate starts a persistent expedition; the HUD shows the current floor and unbanked salvage. Interacting with the Portal of Refuge extracts and transfers salvage into Terra's persistent inventory. Terra records each deposited expedition ID, so retrying an interrupted extraction cannot duplicate supplies.
+
+`godot/scripts/dungeon_expedition.gd` owns the expedition state machine and saves the active run, floor, cleared-floor ledger, boss victories and unbanked salvage in `user://dungeon_expedition.cfg`. It deliberately does not simulate combat. A future combat/encounter layer must call `complete_current_floor()` only after a floor is actually cleared, and must report `boss_defeated=true` on every tenth floor. Every tenth floor is a boss gate; the schedule is Essencebound original design. Prototype salvage values are also original balance values, not HWFWM or LAW drops. Monster cores are included only on scheduled boss floors in this prototype. No Essence is granted by this salvage system.
+
 ## Current scope and limitations
 
 - This is still a custom `Node2D` renderer, not a completed Godot TileSet/TileMap.
