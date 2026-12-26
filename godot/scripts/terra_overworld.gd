@@ -250,12 +250,14 @@ func _interact_nearby() -> void:
 		if poi_id == "dungeon_gate":
 			if restoration_stage < 1:
 				status_label.text = "The System Dungeon remains sealed until Terra reaches Survivor Outpost."
-			elif dungeon_manager.active:
-				status_label.text = "An expedition is already active. Return to the Portal of Refuge to extract."
 			else:
-				var run_id := "terra_%d" % int(Time.get_unix_time_from_system())
-				var started: Dictionary = dungeon_manager.start_expedition(run_id)
-				status_label.text = str(started.get("reason", ""))
+				if not dungeon_manager.active:
+					var run_id := "terra_%d" % int(Time.get_unix_time_from_system())
+					var started: Dictionary = dungeon_manager.start_expedition(run_id)
+					status_label.text = str(started.get("reason", ""))
+					if not bool(started.get("success", false)):
+						return
+				get_tree().change_scene_to_file("res://scenes/dungeon_expedition.tscn")
 		elif poi_id == "refuge_portal" and dungeon_manager.active:
 			var extracted: Dictionary = dungeon_manager.extract_to_terra(restoration_manager)
 			status_label.text = str(extracted.get("reason", ""))
