@@ -191,11 +191,15 @@
     },
     {
       "file": "2D HD Character Knight.zip",
-      "use": "eight-direction player sprite preview; replace/adapt for race-specific player design"
+      "use": "eight-direction player idle preview; replace/adapt for race-specific player design"
+    },
+    {
+      "file": "Animated Chests.zip",
+      "use": "closed chest frame placed near Guild-to-plaza route; animation still needs engine integration"
     },
     {
       "file": "Monster_Pack_21.zip",
-      "use": "candidate forest boar/pig wildlife; verify scale and orientation"
+      "use": "boar idle frame placed at forest edge; full directional animation needs GDevelop validation"
     },
     {
       "file": "Enemy_Animations_Set.zip",
@@ -204,10 +208,6 @@
     {
       "file": "Monster_Pack_83.zip",
       "use": "seasonal Christmas-themed event assets only"
-    },
-    {
-      "file": "Animated Chests.zip",
-      "use": "candidate animated loot containers after frame/scale validation"
     },
     {
       "file": "RF_Catacombs_v1.0.zip",
@@ -230,13 +230,16 @@
       "use": "secondary 32px terrain palette; perspective validation required"
     }
   ],
-  "art_direction": "Use the isometric terrain set as the overworld foundation, FL Houses for settlement architecture, Tiny Blocks for small props, and the 8-direction character set as the player animation base. Avoid mixing top-down environment sheets into the isometric overworld.",
+  "art_direction": "Use the isometric terrain set as the overworld foundation, FL Houses for settlement architecture, Tiny Blocks for small props, and the 8-direction character set as a temporary player animation base. A boar idle frame and chest prop are shown as compatibility tests. Validate all actor scale and facing in GDevelop; do not mix full top-down environments into the isometric overworld.",
   "implementation_notes": [
     "Flattened preview only; no GDevelop scene or collision polygons created.",
     "Ground projection: screen_x=origin_x+(column-row)*16; screen_y=origin_y+(column+row)*8.",
     "Water blocked except at bridge.",
     "Building footprints use compact collision shapes and explicit door triggers.",
     "Use Y-sort/depth sorting for actors and occluding props.",
-    "Monster sprite sheets require scale/orientation validation before adoption."
+    "Boar is a static idle-frame preview only; implement its full idle/movement/attack sequence from the spritesheet in GDevelop.",
+    "The chest is a static frame preview; implement its open/close animation and interaction in GDevelop.",
+    "Knight frame is a temporary 8-direction scale test, not the final race-specific player art.",
+    "Monster sprites must be tested at in-world scale and directional orientation before adoption."
   ]
 }
