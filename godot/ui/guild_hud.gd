@@ -14,6 +14,14 @@ var panel_body: Label
 var vitals_label: Label
 var essence_label: Label
 var profile: Node
+var panel_column: VBoxContainer
+var creation_name: LineEdit
+var race_picker: OptionButton
+var background_picker: OptionButton
+var creation_status: Label
+var creation_preview := false
+var creation_controls: VBoxContainer
+var confirm_button: Button
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -96,7 +104,7 @@ func _build_hud() -> void:
 	nav.anchor_bottom = 0.70
 	nav.add_theme_constant_override("separation", 6)
 	add_child(nav)
-	for entry in [["♙", "character"], ["▤", "inventory"], ["☷", "journal"], ["⌖", "map"], ["✧", "abilities"]]:
+	for entry in [["＋", "create"], ["♙", "character"], ["▤", "inventory"], ["☷", "journal"], ["⌖", "map"], ["✧", "abilities"]]:
 		var button := Button.new()
 		button.text = entry[0]
 		button.tooltip_text = entry[1].capitalize()
@@ -133,11 +141,11 @@ func _build_panel() -> void:
 	panel_layer.anchor_bottom = 0.80
 	panel_layer.add_theme_stylebox_override("panel", _style(Color("#211d17f5"), GOLD, 2, 10))
 	add_child(panel_layer)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 12)
-	panel_layer.add_child(column)
+	panel_column = VBoxContainer.new()
+	panel_column.add_theme_constant_override("separation", 12)
+	panel_layer.add_child(panel_column)
 	var header := HBoxContainer.new()
-	column.add_child(header)
+	panel_column.add_child(header)
 	panel_title = Label.new()
 	panel_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel_title.add_theme_color_override("font_color", GOLD_LIGHT)
@@ -152,7 +160,8 @@ func _build_panel() -> void:
 	panel_body.add_theme_color_override("font_color", PAPER)
 	panel_body.add_theme_font_size_override("font_size", 16)
 	panel_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(panel_body)
+	panel_column.add_child(panel_body)
+	_build_creation_controls()
 
 func _open_panel(panel_name: String) -> void:
 	if panel_name == "talk":
@@ -167,6 +176,10 @@ func _open_panel(panel_name: String) -> void:
 	}
 	panel_title.text = panel_name.to_upper()
 	panel_body.text = descriptions.get(panel_name, "No details available.")
+	creation_controls.visible = panel_name == "create"
+	panel_body.visible = panel_name != "create"
+	if panel_name == "create":
+		_reset_creation_form()
 	panel_layer.show()
 	panel_requested.emit(panel_name)
 
@@ -230,3 +243,90 @@ func _inventory_summary() -> String:
 	for skill in profile.get_background_skills():
 		lines.append("• %s" % str(skill.get("skill_id", "unknown")).replace("_", " ").capitalize())
 	return "\n".join(lines)
+
+func _build_creation_controls() -> void:
+	creation_controls = VBoxContainer.new()
+	creation_controls.visible = false
+	creation_controls.add_theme_constant_override("separation", 10)
+	panel_column.add_child(creation_controls)
+	var name_label := Label.new()
+	name_label.text = "ADVENTURER NAME"
+	name_label.add_theme_color_override("font_color", GOLD_LIGHT)
+	creation_controls.add_child(name_label)
+	creation_name = LineEdit.new()
+	creation_name.placeholder_text = "Enter a name"
+	creation_controls.add_child(creation_name)
+	var race_label := Label.new()
+	race_label.text = "NATURE"
+	race_label.add_theme_color_override("font_color", GOLD_LIGHT)
+	creation_controls.add_child(race_label)
+	race_picker = OptionButton.new()
+	creation_controls.add_child(race_picker)
+	var bg_label := Label.new()
+	bg_label.text = "EARTH BACKGROUND"
+	bg_label.add_theme_color_override("font_color", GOLD_LIGHT)
+	creation_controls.add_child(bg_label)
+	background_picker = OptionButton.new()
+	creation_controls.add_child(background_picker)
+	creation_status = Label.new()
+	creation_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	creation_status.add_theme_color_override("font_color", PAPER)
+	creation_controls.add_child(creation_status)
+	var preview_button := Button.new()
+	preview_button.text = "REVIEW CHARACTER"
+	preview_button.pressed.connect(_preview_character)
+	creation_controls.add_child(preview_button)
+	confirm_button = Button.new()
+	confirm_button.text = "CONFIRM & SAVE"
+	confirm_button.visible = false
+	confirm_button.pressed.connect(_confirm_character)
+	creation_controls.add_child(confirm_button)
+
+func _reset_creation_form() -> void:
+	creation_preview = false
+	creation_name.text = ""
+	race_picker.clear()
+	background_picker.clear()
+	if profile == null:
+		creation_status.text = "Character data service unavailable."
+		return
+	for race in profile.selectable_races():
+		race_picker.add_item(str(race.get("display_name", race.get("id", "Nature"))))
+		race_picker.set_item_metadata(race_picker.item_count - 1, str(race.get("id", "")))
+	for background in profile.available_backgrounds():
+		background_picker.add_item(str(background.get("name", background.get("id", "Background"))))
+		background_picker.set_item_metadata(background_picker.item_count - 1, str(background.get("id", "")))
+	creation_status.text = "Choose a currently enabled Nature and an Earth-life background. Your starting attributes combine the baseline, Nature allocation and background allocation. No Essence is granted at creation."
+	confirm_button.visible = false
+
+func _preview_character() -> void:
+	if profile == null or race_picker.item_count == 0 or background_picker.item_count == 0:
+		creation_status.text = "Character catalogues could not be loaded."
+		return
+	var race_id := str(race_picker.get_item_metadata(race_picker.selected))
+	var background_id := str(background_picker.get_item_metadata(background_picker.selected))
+	if not profile.create_draft(creation_name.text, race_id, background_id):
+		creation_status.text = profile.last_error
+		return
+	var draft_data: Dictionary = profile.draft
+	var attrs: Dictionary = draft_data.get("attributes", {})
+	creation_status.text = "%s\nNature: %s\nBackground: %s\n\nPOWER %s   SPEED %s\nSPIRIT %s   RECOVERY %s\n\nRacial gift slots: 6\nStarting equipment: %s\nEssences: 0\n\nReview carefully. Confirming writes this character to this device." % [
+		str(draft_data.get("display_name", "Adventurer")),
+		race_id.capitalize(),
+		background_id.replace("_", " ").capitalize(),
+		attrs.get("power", 0), attrs.get("speed", 0), attrs.get("spirit", 0), attrs.get("recovery", 0),
+		", ".join(draft_data.get("equipment", []))
+	]
+	creation_preview = true
+	confirm_button.visible = true
+
+func _confirm_character() -> void:
+	if profile != null and profile.confirm_and_save():
+		creation_status.text = "Character saved. Welcome to the Guild Refuge."
+		creation_controls.visible = false
+		panel_body.visible = true
+		panel_title.text = "CHARACTER"
+		panel_body.text = _character_summary()
+		_refresh_profile()
+	else:
+		creation_status.text = profile.last_error if profile != null else "Character service unavailable."
