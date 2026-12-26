@@ -36,7 +36,7 @@ class DungeonExpeditionContractTests(unittest.TestCase):
         self.assertIn("There is no scheduled boss on this floor.", self.dungeon)
 
     def test_salvage_is_game_design_and_cores_are_boss_gated(self) -> None:
-        self.assertIn('"monster_cores": 1 if floor_number < 30 else 2', self.dungeon)
+        self.assertIn('result["monster_cores"] = 1 if floor_number < 30 else 2', self.dungeon)
         self.assertIn('"early": {"wood": 2, "stone": 1, "fiber": 1, "food": 1}', self.dungeon)
         self.assertIn('"middle": {"wood": 2, "stone": 2, "fiber": 1, "food": 1, "ore": 1}', self.dungeon)
         self.assertIn('"deep": {"wood": 1, "stone": 2, "fiber": 1, "food": 1, "ore": 2, "herbs": 1}', self.dungeon)
