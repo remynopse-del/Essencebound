@@ -1,0 +1,141 @@
+{
+  "project": "Essencebound",
+  "map_id": "guild_refuge",
+  "title": "The Guild Refuge",
+  "status": "visual_layout_prototype_not_engine_scene",
+  "engine": "GDevelop",
+  "target_platform": "Android",
+  "reference_image": {
+    "width_px": 1536,
+    "height_px": 1152
+  },
+  "logical_grid": {
+    "columns": 32,
+    "rows": 24,
+    "reference_cell_px": 48
+  },
+  "suggested_player_spawn_px": {
+    "x": 744,
+    "y": 680,
+    "description": "Southern approach to the central plaza; verify against source map before implementation."
+  },
+  "visual_style_note": "Top-down pixel-art prototype made from top-down source packs; not the final angled/isometric art direction.",
+  "points_of_interest": [
+    {
+      "id": "guild_hall",
+      "name": "The Guild Hall",
+      "role": "sanctuary, onboarding, bounties and quests"
+    },
+    {
+      "id": "wayfarer_inn",
+      "name": "The Wayfarer Inn",
+      "role": "rest and social hub"
+    },
+    {
+      "id": "field_infirmary",
+      "name": "Field Infirmary",
+      "role": "medical services and recovery"
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith",
+      "role": "equipment services and crafting"
+    },
+    {
+      "id": "stables",
+      "name": "Stables",
+      "role": "future transport and animal services"
+    },
+    {
+      "id": "system_beacon",
+      "name": "System Beacon",
+      "role": "Initialization focal point"
+    },
+    {
+      "id": "old_well",
+      "name": "Old Well",
+      "role": "central landmark"
+    },
+    {
+      "id": "market_row",
+      "name": "Market Row",
+      "role": "merchants and supplies"
+    },
+    {
+      "id": "survivor_camp",
+      "name": "Survivor Camp",
+      "role": "tents and noncombatant NPCs"
+    },
+    {
+      "id": "system_scar",
+      "name": "System Scar / Dungeon Rift",
+      "role": "gated dungeon entrance"
+    },
+    {
+      "id": "river_bridge",
+      "name": "River Bridge",
+      "role": "walkable river crossing and choke point"
+    },
+    {
+      "id": "community_fields",
+      "name": "Community Fields",
+      "role": "food production and gathering"
+    }
+  ],
+  "resource_marker_categories": [
+    "stone",
+    "wood",
+    "herbs",
+    "forage"
+  ],
+  "resource_marker_coordinates_status": "Use the original map manifest when recovered; coordinates are intentionally not fabricated in this repository draft.",
+  "collision_guidance": {
+    "water": "blocked except at bridge",
+    "bridge": "walkable narrow crossing",
+    "buildings": "solid footprints with explicit door interaction points",
+    "trees_and_rocks": "simple collision shapes aligned to gameplay grid",
+    "system_beacon": "interaction radius; collision only if pedestal geometry requires it",
+    "system_scar": "explicit interactable transition, not ordinary walkable background"
+  },
+  "recommended_gdevelop_layers": [
+    "Ground",
+    "Water",
+    "WorldProps",
+    "Buildings",
+    "Interactables",
+    "Actors",
+    "Foreground",
+    "HUD"
+  ],
+  "implementation_status": {
+    "visual_composition": "created in prior working session; generated PNG not available in current session",
+    "gdevelop_scene": false,
+    "collision": false,
+    "npc_routes": false,
+    "resource_harvesting": false,
+    "dungeon_transition": false,
+    "android_test": false
+  },
+  "asset_sources": [
+    {
+      "name": "Medieval Village Exterior RPG Tileset v1.0",
+      "creator": "Hypnobius",
+      "use": "village ground, buildings and settlement props"
+    },
+    {
+      "name": "Edinnu: Small Forest",
+      "creator": "rowdy41",
+      "use": "trees, vegetation, rocks and outdoor details",
+      "license_url": "https://rowdy41.itch.io/small-forest"
+    },
+    {
+      "name": "Basic Caves & Dungeons Tileset 32x32 v1.0",
+      "creator": "schwarnhild (as identified in supplied licence)",
+      "use": "bridge element"
+    }
+  ],
+  "original_additions": [
+    "System Beacon",
+    "survivor tents"
+  ]
+}
