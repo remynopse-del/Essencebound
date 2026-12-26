@@ -27,6 +27,7 @@ var dialogue_controls: VBoxContainer
 var world_resources := {"wood": 0, "stone": 0, "herbs": 0, "forage": 0}
 var objective_active := false
 var objective_completed := false
+var objective_supplies_ready := false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -366,7 +367,12 @@ func _build_dialogue_controls() -> void:
 
 func _show_steward_dialogue() -> void:
 	panel_title.text = "GUILD STEWARD"
-	panel_body.text = "The Steward studies you for a moment. “We have walls, a roof and enough hands to keep the refuge running. Beyond the East Gate, the forest is still unknown.”"
+	if objective_completed:
+		panel_body.text = "“Thank you for delivering the supplies. The infirmary can begin preparing for the next arrivals.”"
+	elif objective_active and objective_supplies_ready:
+		panel_body.text = "“You have the supplies. Thank you for bringing them back to the Guild.”"
+	else:
+		panel_body.text = "The Steward studies you for a moment. “We have walls, a roof and enough hands to keep the refuge running. Beyond the East Gate, the forest is still unknown.”"
 	panel_body.visible = true
 	creation_controls.visible = false
 	dialogue_controls.visible = true
@@ -422,9 +428,10 @@ func set_world_state(resource_counts: Dictionary, status_message: String) -> voi
 	if panel_layer != null and panel_layer.visible and panel_title.text == "INVENTORY":
 		panel_body.text = _inventory_summary()
 
-func set_objective_state(is_active: bool, is_completed: bool) -> void:
+func set_objective_state(is_active: bool, is_completed: bool, supplies_ready: bool = false) -> void:
 	objective_active = is_active
 	objective_completed = is_completed
+	objective_supplies_ready = supplies_ready
 	if panel_layer != null and panel_layer.visible and panel_title.text == "JOURNAL":
 		panel_body.text = _journal_summary()
 
@@ -432,6 +439,8 @@ func _journal_summary() -> String:
 	var lines := ["JOURNAL", "First Days", "Survivors have gathered behind the Guild's walls. The forest beyond the East Gate remains unexplored.", "", "CURRENT OBJECTIVE"]
 	if objective_completed:
 		lines.append("✓ Supply request completed. The infirmary has received wood and herbs.")
+	elif objective_active and objective_supplies_ready:
+		lines.append("Supplies gathered. Return to the Guild Steward in the Guild Hall to deliver them.")
 	elif objective_active:
 		lines.append("Gather at least 1 wood and 1 herb, then return to the Guild Steward.")
 	else:
