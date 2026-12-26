@@ -27,6 +27,23 @@ Before reusing any external asset or code, verify the exact asset/file licence a
 Community discussions are leads for investigation, not primary canon:
 - https://www.reddit.com/r/HeWhoFightsMonsters/
 
+## Racial gift research notes
+
+- Book 1, Chapter 15: six racial gifts are described as a general rule; some are innate and others manifest after Essence acquisition. Human, Leonid, Elf, Celestine and Outworlder details are recorded in the supplied research codex.
+- Book 1, Chapter 85: human special-attack affinity, faster Essence ability advancement, latent Essence-adaptive gifts, and examples of gift evolution are recorded.
+- Book 2, Chapters 67–68: Celestine racial traits and individual human gift evolutions are recorded.
+- The existing secondary index lists Celestine, Draconian, Elf, Goblin, Human, Lehenik, Leonid, Merfolk, Runic, Smoulder and Valash. The index is a discovery aid, not proof of each race's full gifts.
+- Detailed implementation evidence and unknown slots are tracked in `docs/data/races.json` and `docs/design/CHARACTER_CREATION.md`.
+- The race-by-race evidence matrix and verification queue are documented in `docs/research/RACE_GIFT_VERIFICATION.md`.
+
+## Multiplayer research
+
+- GDevelop Multiplayer: https://wiki.gdevelop.io/gdevelop5/all-features/multiplayer/
+- GDevelop P2P limitations: https://wiki.gdevelop.io/gdevelop5/all-features/p2p/
+- THNK architecture overview: https://gdevelop.io/blog/make-multiplayer-games-easily
+
+The GDevelop built-in lobby/authentication flow is not a pure LAN-only solution. P2P is documented as experimental and exposes peer IP addresses. THNK is a candidate for an authoritative local-host prototype, but Android LAN hosting is not verified.
+
 ## Research rules
 
 1. Prefer the supplied books and direct primary text for canon claims.
