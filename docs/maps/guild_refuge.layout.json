@@ -1,245 +1,456 @@
 {
   "project": "Essencebound",
-  "map_id": "guild_refuge_isometric_prototype_01",
-  "name": "The Guild Refuge — Isometric Prototype",
-  "status": "visual_prototype_not_gdevelop_scene",
+  "map_id": "guild_refuge_isometric_v2",
+  "name": "The Guild Refuge — Fortified Isometric Starting Region",
+  "status": "visual_prototype_with_engine_friendly_layout_data_not_a_gdevelop_scene",
   "engine": "GDevelop",
-  "projection": "2:1 isometric diamond grid",
-  "dimensions_px": {
-    "width": 1400,
-    "height": 860
-  },
-  "grid": {
-    "columns": 36,
-    "rows": 28,
+  "platform": "Android",
+  "projection": {
+    "type": "2:1 dimetric isometric",
     "tile_sprite_px": [
       32,
       32
     ],
-    "projection_step_px": [
+    "grid_step_px": [
       16,
       8
+    ],
+    "origin_px": [
+      900,
+      135
+    ]
+  },
+  "dimensions": {
+    "columns": 44,
+    "rows": 36,
+    "presentation_image_px": [
+      1800,
+      1320
+    ],
+    "raw_image_px": [
+      1800,
+      1280
+    ]
+  },
+  "tile_grid_file": "guild_refuge_v2.tiles.csv",
+  "tile_source_pattern": "isometric tileset/separated images/tile_{index:03d}.png",
+  "world_premise": {
+    "source": "USER-DEFINED ESSENCEBOUND PREMISE",
+    "guild_status": "only remaining human sanctuary after Initialization",
+    "exploration": "survivors have not explored beyond the fortified walls",
+    "nearby_threat_band": "low-tier wildlife; levels 1–2 is an ESSENCEBOUND ORIGINAL starting-zone target, not a book-canon claim"
+  },
+  "wall_boundary": {
+    "grid_vertices": [
+      [
+        8,
+        6
+      ],
+      [
+        35,
+        6
+      ],
+      [
+        35,
+        29
+      ],
+      [
+        8,
+        29
+      ]
+    ],
+    "main_gate": "east wall, rows 17–20",
+    "south_gate": false,
+    "guard_towers": [
+      [
+        8,
+        6
+      ],
+      [
+        35,
+        6
+      ],
+      [
+        8,
+        29
+      ],
+      [
+        35,
+        29
+      ],
+      [
+        35,
+        16
+      ],
+      [
+        35,
+        21
+      ]
     ]
   },
   "player_spawn": {
     "grid": [
-      15,
-      18
+      21,
+      23
     ],
-    "description": "South-west approach to the System Beacon plaza."
+    "reason": "inside sanctuary, south of System Beacon"
   },
   "points_of_interest": [
     {
+      "id": "guild_hall",
       "name": "The Guild Hall",
       "grid": [
-        17,
-        8
+        22,
+        10
       ],
-      "role": "sanctuary, onboarding, bounties, quests"
+      "role": "sanctuary administration, bounties and quests"
     },
     {
+      "id": "wayfarer_inn",
       "name": "The Wayfarer Inn",
       "grid": [
-        9,
-        12
+        13,
+        15
       ],
       "role": "rest and social hub"
     },
     {
+      "id": "field_infirmary",
       "name": "Field Infirmary",
       "grid": [
-        25,
-        14
+        30,
+        15
       ],
-      "role": "medical services"
+      "role": "medical aid and recovery"
     },
     {
+      "id": "blacksmith",
       "name": "Blacksmith",
       "grid": [
-        10,
-        19
+        14,
+        25
       ],
-      "role": "equipment and crafting"
+      "role": "equipment repair and crafting"
     },
     {
+      "id": "stables",
       "name": "Stables",
       "grid": [
-        23,
-        19
+        29,
+        25
       ],
       "role": "future mounts and transport"
     },
     {
+      "id": "system_beacon",
       "name": "System Beacon",
       "grid": [
-        17,
-        15
+        21,
+        19
       ],
       "role": "Initialization focal point"
     },
     {
+      "id": "old_well",
+      "name": "Old Well",
+      "grid": [
+        18,
+        20
+      ],
+      "role": "settlement landmark and water source"
+    },
+    {
+      "id": "market_row",
       "name": "Market Row",
       "grid": [
-        17,
-        20
+        21,
+        24
       ],
       "role": "trade and supplies"
     },
     {
+      "id": "survivor_camp",
       "name": "Survivor Camp",
       "grid": [
-        13,
-        23
+        11,
+        26
       ],
-      "role": "survivor NPCs and temporary shelters"
+      "role": "temporary shelter and survivor NPCs"
     },
     {
+      "id": "community_fields",
       "name": "Community Fields",
       "grid": [
-        6,
-        22
+        12,
+        24
       ],
       "role": "food production and gathering"
     },
     {
+      "id": "main_gate",
+      "name": "East Gate",
+      "grid": [
+        35,
+        19
+      ],
+      "role": "guarded exit from sanctuary"
+    },
+    {
+      "id": "river_bridge",
       "name": "River Bridge",
       "grid": [
-        29,
-        14
+        41,
+        19
       ],
-      "role": "crossing and choke point"
+      "role": "crossing beyond the gate"
     },
     {
-      "name": "System Scar / Dungeon Rift",
+      "id": "distant_system_scar",
+      "name": "Distant System Scar",
       "grid": [
-        32,
-        5
+        43,
+        7
       ],
-      "role": "gated dungeon entrance"
+      "role": "obscured foreshadowing only; inaccessible"
     }
   ],
+  "door_interaction_anchors": {
+    "guild_hall": [
+      22,
+      11
+    ],
+    "wayfarer_inn": [
+      13,
+      16
+    ],
+    "field_infirmary": [
+      30,
+      16
+    ],
+    "blacksmith": [
+      14,
+      26
+    ],
+    "stables": [
+      29,
+      26
+    ],
+    "note": "Suggested grid anchors; verify against final sprite entrances in GDevelop."
+  },
   "resources": [
     {
-      "type": "stone",
-      "grid": [
-        6,
-        4
-      ]
-    },
-    {
-      "type": "stone",
-      "grid": [
-        25,
-        4
-      ]
-    },
-    {
+      "id": "wood_01",
       "type": "wood",
       "grid": [
         5,
-        21
-      ]
-    },
-    {
-      "type": "herbs",
-      "grid": [
-        25,
         22
-      ]
+      ],
+      "tier": "near-guild"
     },
     {
-      "type": "stone",
-      "grid": [
-        26,
-        20
-      ]
-    },
-    {
+      "id": "wood_02",
       "type": "wood",
       "grid": [
-        32,
-        20
-      ]
+        39,
+        27
+      ],
+      "tier": "near-guild"
     },
     {
-      "type": "forage",
+      "id": "stone_01",
+      "type": "stone",
       "grid": [
-        8,
-        24
-      ]
+        4,
+        10
+      ],
+      "tier": "near-guild"
     },
     {
+      "id": "stone_02",
+      "type": "stone",
+      "grid": [
+        38,
+        8
+      ],
+      "tier": "near-guild"
+    },
+    {
+      "id": "herbs_01",
       "type": "herbs",
       "grid": [
         4,
+        27
+      ],
+      "tier": "near-guild"
+    },
+    {
+      "id": "herbs_02",
+      "type": "herbs",
+      "grid": [
+        38,
+        31
+      ],
+      "tier": "near-guild"
+    },
+    {
+      "id": "forage_01",
+      "type": "forage",
+      "grid": [
+        6,
         17
-      ]
+      ],
+      "tier": "near-guild"
+    },
+    {
+      "id": "forage_02",
+      "type": "forage",
+      "grid": [
+        38,
+        22
+      ],
+      "tier": "near-guild"
     }
   ],
-  "asset_inputs": [
+  "wildlife_candidates": [
     {
-      "file": "isometric tileset.zip",
-      "use": "primary terrain, vegetation, rocks, water and ground forms"
+      "id": "boar_a",
+      "species": "boar",
+      "asset": "Monster_Pack_21.zip",
+      "grid": [
+        38,
+        17
+      ],
+      "status": "visual sample; verify AI, scale and animation"
     },
     {
-      "file": "FL_Houses_Demo_v1.0.zip",
-      "use": "main settlement buildings; commercial/personal use and modification permitted; no pack resale"
+      "id": "boar_b",
+      "species": "boar",
+      "asset": "Monster_Pack_21.zip",
+      "grid": [
+        39,
+        23
+      ],
+      "status": "visual sample"
     },
     {
-      "file": "Tiny Blocks_1.0.zip",
-      "use": "small isometric props, market stalls and survivor-camp details; commercial licence condition noted in pack README"
-    },
-    {
-      "file": "2D HD Character Knight.zip",
-      "use": "eight-direction player idle preview; replace/adapt for race-specific player design"
-    },
-    {
-      "file": "Animated Chests.zip",
-      "use": "closed chest frame placed near Guild-to-plaza route; animation still needs engine integration"
-    },
-    {
-      "file": "Monster_Pack_21.zip",
-      "use": "boar idle frame placed at forest edge; full directional animation needs GDevelop validation"
-    },
-    {
-      "file": "Enemy_Animations_Set.zip",
-      "use": "candidate skeleton/vampire dungeon enemies; verify orientation and scale"
-    },
-    {
-      "file": "Monster_Pack_83.zip",
-      "use": "seasonal Christmas-themed event assets only"
-    },
-    {
-      "file": "RF_Catacombs_v1.0.zip",
-      "use": "top-down dungeon assets; do not mix directly into isometric overworld"
-    },
-    {
-      "file": "2D Pixel Dungeon Asset Pack v2.0.zip",
-      "use": "top-down dungeon assets; separate compatible scene only"
-    },
-    {
-      "file": "DungeonTale.zip",
-      "use": "top-down hero/torch/spike/effect assets; selective use only"
-    },
-    {
-      "file": "Pixel_16_interiors_v2_free.zip",
-      "use": "16px interior assets; scale/perspective validation required"
-    },
-    {
-      "file": "PixelPack_Tiles.zip",
-      "use": "secondary 32px terrain palette; perspective validation required"
+      "id": "rabbit_a",
+      "species": "brown rabbit",
+      "asset": "Monster_Pack_Free.zip",
+      "grid": [
+        5,
+        14
+      ],
+      "status": "ambient wildlife; not hostile by default"
     }
   ],
-  "art_direction": "Use the isometric terrain set as the overworld foundation, FL Houses for settlement architecture, Tiny Blocks for small props, and the 8-direction character set as a temporary player animation base. A boar idle frame and chest prop are shown as compatibility tests. Validate all actor scale and facing in GDevelop; do not mix full top-down environments into the isometric overworld.",
-  "implementation_notes": [
-    "Flattened preview only; no GDevelop scene or collision polygons created.",
-    "Ground projection: screen_x=origin_x+(column-row)*16; screen_y=origin_y+(column+row)*8.",
-    "Water blocked except at bridge.",
-    "Building footprints use compact collision shapes and explicit door triggers.",
-    "Use Y-sort/depth sorting for actors and occluding props.",
-    "Boar is a static idle-frame preview only; implement its full idle/movement/attack sequence from the spritesheet in GDevelop.",
-    "The chest is a static frame preview; implement its open/close animation and interaction in GDevelop.",
-    "Knight frame is a temporary 8-direction scale test, not the final race-specific player art.",
-    "Monster sprites must be tested at in-world scale and directional orientation before adoption."
-  ]
+  "objects": [
+    {
+      "id": "guild_hall_sprite",
+      "asset": "FL_Houses_Demo_v1.0.zip",
+      "crop_index": 4,
+      "grid": [
+        22,
+        10
+      ],
+      "scale": 0.44,
+      "depth_layer": "Buildings"
+    },
+    {
+      "id": "inn_sprite",
+      "asset": "FL_Houses_Demo_v1.0.zip",
+      "crop_index": 0,
+      "grid": [
+        13,
+        15
+      ],
+      "scale": 0.46,
+      "depth_layer": "Buildings"
+    },
+    {
+      "id": "infirmary_sprite",
+      "asset": "FL_Houses_Demo_v1.0.zip",
+      "crop_index": 1,
+      "grid": [
+        30,
+        15
+      ],
+      "scale": 0.45,
+      "depth_layer": "Buildings"
+    },
+    {
+      "id": "blacksmith_sprite",
+      "asset": "FL_Houses_Demo_v1.0.zip",
+      "crop_index": 3,
+      "grid": [
+        14,
+        25
+      ],
+      "scale": 0.4,
+      "depth_layer": "Buildings"
+    },
+    {
+      "id": "stables_sprite",
+      "asset": "FL_Houses_Demo_v1.0.zip",
+      "crop_index": 7,
+      "grid": [
+        29,
+        25
+      ],
+      "scale": 0.54,
+      "depth_layer": "Buildings"
+    },
+    {
+      "id": "player_preview",
+      "asset": "2D HD Character Knight.zip",
+      "grid": [
+        21,
+        23
+      ],
+      "status": "temporary idle frame; final race-specific character art not locked"
+    },
+    {
+      "id": "chest_preview",
+      "asset": "Animated Chests.zip",
+      "grid": [
+        24,
+        12
+      ],
+      "status": "static frame only; animation not wired"
+    }
+  ],
+  "collision": {
+    "blocked_cells_file": "guild_refuge_v2.blocked.csv",
+    "blocked_cell_count": 197,
+    "note": "Coarse water/wall hints only; create explicit building and prop collision polygons in GDevelop. Bridge cells remain walkable."
+  },
+  "gdevelop_layers": [
+    "Ground",
+    "Water",
+    "Walls",
+    "WorldProps",
+    "Buildings",
+    "Interactables",
+    "Actors",
+    "Foreground",
+    "HUD"
+  ],
+  "asset_decisions": {
+    "primary_terrain": "isometric tileset.zip",
+    "buildings": "FL_Houses_Demo_v1.0.zip",
+    "tiny_blocks": "Reviewed but excluded from main v2 map because glossy voxel cubes clash with the textured terrain/buildings; reserve for a separate style test.",
+    "wildlife": "Boar and brown rabbit are visual candidates only.",
+    "dungeon": "Skeleton, vampire, bat, rat, slime and other dungeon sprites are reserved for separate scene tests.",
+    "seasonal": "Christmas-themed assets reserved for optional seasonal content."
+  },
+  "implementation_status": {
+    "tile_grid_data": true,
+    "collision_hints": true,
+    "visual_composite": true,
+    "gdevelop_scene": false,
+    "collision_polygons": false,
+    "npc_routes": false,
+    "harvesting": false,
+    "monster_ai": false,
+    "android_test": false
+  }
 }
