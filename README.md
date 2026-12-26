@@ -22,7 +22,15 @@ Includes movement, gathering, Guild Steward dialogue, an optional supply request
 
 Terra is an 80×60 island layout with 33 authored POIs, 20 resource nodes, five restoration stages and an 80×60 procedural dungeon preview. Every tenth dungeon floor has a boss reward offer with accept / decline / gift / sell choices. The preview is a browser-only graybox; its gacha weights and restoration costs are provisional original balance values, and it is not connected to Godot saves.
 
-Design records: `docs/design/TERRA_ISLAND_AND_RECLAMATION.md`, `docs/design/ESSENCE_ACQUISITION_AND_PROGRESSION.md`, and `docs/data/terra_island.layout.json`.
+Design and data records:
+- `docs/design/TERRA_ISLAND_AND_RECLAMATION.md`
+- `docs/design/ESSENCE_ACQUISITION_AND_PROGRESSION.md`
+- `docs/design/HWFWM_PROGRESSION_SOURCE_MAP.md`
+- `docs/data/terra_island.layout.json`
+- `docs/data/hwfwm_essence_catalogue.json` (147 indexed names; 67 book-locator entries, 80 community-only; 66 gacha candidates)
+- `docs/data/hwfwm_boss_candidates.json` (37 monster records, 27 boss-adaptation candidates)
+- `docs/data/hwfwm_dungeon_poi_catalogue.json` (23 source-tagged POI archetypes)
+- `docs/art/TERRA_ASSET_LICENSE_REVIEW.md`
 
 ## Run the native project
 
