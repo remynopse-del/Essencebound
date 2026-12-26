@@ -25,9 +25,9 @@ var confirm_button: Button
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	profile = get_node_or_null("/root/PlayerProfile")
 	_build_hud()
 	_build_panel()
-	profile = get_node_or_null("/root/PlayerProfile")
 	if profile != null:
 		profile.profile_changed.connect(_refresh_profile)
 	_refresh_profile()
@@ -104,7 +104,10 @@ func _build_hud() -> void:
 	nav.anchor_bottom = 0.70
 	nav.add_theme_constant_override("separation", 6)
 	add_child(nav)
-	for entry in [["＋", "create"], ["♙", "character"], ["▤", "inventory"], ["☷", "journal"], ["⌖", "map"], ["✧", "abilities"]]:
+	var navigation := [["♙", "character"], ["▤", "inventory"], ["☷", "journal"], ["⌖", "map"], ["✧", "abilities"]]
+	if profile == null or not profile.loaded:
+		navigation.push_front(["＋", "create"])
+	for entry in navigation:
 		var button := Button.new()
 		button.text = entry[0]
 		button.tooltip_text = entry[1].capitalize()
