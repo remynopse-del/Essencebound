@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "title": "HWFWM-derived procedural dungeon POI catalogue",
+  "source_policy": "These are POI archetypes derived from book institutions/mechanics or clearly labelled Essencebound adaptations, not copied book maps. The procedural layout, coordinates and room designs are original.",
+  "source_repository": "https://github.com/WAGEDATWAR/hwfwm-compendium",
+  "source_commit": "84976c447fccfdecbc2b071386adde660171767b",
+  "poi_types": [
+    {
+      "id": "adventure_society_jobs_hall",
+      "name": "Adventure Society jobs hall / contract board",
+      "source_locator": "Book 1 Ch20; Book 4 Ch35",
+      "source_class": "book_institution",
+      "gameplay": "Expedition contracts, assessments, payment and party formation.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "magic_society_living_document",
+      "name": "Magic Society living document archive",
+      "source_locator": "Book 1 Ch20 L97-104",
+      "source_class": "book_institution",
+      "gameplay": "Look up Essence rarity, combinations and restricted combinations; archive can be incomplete or locally unavailable.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "mirage_chamber",
+      "name": "Mirage chamber",
+      "source_locator": "Book 1 Ch37 L41-55; Ch48 L3",
+      "source_class": "book_location_archetype",
+      "gameplay": "Training chamber that can be set to a rank, constrained by local magical density.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "ritual_circle_room",
+      "name": "Ritual room / magic circle",
+      "source_locator": "Book 1 Ch23 L15-32; Book 2 Ch6",
+      "source_class": "book_mechanic",
+      "gameplay": "Absorption, awakening and external ritual magic; circle must account for ambient magic.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "permanent_formation_array",
+      "name": "Permanent formation / layered array",
+      "source_locator": "Book 4 Ch25 L20; Book 5 Ch54 L11",
+      "source_class": "book_mechanic",
+      "gameplay": "Long-lived ritual effects and layered magical infrastructure.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "astral_aperture",
+      "name": "Astral-space aperture",
+      "source_locator": "Book 1 Ch31; Ch104 L60-61; Ch111 L24-28",
+      "source_class": "book_location_archetype",
+      "gameplay": "Entrance to an attached astral space; expeditions establish camps and retreat through the aperture.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "proto_astral_pocket",
+      "name": "Proto-astral pocket",
+      "source_locator": "Book 4 Ch37 L63; Ch40 L33",
+      "source_class": "book_mechanic",
+      "gameplay": "Unstable dimensional pocket; Earth-side analogue, short-lived and hazardous.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "transformation_zone",
+      "name": "Transformation-zone boundary",
+      "source_locator": "Book 5 Ch44 L48-52",
+      "source_class": "book_mechanic",
+      "gameplay": "A sealed region that rewrites terrain, structures and inhabitants.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "genesis_space_territory",
+      "name": "Genesis-space territory / anomaly",
+      "source_locator": "Book 6 Ch2 L15; Ch5 L32",
+      "source_class": "book_mechanic",
+      "gameplay": "Territory claim requires resolving anomalies and stabilising the region.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "monster_surge_breach",
+      "name": "Monster-surge breach",
+      "source_locator": "Book 1 Ch31 L71-74; Book 7 Ch1 L56",
+      "source_class": "book_mechanic",
+      "gameplay": "Spawn-rate surge; pressure and monster activity rise across a region.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "awakening_stone_cache",
+      "name": "Awakening Stone cache or auction",
+      "source_locator": "Book 1 Ch22; Ch113 L61; Book 2 Ch70 L30",
+      "source_class": "book_item_economy",
+      "gameplay": "Awakening Stones are distinct from Essences and can be traded, auctioned or rewarded.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "skill_book_archive",
+      "name": "Skill-book cache",
+      "source_locator": "Book 1 Ch50 L20-22; Ch88 L80-85",
+      "source_class": "book_item_economy",
+      "gameplay": "Skill books provide technique/knowledge, not mastery or understanding.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "monster_core_depot",
+      "name": "Monster-core cache / crafting depot",
+      "source_locator": "Book 1 Ch29 L79-81; Ch31 L96-130",
+      "source_class": "book_item_economy",
+      "gameplay": "Cores are crafting materials and a faster but costly advancement route.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "spirit_coin_hoard",
+      "name": "Spirit Coin cache",
+      "source_locator": "Book 1 Ch19; Ch22",
+      "source_class": "book_item_economy",
+      "gameplay": "Currency and concentrated magic source; not a generic XP reward.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "quintessence_vein",
+      "name": "Quintessence deposit",
+      "source_locator": "Book 1 Ch19 L45-56; Ch27 L94-96",
+      "source_class": "book_item_economy",
+      "gameplay": "Concentrated magic and crafting resource; cannot be turned into an Essence.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "familiar_ritual_chamber",
+      "name": "Familiar summoning chamber",
+      "source_locator": "Book 1 Ch23 L37-42",
+      "source_class": "book_mechanic",
+      "gameplay": "Requires ritual knowledge and appropriate materials; familiars differ from short-lived summons.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "restricted_essence_vault",
+      "name": "Restricted-Essence archive / sealed vault",
+      "source_locator": "Book 1 Ch20 L42-44; L97-104",
+      "source_class": "book_institution",
+      "gameplay": "Restricted Essence records and warnings; not an unrestricted loot chest.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "monster_warren",
+      "name": "Monster warren / nest",
+      "source_locator": "Book 3 Ch15 L17; Book 2 Ch53 L28-29",
+      "source_class": "book_ecology",
+      "gameplay": "Species-specific nesting, pack or solitary behaviour.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "magical_density_anomaly",
+      "name": "Magical-density anomaly",
+      "source_locator": "Book 1 Ch30 L43-44; Book 2 Ch43 L56",
+      "source_class": "book_environment",
+      "gameplay": "Controls the rank distribution of manifestations; not the same variable as saturation.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "magical_saturation_surge",
+      "name": "Magical-saturation surge",
+      "source_locator": "Book 2 Ch53 L29; Book 4 Ch39 L55",
+      "source_class": "book_environment",
+      "gameplay": "Changes manifestation quantity/pack behaviour and local conditions; keep separate from density.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "aperture_expedition_camp",
+      "name": "Aperture expedition camp",
+      "source_locator": "Book 1 Ch104 L60-61; Ch111 L28",
+      "source_class": "book_location_archetype",
+      "gameplay": "A temporary camp near an astral-space entrance for scouting, triage and retreat.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "reaper_trial_chamber",
+      "name": "Reaper-style trial chamber",
+      "source_locator": "Book 2 Ch57 L68; Book 3 Ch36",
+      "source_class": "book_inspired_adaptation",
+      "gameplay": "A trial encounter; do not copy exact narrative trial sequences.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    },
+    {
+      "id": "boss_arena",
+      "name": "System boss arena",
+      "source_locator": "Essencebound original, every tenth floor",
+      "source_class": "game_design",
+      "gameplay": "Guaranteed boss encounter and optional Essence gacha reward.",
+      "placement": "procedural POI candidate; do not copy a specific novel map layout"
+    }
+  ]
+}
