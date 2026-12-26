@@ -17,7 +17,7 @@
 | Area | Selected sources | Planned use |
 |---|---|---|
 | Terra overworld | `isometric tileset.zip`, `FL_Houses_Demo_v1.0.zip` | Isometric terrain, water, vegetation, rocks and settlement buildings |
-| GUI | Gold/Paper families in `UI Packs.zip`; `Icons.zip` | Ornate frames, parchment panels, inventory and crafting icons |
+| GUI | `UI Packs.zip` Gold/Paper sheets; `Icons.zip` | Gold/Paper are bitmap-font/glyph and small icon atlases (not ornate panel frames); `Icons.zip` supplies inventory/crafting icon families. Build panel frames with native Godot style boxes until a dedicated frame atlas is selected. |
 | Wildlife | `Monster_Pack_21.zip`, `Monster_Pack_Free.zip` | Boar, rabbit and related early wildlife visual candidates |
 | Dungeon creatures | `Enemy_Galore_I.zip`, `Monster_Pack_40.zip` | Bat, rat, crab, slime, skeleton, witch-doctor and golem visual candidates |
 | Boss visuals | `Bosses_Badger.zip`, `Bosses_Dino_Tri.zip`, `Bosses_Dino_Rex.zip`, `Bosses_Gollux.zip`, `Bosses_Frogger.zip`, `Bosses_Pengu.zip` | Original Essencebound boss adaptations only; artwork does not establish HWFWM canon |
@@ -31,7 +31,7 @@ Top-down kits such as Small Forest, Medieval Village Exterior, Basic Caves & Dun
 
 The curated private starter kit contains 298 selected files plus its manifest and README. The generated Terra visual map is a composition study using supplied terrain and building sprites; it is not a collision-ready or engine-tested map.
 
-The public repository contains the import tool, data, source inventory and instructions—not the raw starter-kit archive or bulk source art. Import the user's private archive locally into `godot/assets/terra/`. The importer records per-file source provenance, byte size and SHA-256 in `ASSET_IMPORT_REPORT.json`.
+The Gold/Paper atlas inspection confirms 576×480 RGBA sheets containing glyph rows and small interface icons; they are not nine-slice panel/frame textures. The public repository contains the import tool, data, source inventory and instructions—not the raw starter-kit archive or bulk source art. Import the user's private archive locally into `godot/assets/terra/`. The importer records per-file source provenance, byte size and SHA-256 in `ASSET_IMPORT_REPORT.json`.
 
 ## Source and gameplay boundaries
 
