@@ -44,7 +44,7 @@ Before opening it, import the private art starter kit:
 python tools/import_terra_art_starter_kit.py --archive /path/to/Essencebound_Terra_Art_Starter_Kit.zip --project-root .
 ```
 
-Then open `godot/scenes/terra_overworld.tscn` from the Godot editor. This renderer is an early scene prototype, not a finished TileSet or full gameplay implementation.
+Then open `godot/scenes/terra_overworld.tscn` from the Godot editor. The renderer includes restoration-stage building visuals from the supplied house atlas and a persistent stage manager (`godot/scripts/terra_restoration.gd`) that reads the authored stage costs, checks supplies, returns a deducted inventory copy and saves the stage. This is an early scene prototype, not a finished TileSet or full gameplay implementation; inventory-save/UI integration and building collision are still pending.
 
 ## Run the native project
 
