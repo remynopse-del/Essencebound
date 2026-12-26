@@ -36,10 +36,10 @@ var poi := [
 	{"name":"River Bridge", "cell":Vector2(41,19), "kind":"bridge", "desc":"The crossing leads away from the Guild. The forest beyond has not been surveyed."}
 ]
 var nodes := [
-	{"id":"wood_a","type":"wood","cell":Vector2(5,22)}, {"id":"wood_b","type":"wood","cell":Vector2(39,27)},
-	{"id":"stone_a","type":"stone","cell":Vector2(4,10)}, {"id":"stone_b","type":"stone","cell":Vector2(38,8)},
-	{"id":"herbs_a","type":"herbs","cell":Vector2(4,27)}, {"id":"herbs_b","type":"herbs","cell":Vector2(38,31)},
-	{"id":"forage_a","type":"forage","cell":Vector2(6,17)}, {"id":"forage_b","type":"forage","cell":Vector2(38,22)}
+	{"id":"wood_a","type":"wood","cell":Vector2(11,10)}, {"id":"wood_b","type":"wood","cell":Vector2(32,11)},
+	{"id":"stone_a","type":"stone","cell":Vector2(10,20)}, {"id":"stone_b","type":"stone","cell":Vector2(33,22)},
+	{"id":"herbs_a","type":"herbs","cell":Vector2(11,27)}, {"id":"herbs_b","type":"herbs","cell":Vector2(32,27)},
+	{"id":"forage_a","type":"forage","cell":Vector2(16,12)}, {"id":"forage_b","type":"forage","cell":Vector2(25,27)}
 ]
 
 func _ready() -> void:
