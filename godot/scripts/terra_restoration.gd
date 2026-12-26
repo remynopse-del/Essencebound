@@ -8,7 +8,7 @@ signal inventory_changed(inventory: Dictionary)
 
 const SAVE_PATH := "user://terra_restoration.cfg"
 const MAX_STAGE := 4
-const VALID_RESOURCES := ["wood", "stone", "fiber", "food", "ore", "monster_cores"]
+const VALID_RESOURCES := ["wood", "stone", "fiber", "herbs", "food", "ore", "monster_cores"]
 
 var current_stage := 0
 var stage_definitions: Array = []
