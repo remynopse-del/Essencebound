@@ -40,6 +40,16 @@ class TerraNativeSceneTests(unittest.TestCase):
         self.assertIn("InputEventScreenDrag", self.script)
         self.assertIn("touch_direction", self.script)
 
+    def test_restoration_buildings_are_stage_gated_and_use_house_atlas(self) -> None:
+        self.assertIn("BUILDING_ATLAS_PATH", self.script)
+        self.assertIn("func set_restoration_stage(next_stage: int)", self.script)
+        self.assertIn("if building_atlas == null or restoration_stage < 1:", self.script)
+        self.assertIn('"id": "guild_hall", "stage": 1', self.script)
+        self.assertIn('"id": "blacksmith", "stage": 2', self.script)
+        self.assertIn('"id": "ritual_hall", "stage": 3', self.script)
+        self.assertIn('"id": "monster_research", "stage": 4', self.script)
+        self.assertIn("const BUILDING_SCALE := 0.5", self.script)
+
     def test_renderer_reads_authored_land_and_biome_polygons(self) -> None:
         self.assertIn('layout.get("landmass", {}).get("polygon", [])', self.script)
         self.assertIn('layout.get("biomes", [])', self.script)
