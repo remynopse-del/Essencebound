@@ -11,7 +11,7 @@ Native project target: **Godot 4.7.x**, GDScript, **GL Compatibility**, Android-
 - Guild HUD with character creation, profile summary, inventory, journal, map and abilities panels.
 - Player profile reads and writes version-1 `user://character.json` saves; the current validator checks fields consumed by the game and is not a full JSON Schema implementation.
 - Guild Steward dialogue with refuge/forest responses.
-- Optional first supply request: gather at least one wood and one herb. The request and its progress are currently session-only and do not survive reloads.
+- Optional first supply request: gather at least one wood and one herb, then return to the Guild Steward to complete it. The request and its progress are currently session-only and do not survive reloads.
 
 ## Run
 
@@ -19,7 +19,7 @@ Open this folder's `project.godot` in Godot 4.7.x and run the main scene.
 
 ## Browser playtest
 
-[Combined Guild Refuge Playtest 0.4](https://raw.githack.com/remynopse-del/Essencebound/feature/godot-mobile-foundation/playtest/guild-refuge/combined-v04.html)
+[Combined Guild Refuge Playtest 0.5](https://raw.githack.com/remynopse-del/Essencebound/feature/godot-mobile-foundation/playtest/guild-refuge/combined-v05.html)
 
 The browser version is a separate HTML implementation with temporary local state. It is useful for trying the map, movement, gathering, Steward dialogue and UI flow, but it does not read or write the native Godot character save.
 
