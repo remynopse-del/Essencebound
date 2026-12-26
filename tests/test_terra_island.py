@@ -74,6 +74,11 @@ class TerraIslandMapTests(unittest.TestCase):
         self.assertIn("law_verified", self.terra["source_policy"]["law_boundary"])
         self.assertIn("Scofox", self.terra["source_policy"]["scofox_boundary"])
         self.assertIn("not silently promoted", self.terra["source_policy"]["execution"])
+        assets = self.terra["asset_sources"]
+        self.assertGreaterEqual(len(assets), 18)
+        self.assertTrue(any("isometric tileset.zip" in x["file"] for x in assets))
+        self.assertTrue(any("FL_Houses_Demo_v1.0.zip" in x["file"] for x in assets))
+        self.assertTrue(any("user confirms" in x["use"].lower() or "authorizes" in x["use"].lower() for x in assets))
 
 
 if __name__ == "__main__":
