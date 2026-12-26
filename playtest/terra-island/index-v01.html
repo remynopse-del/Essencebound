@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Essencebound — Terra Browser Playtest v0.1</title>
+<style>
+:root{color-scheme:dark;--ink:#f1e7d0;--muted:#b7aa8b;--gold:#c9a45c;--panel:#171a1b;--line:#5d5038;--green:#3d6048}
+*{box-sizing:border-box}body{margin:0;background:#101415;color:var(--ink);font:14px system-ui, sans-serif}
+header{padding:12px 16px;background:#181c1d;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font:700 18px Georgia,serif;margin:0;color:#f2dfb2;letter-spacing:.04em}small,.muted{color:var(--muted)}
+nav{display:flex;gap:8px;padding:10px 14px;background:#141819;flex-wrap:wrap}
+button{background:#292b27;color:var(--ink);border:1px solid #716044;border-radius:8px;padding:9px 12px;font-weight:650}
+button.active,button.primary{background:#725a31;border-color:#d0ae68;color:#fff4d8}
+button:disabled{opacity:.4}
+main{max-width:1250px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px}
+.panel{background:var(--panel);border:1px solid #3c3d35;border-radius:12px;padding:12px;min-width:0}
+canvas{width:100%;display:block;background:#1d5362;border:1px solid #76684b;border-radius:8px;touch-action:none}
+#terraCanvas{height:min(68vh,620px);min-height:390px}#dungeonCanvas{height:420px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.stat{background:#242725;border:1px solid #42463d;border-radius:7px;padding:7px}.stat b{display:block;color:#e6c98d;font-size:16px}
+h2{font:700 17px Georgia,serif;color:#e8d5a7;margin:4px 0 10px}h3{font-size:14px;color:#e5c987;margin:12px 0 6px}
+#info{min-height:90px;line-height:1.45;color:#ded5c2}
+.controls{display:grid;grid-template-columns:repeat(3,44px);gap:5px;justify-content:center;margin:10px}
+.controls button{padding:8px 0;font-size:17px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.list{max-height:170px;overflow:auto;font-size:12px;color:#c9c0ab}
+.tag{display:inline-block;border:1px solid #74613d;border-radius:20px;padding:2px 7px;margin:2px;color:#e6cb8d;font-size:11px}
+#reward{display:none;border:1px solid #b8944d;background:#252319;border-radius:10px;padding:10px;margin-top:10px}
+#reward.show{display:block}
+footer{padding:12px 16px;color:#b5aa91;font-size:12px;border-top:1px solid #403c30}
+.hidden{display:none!important}
+@media(max-width:850px){main{grid-template-columns:1fr}#terraCanvas{height:55vh;min-height:340px}.stats{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div><h1>ESSENCEBOUND / TERRA</h1><small>The Last Sanctuary · browser graybox v0.1</small></div><div class="tag">80 × 60 island</div></header>
+<nav><button id="tabTerra" class="active">Terra Island</button><button id="tabDungeon">Procedural Dungeon</button></nav>
+<main>
+<section class="panel">
+<div id="terraView"><div class="row" style="justify-content:space-between"><h2>Terra — restoration map</h2><span id="stageTag" class="tag">Stage 0 · Barren Landing</span></div>
+<canvas id="terraCanvas" width="1100" height="620"></canvas>
+<div class="row" style="justify-content:space-between;margin-top:8px"><small>Move with WASD / arrows or the touch pad. Select a POI or approach it and interact.</small><button id="interact" class="primary">Interact</button></div>
+<div class="controls"><span></span><button data-move="0,-1">▲</button><span></span><button data-move="-1,0">◀</button><button data-move="0,1">▼</button><button data-move="1,0">▶</button></div>
+</div>
+<div id="dungeonView" class="hidden"><div class="row" style="justify-content:space-between"><h2>System Dungeon</h2><span id="floorTag" class="tag">Floor 1</span></div>
+<canvas id="dungeonCanvas" width="1100" height="420"></canvas>
+<div class="row" style="justify-content:space-between;margin-top:8px"><small id="floorDesc">Procedural floor · 80 × 60 · 12–18 POIs</small><button id="nextFloor" class="primary">Descend one floor</button></div>
+<div id="bossPanel" class="panel hidden" style="margin-top:10px"><h3 id="bossTitle">Boss encounter</h3><p id="bossText">Defeat the floor boss to earn the Essence offer.</p><button id="winBoss" class="primary">Simulate boss victory</button><div id="reward"></div></div>
+</div>
+</section>
+<aside class="panel">
+<h2>Expedition status</h2><div class="stats"><div class="stat">Wood<b id="wood">0</b></div><div class="stat">Stone<b id="stone">0</b></div><div class="stat">Fibre<b id="fiber">0</b></div><div class="stat">Food<b id="food">0</b></div><div class="stat">Herbs<b id="herbs">0</b></div><div class="stat">Ore<b id="ore">0</b></div></div>
+<h3>Restoration project</h3><div id="buildText">Secure the first landing: 3 wood, 2 stone, 2 fibre and 2 food.</div><button id="build" class="primary" style="width:100%;margin-top:8px">Contribute supplies</button>
+<h3>Current location</h3><div id="info">You have arrived at Terra. The System's portal and beacon are active, but most of the island is still wild or in ruins.</div>
+<h3>POI register</h3><div id="poiCount" class="tag">33 authored POIs</div><div id="poiList" class="list"></div>
+<h3>Essence offer rules</h3><p class="muted" style="font-size:12px;line-height:1.45">First Essence: one forced character-creation draw. Further player Essence offers only follow bosses on floors 10, 20, 30… Accept, decline, gift to an eligible Terra NPC or sell. No ordinary monster or shop grants Essences.</p>
+<div id="essenceInventory" class="muted" style="font-size:12px">Essence inventory: none in this preview.</div>
+</aside>
+</main>
+<footer>Browser-only prototype. Map art is a procedural graybox, not final sprites. State resets on reload and is not connected to Godot saves. Boss victory is simulated; this is not a combat test. HWFWM references and gacha weights are provisional research/design data, not a complete canon catalogue.</footer>
+<script>
+const canvas=document.getElementById('terraCanvas'),ctx=canvas.getContext('2d'),dc=document.getElementById('dungeonCanvas'),dctx=dc.getContext('2d');
+const poly=[[10,8],[24,4],[43,5],[59,10],[72,19],[77,34],[73,48],[60,56],[43,59],[27,55],[13,46],[6,31]];
+const pois=[
+['Portal of Refuge',37,48,'active','Earth-to-Terra arrival portal'],['Terra System Beacon',40,42,'active','Protected-zone anchor and System interface'],['First Landing Camp',33,47,'active','Temporary shelter and shared stores'],['Clearwater Spring',24,32,'active','Freshwater source'],
+['Guild Hall',41,36,'site','Governance, expedition registry and quests'],['Wayfarer Inn',33,35,'site','Rest, meals and recovery'],['Field Infirmary',46,36,'site','Medical treatment'],['Market Row',40,40,'site','Trade ordinary goods and crafted equipment'],['Blacksmith Forge',48,42,'ruin','Smithing, repairs, weapons and tools'],['Carpenter Yard',29,40,'site','Timber processing and construction'],['Alchemist Workshop',49,32,'site','Potions, unguents and reagents'],['Ritual Hall',54,34,'ruin','Rituals and magic items; source-gated'],['Hide and Cloth Workshop',29,44,'site','Tailoring and leatherwork'],['Common Cookhouse',38,44,'site','Meals and preserved rations'],['Community Fields',25,37,'overgrown','Farming and renewable food'],['Old Reservoir',26,28,'damaged','Water storage'],['Northwood Lumber Yard',21,23,'site','Managed timber harvesting'],['Crown Ridge Quarry',57,20,'sealed','Stone and ore extraction'],['Terra Stables',52,47,'site','Livestock and later mounts'],['Training Ground',56,43,'site','Attribute conditioning and technique practice'],['Adventure Society Outpost',59,36,'ruin','Island adaptation of a HWFWM institution'],['Magic Society Annex',47,27,'ruin','Island adaptation for research'],['Awakening Hall',43,30,'sealed','Awakening services only under verified rules'],['System Dungeon Gate',67,28,'sealed','Procedural dungeon entrance'],['Broken Observatory',61,14,'ruin','Survey magical density and saturation'],['Crownfall Ruins',69,37,'ruin','High-risk exploration'],['Tideworn Cave',16,23,'sealed','Coastal cave'],['Mire Coast',69,46,'wild','Wetland ecology and hazards'],['Southwatch Tower',58,52,'site','Perimeter observation'],['Monster Research Pens',53,50,'site','Creature observation'],['Southshore Landing',16,40,'damaged','Fishing and boats'],['Herbalists Grove',19,29,'wild','Medicinal herbs'],['Terra Archive',44,27,'site','Maps, discoveries and recipes']
+];
+const nodes=[
+['wood',12,17,2],['wood',19,18,2],['wood',28,16,2],['wood',31,22,1],['stone',54,16,2],['stone',60,22,2],['stone',63,33,2],['stone',56,39,1],['fiber',20,43,2],['fiber',28,48,2],['fiber',36,52,2],['herbs',22,30,2],['herbs',33,26,2],['herbs',67,42,2],['food',27,36,2],['food',34,40,2],['food',42,52,2],['ore',59,18,1],['ore',64,24,1],['ore',55,23,1]
+].map((a,i)=>({id:i,type:a[0],x:a[1],y:a[2],yield:a[3],taken:false}));
+const stock={wood:0,stone:0,fiber:0,food:0,herbs:0,ore:0,monster_cores:0};
+let player={x:37,y:48},stage=0,selected=null,floor=1,bossWon=false,essenceItems=[],currentOffer=null;
+const stageCosts=[null,{wood:3,stone:2,fiber:2,food:2},{wood:8,stone:7,fiber:5,food:4,ore:2},{wood:14,stone:12,fiber:9,food:8,ore:5,monster_cores:2},{wood:22,stone:20,fiber:14,food:12,ore:10,monster_cores:6}];
+const stageNames=['Barren Landing','Survivor Outpost','Working Settlement','Guild Town','Terra Sanctuary'];
+function inside(x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>y)!=(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))c=!c;}return c;}
+function iso(x,y){return {x:(x-y)*12,y:(x+y)*6};}
+function biome(x,y){if(x>56&&y>27)return '#59765d';if(x>54&&y<29)return '#77735c';if(x<42&&y<24)return '#315c42';if(y>43)return '#87936a';return '#52734d';}
+function markerState(p){if(p[3]==='active')return 'active';let unlock=p[3]==='site'||p[3]==='overgrown'||p[3]==='damaged'?1:p[3]==='ruin'||p[3]==='sealed'?2:3;return stage>=unlock?'ready':p[3];}
+function drawTerra(){
+ const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#1d5362';ctx.fillRect(0,0,w,h);
+ const scale=Math.min(w/1500,h/790)*.96,pc=iso(player.x,player.y),ox=w/2-pc.x*scale,oy=h/2-pc.y*scale;
+ ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
+ for(let y=0;y<60;y++)for(let x=0;x<80;x++){if(!inside(x+.5,y+.5))continue;let p=iso(x,y);let v=(x*19+y*7)%11;ctx.beginPath();ctx.moveTo(p.x,p.y-6);ctx.lineTo(p.x+12,p.y);ctx.lineTo(p.x,p.y+6);ctx.lineTo(p.x-12,p.y);ctx.closePath();ctx.fillStyle=biome(x,y);ctx.fill();if(v===0){ctx.fillStyle='rgba(225,213,155,.12)';ctx.fillRect(p.x-1,p.y-1,2,2);}}
+ // coastline highlight
+ for(let y=0;y<60;y++)for(let x=0;x<80;x++){if(inside(x+.5,y+.5))continue;if(inside(x+.5,y-.6)||inside(x+.5,y+.6)||inside(x-.6,y+.5)||inside(x+.6,y+.5)){let p=iso(x,y);ctx.fillStyle='rgba(169,196,177,.16)';ctx.beginPath();ctx.ellipse(p.x,p.y,12,4,0,0,Math.PI*2);ctx.fill();}}
+ // POIs
+ pois.forEach((p,i)=>{let q=iso(p[1],p[2]),state=markerState(p);ctx.beginPath();ctx.arc(q.x,q.y,selected===i?7:4.5,0,Math.PI*2);ctx.fillStyle=state==='active'?'#e6c16d':state==='ready'?'#b9d7a0':'#756e61';ctx.fill();ctx.strokeStyle=selected===i?'#fff3ca':'#292b27';ctx.lineWidth=1.5;ctx.stroke();if(selected===i){ctx.fillStyle='#fff0c7';ctx.font='bold 12px system-ui';ctx.fillText(p[0],q.x+9,q.y-7);}});
+ nodes.forEach(n=>{if(n.taken)return;let q=iso(n.x,n.y);ctx.fillStyle=({wood:'#b9874d',stone:'#b8b7a9',fiber:'#c3a76b',food:'#d2c66d',herbs:'#8cc27d',ore:'#9b9db2'})[n.type];ctx.beginPath();ctx.arc(q.x,q.y,4,0,Math.PI*2);ctx.fill();});
+ let pp=iso(player.x,player.y);ctx.fillStyle='#f3e3bd';ctx.beginPath();ctx.arc(pp.x,pp.y,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#513d28';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+}
+function refresh(){for(let k in stock)document.getElementById(k).textContent=stock[k];document.getElementById('stageTag').textContent='Stage '+stage+' · '+stageNames[stage];document.getElementById('poiCount').textContent=pois.length+' authored POIs';document.getElementById('essenceInventory').textContent='Essence items: '+(essenceItems.length?essenceItems.join(', '):'none in this preview')+' · first forced draw handled at character creation';let cost=stageCosts[stage+1];if(!cost){document.getElementById('buildText').textContent='Terra Sanctuary restored. Further expansion will use new projects.';document.getElementById('build').disabled=true;}else{document.getElementById('buildText').textContent='Next: '+stageNames[stage+1]+'. Required: '+Object.entries(cost).map(([k,v])=>v+' '+k.replace('_',' ')).join(', ');document.getElementById('build').disabled=!Object.entries(cost).every(([k,v])=>(stock[k]||0)>=v);}document.getElementById('poiList').innerHTML=pois.map((p,i)=>'<div>'+String(i+1).padStart(2,'0')+'. '+p[0]+' <span class="muted">— '+markerState(p)+'</span></div>').join('');drawTerra();}
+function nearest(){let best=null,dist=999;pois.forEach((p,i)=>{let d=Math.hypot(player.x-p[1],player.y-p[2]);if(d<dist){dist=d;best={kind:'poi',item:p,index:i,d};}});nodes.forEach(n=>{if(n.taken)return;let d=Math.hypot(player.x-n.x,player.y-n.y);if(d<dist){dist=d;best={kind:'node',item:n,d};}});return best&&best.d<=3.2?best:null;}
+function info(s){document.getElementById('info').textContent=s;}
+function interact(){let n=nearest();if(!n){info('Nothing close enough. Move towards a marked location or resource.');return;}if(n.kind==='node'){n.item.taken=true;stock[n.item.type]+=n.item.yield;info('Gathered '+n.item.yield+' '+n.item.type+'. Bring supplies back to the landing camp to rebuild Terra.');refresh();return;}selected=n.index;let p=n.item;info(p[0]+' — '+p[4]+'. Current state: '+markerState(p)+'.');drawTerra();}
+function move(dx,dy){let nx=Math.max(0,Math.min(79,player.x+dx)),ny=Math.max(0,Math.min(59,player.y+dy));if(inside(nx,ny)){player.x=nx;player.y=ny;drawTerra();}}
+document.getElementById('interact').onclick=interact;
+document.querySelectorAll('[data-move]').forEach(b=>{let d=b.dataset.move.split(',').map(Number);b.addEventListener('pointerdown',e=>{e.preventDefault();move(d[0],d[1]);let t=setInterval(()=>move(d[0],d[1]),140);b.setPointerCapture(e.pointerId);b.onpointerup=b.onpointercancel=()=>clearInterval(t);});});
+window.addEventListener('keydown',e=>{let m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};if(m[e.key]){e.preventDefault();move(...m[e.key]);}if(e.key===' '){e.preventDefault();interact();}});
+canvas.addEventListener('click',e=>{let r=canvas.getBoundingClientRect(),sx=(e.clientX-r.left)*canvas.width/r.width,sy=(e.clientY-r.top)*canvas.height/r.height;let w=canvas.width,h=canvas.height,scale=Math.min(w/1500,h/790)*.96,pc=iso(player.x,player.y),ox=w/2-pc.x*scale,oy=h/2-pc.y*scale;let ix=(sx-ox)/scale,iy=(sy-oy)/scale;let gx=ix/12+iy/6,gy=iy/6-ix/12;let best=-1,dist=999;pois.forEach((p,i)=>{let d=Math.hypot(gx-p[1],gy-p[2]);if(d<dist){dist=d;best=i;}});if(dist<4){selected=best;info(pois[best][0]+' — '+pois[best][4]+'. State: '+markerState(pois[best])+'.');drawTerra();}});
+document.getElementById('build').onclick=()=>{let cost=stageCosts[stage+1];if(!cost||!Object.entries(cost).every(([k,v])=>(stock[k]||0)>=v))return;Object.entries(cost).forEach(([k,v])=>stock[k]-=v);stage++;info('Terra advanced to '+stageNames[stage]+'. New construction sites and services are available.');refresh();};
+function seedRand(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+let dungeonRooms=[],dungeonPOIs=[];
+function generateDungeon(){let rand=seedRand(floor*9487+17),rooms=[];for(let i=0;i<16;i++){let rw=5+Math.floor(rand()*8),rh=4+Math.floor(rand()*7),x=2+Math.floor(rand()*(76-rw)),y=2+Math.floor(rand()*(56-rh));rooms.push({x,y,w:rw,h:rh,cx:x+rw/2,cy:y+rh/2});}rooms.sort((a,b)=>a.cx-b.cx);let points=[];for(let i=0;i<rooms.length;i++){let r=rooms[i];points.push({x:r.cx,y:r.cy,type:i===0?'entrance':i===15?'exit':['safe room','monster nest','resource vein','ritual site','hidden vault','trap room','archive','monster lair'][Math.floor(rand()*8)]});}if(floor%10===0)points.push({x:66,y:30,type:'BOSS ARENA'});dungeonRooms=rooms;dungeonPOIs=points;drawDungeon();}
+function drawDungeon(){let w=dc.width,h=dc.height;dctx.fillStyle='#171c1c';dctx.fillRect(0,0,w,h);let sx=w/80,sy=h/60;dctx.fillStyle='#46473e';dungeonRooms.forEach(r=>{dctx.fillRect(r.x*sx,r.y*sy,r.w*sx,r.h*sy);dctx.strokeStyle='#a28c62';dctx.strokeRect(r.x*sx,r.y*sy,r.w*sx,r.h*sy);});dctx.strokeStyle='#77705c';dctx.lineWidth=8;for(let i=1;i<dungeonRooms.length;i++){let a=dungeonRooms[i-1],b=dungeonRooms[i];dctx.beginPath();dctx.moveTo(a.cx*sx,a.cy*sy);dctx.lineTo(b.cx*sx,a.cy*sy);dctx.lineTo(b.cx*sx,b.cy*sy);dctx.stroke();}dungeonPOIs.forEach(p=>{dctx.fillStyle=p.type==='BOSS ARENA'?'#d35b48':p.type==='entrance'||p.type==='exit'?'#d8c17c':'#82a58a';dctx.beginPath();dctx.arc(p.x*sx,p.y*sy, p.type==='BOSS ARENA'?9:5,0,Math.PI*2);dctx.fill();});dctx.fillStyle='#f1e7d0';dctx.font='12px system-ui';dctx.fillText('80 × 60 · '+dungeonRooms.length+' rooms · '+dungeonPOIs.length+' authored POIs',12,18);}
+function updateFloor(){document.getElementById('floorTag').textContent='Floor '+floor+(floor%10===0?' · BOSS FLOOR':'');document.getElementById('floorDesc').textContent='80 × 60 procedural floor · '+dungeonPOIs.length+' POIs · seed-stable layout';let boss=floor%10===0;document.getElementById('bossPanel').classList.toggle('hidden',!boss||bossWon);document.getElementById('bossTitle').textContent='Floor '+floor+' boss';document.getElementById('bossText').textContent='Mandatory boss arena. Defeat the boss to receive one optional Essence offer.';document.getElementById('nextFloor').disabled=boss&&!bossWon;document.getElementById('winBoss').disabled=bossWon;document.getElementById('reward').classList.remove('show');}
+document.getElementById('nextFloor').onclick=()=>{floor++;bossWon=false;generateDungeon();updateFloor();};
+const essencePool=[['Might','Common'],['Dark','Uncommon'],['Feast','Uncommon'],['Rune','Epic'],['Discord','Epic'],['Sin','Legendary'],['Myriad','Legendary'],['Dimension','Legendary']];
+function rollEssence(){let r=Math.random()*100,tier=r<70?'Common':r<90?'Uncommon':r<98?'Epic':'Legendary';let pool=essencePool.filter(x=>x[1]===tier);return pool[Math.floor(Math.random()*pool.length)];}
+document.getElementById('winBoss').onclick=()=>{if(floor%10!==0||bossWon)return;bossWon=true;currentOffer=rollEssence();document.getElementById('bossPanel').classList.remove('hidden');let box=document.getElementById('reward');box.classList.add('show');box.innerHTML='<h3>System reward: '+currentOffer[0]+' Essence</h3><p>Rarity: '+currentOffer[1]+' · Prototype weights: Common 70%, Uncommon 20%, Epic 8%, Legendary 2% (original balance values).</p><p>Choose what happens to this item. It is not automatically absorbed.</p><div class="row"><button data-choice="accept">Accept item</button><button data-choice="gift">Give to NPC</button><button data-choice="sell">Sell</button><button data-choice="decline">Decline</button></div>';box.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{let choice=b.dataset.choice;if(choice==='accept'){essenceItems.push(currentOffer[0]+' ('+currentOffer[1]+')');info('Accepted '+currentOffer[0]+' as an inventory item. Absorption remains gated by verified Essence rules.');}if(choice==='gift')info('Gifted '+currentOffer[0]+' to an eligible Terra NPC. It is not added to player Essence slots.');if(choice==='sell'){let coins={Common:5,Uncommon:12,Epic:30,Legendary:80}[currentOffer[1]];stock.monster_cores+=0;info('Sold '+currentOffer[0]+' to a Terra buyer for '+coins+' Spirit Coins (prototype economy value).');}if(choice==='decline')info('Declined the '+currentOffer[0]+' offer. No Essence was added.');box.innerHTML='<p>'+choice.toUpperCase()+' — '+currentOffer[0]+'. Boss reward resolved. Continue when ready.</p>';refresh();});};
+document.getElementById('tabTerra').onclick=()=>{document.getElementById('terraView').classList.remove('hidden');document.getElementById('dungeonView').classList.add('hidden');document.getElementById('tabTerra').classList.add('active');document.getElementById('tabDungeon').classList.remove('active');};
+document.getElementById('tabDungeon').onclick=()=>{document.getElementById('terraView').classList.add('hidden');document.getElementById('dungeonView').classList.remove('hidden');document.getElementById('tabDungeon').classList.add('active');document.getElementById('tabTerra').classList.remove('active');};
+generateDungeon();refresh();updateFloor();
+</script></body></html>
