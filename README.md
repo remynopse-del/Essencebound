@@ -16,6 +16,14 @@ A phone-first 2D fantasy RPG. The active native development track is **Godot 4.7
 
 Includes movement, gathering, Guild Steward dialogue, an optional supply request that requires returning to the Steward to complete, and Character / Inventory / Abilities / Journal / Map panels. Browser state is temporary and resets on reload.
 
+## Terra island and progression preview
+
+[**Open Terra Island + Procedural Dungeon Playtest v0.1**](https://raw.githack.com/remynopse-del/Essencebound/feature/terra-island-progression/playtest/terra-island/index-v01.html)
+
+Terra is an 80×60 island layout with 33 authored POIs, 20 resource nodes, five restoration stages and an 80×60 procedural dungeon preview. Every tenth dungeon floor has a boss reward offer with accept / decline / gift / sell choices. The preview is a browser-only graybox; its gacha weights and restoration costs are provisional original balance values, and it is not connected to Godot saves.
+
+Design records: `docs/design/TERRA_ISLAND_AND_RECLAMATION.md`, `docs/design/ESSENCE_ACQUISITION_AND_PROGRESSION.md`, and `docs/data/terra_island.layout.json`.
+
 ## Run the native project
 
 Open `godot/project.godot` in Godot 4.7.x and run the main scene.
