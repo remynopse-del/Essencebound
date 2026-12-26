@@ -80,6 +80,9 @@
         },
         "progression_modifiers": {
           "type": "object"
+        },
+        "race_allocation": {
+          "type": "object"
         }
       }
     },
