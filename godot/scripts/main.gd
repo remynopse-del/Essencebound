@@ -1,5 +1,10 @@
 extends Node2D
 
+signal world_state_changed(resource_counts: Dictionary, status_message: String)
+signal steward_dialogue_requested
+signal steward_choice_requested(choice_id: String)
+signal location_interacted(location_name: String, description: String)
+
 const MAP_W := 44
 const MAP_H := 36
 const TILE_W := 32.0
@@ -14,6 +19,8 @@ var gathered: Array[String] = []
 var message := "Welcome to the Guild Refuge. Explore the sanctuary."
 var active_touch := Vector2.ZERO
 var interact_requested := false
+var steward_task_active := false
+var steward_task_completed := false
 var poi := [
 	{"name":"Guild Hall", "cell":Vector2(22,10), "kind":"building", "desc":"The Guild Steward coordinates the sanctuary and its survivors."},
 	{"name":"Wayfarer Inn", "cell":Vector2(13,15), "kind":"building", "desc":"A warm room, a meal and rumours from the survivors."},
@@ -36,6 +43,12 @@ var nodes := [
 ]
 
 func _ready() -> void:
+	var hud := get_node_or_null("GuildHUDLayer/GuildHUD")
+	if hud != null:
+		hud.interaction_requested.connect(_interact)
+		hud.steward_choice_requested.connect(_on_steward_choice)
+		hud.set_world_state(resources, message)
+		hud.set_objective_state(steward_task_active, steward_task_completed)
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -98,17 +111,48 @@ func _interact() -> void:
 			best_distance = d
 			best = n
 	if best.is_empty() or best_distance > 2.2:
-		message = "Move closer to a location or resource."
+		_set_message("Move closer to a location or resource.")
 	elif best.has("type"):
 		var id: String = best.id
 		if gathered.has(id):
-			message = "This resource has already been gathered."
+			_set_message("This resource has already been gathered.")
 		else:
 			gathered.append(id)
 			resources[best.type] += 1
-			message = "Gathered %s. Supplies updated." % best.type
+			_set_message("Gathered %s. Supplies updated." % best.type)
+			_update_steward_task()
+			return
 	else:
-		message = "%s — %s" % [best.name, best.desc]
+		if str(best.get("name", "")) == "Guild Hall":
+			_set_message("The Guild Steward is ready to speak with you.")
+			steward_dialogue_requested.emit()
+			return
+		_set_message("%s — %s" % [best.name, best.desc])
+		location_interacted.emit(str(best.name), str(best.desc))
+
+func _set_message(value: String) -> void:
+	message = value
+	world_state_changed.emit(resources.duplicate(true), message)
+	queue_redraw()
+
+func _on_steward_choice(choice_id: String) -> void:
+	if choice_id == "accept_supply_task":
+		steward_task_active = true
+		steward_task_completed = false
+		_set_message("The Guild Steward has asked you to bring one wood and one herb to the infirmary.")
+		_update_steward_task()
+		var hud := get_node_or_null("GuildHUDLayer/GuildHUD")
+		if hud != null:
+			hud.set_objective_state(steward_task_active, steward_task_completed)
+
+func _update_steward_task() -> void:
+	if steward_task_active and int(resources.get("wood", 0)) >= 1 and int(resources.get("herbs", 0)) >= 1:
+		steward_task_active = false
+		steward_task_completed = true
+		_set_message("Supplies gathered. The Guild Steward's request is complete.")
+		var hud := get_node_or_null("GuildHUDLayer/GuildHUD")
+		if hud != null:
+			hud.set_objective_state(steward_task_active, steward_task_completed)
 
 func _iso(cell: Vector2) -> Vector2:
 	return Vector2((cell.x - cell.y) * TILE_W * 0.5, (cell.x + cell.y) * TILE_H * 0.5)
