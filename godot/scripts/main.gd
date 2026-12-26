@@ -155,7 +155,7 @@ func _on_steward_choice(choice_id: String) -> void:
 		_update_steward_task()
 		var hud := get_node_or_null("GuildHUDLayer/GuildHUD")
 		if hud != null:
-			hud.set_objective_state(steward_task_active, steward_task_completed)
+			hud.set_objective_state(steward_task_active, steward_task_completed, steward_task_supplies_ready)
 
 func _update_steward_task() -> void:
 	if steward_task_active and not steward_task_supplies_ready and int(resources.get("wood", 0)) >= 1 and int(resources.get("herbs", 0)) >= 1:
