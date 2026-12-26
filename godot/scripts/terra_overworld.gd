@@ -153,8 +153,8 @@ func _refresh_restoration_hud() -> void:
 			current_name = str(definition.get("name", current_name))
 	stage_label.text = "Stage %d / 4 — %s" % [restoration_stage, current_name]
 	var inv: Dictionary = restoration_manager.inventory
-	inventory_label.text = "SUPPLIES\nWood %d   Stone %d   Fiber %d\nFood %d   Ore %d   Cores %d" % [
-		int(inv.get("wood", 0)), int(inv.get("stone", 0)), int(inv.get("fiber", 0)),
+	inventory_label.text = "SUPPLIES\nWood %d   Stone %d   Fiber %d   Herbs %d\nFood %d   Ore %d   Cores %d" % [
+		int(inv.get("wood", 0)), int(inv.get("stone", 0)), int(inv.get("fiber", 0)), int(inv.get("herbs", 0)),
 		int(inv.get("food", 0)), int(inv.get("ore", 0)), int(inv.get("monster_cores", 0))
 	]
 	var next_stage := restoration_manager.get_next_stage_definition()
@@ -286,8 +286,7 @@ func _draw_decorations(camera: Vector2) -> void:
 				_draw_atlas_tile(52 + posmod(seed, 7), _grid_to_iso(cell) + camera + Vector2(0, -2))
 
 
-## Update the visible settlement tier. This is a scene-level visual hook only;
-## resource costs and save persistence will be connected by the restoration system.
+## Update the visible settlement tier after a persisted restoration transition.
 func set_restoration_stage(next_stage: int) -> void:
 	# Debug/preview hook. Normal progression must use try_advance_restoration().
 	restoration_stage = clampi(next_stage, 0, 4)
@@ -301,6 +300,7 @@ func try_advance_restoration(inventory: Dictionary) -> Dictionary:
 
 func _on_restoration_stage_changed(new_stage: int) -> void:
 	set_restoration_stage(new_stage)
+	_refresh_restoration_hud()
 
 func _draw_restored_buildings(camera: Vector2) -> void:
 	if building_atlas == null or restoration_stage < 1:
