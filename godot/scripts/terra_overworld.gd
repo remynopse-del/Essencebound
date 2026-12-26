@@ -4,6 +4,7 @@ extends Node2D
 
 const LAYOUT_PATH := "res://data/terra_island.layout.json"
 const TERRAIN_ATLAS_PATH := "res://assets/terra/Terra_Overworld/Terrain/spritesheet.png"
+const BUILDING_ATLAS_PATH := "res://assets/terra/Terra_Overworld/Buildings/ready_to_use_houses.png"
 const TILE_PX := 32
 const GRID_STEP_X := 16.0
 const GRID_STEP_Y := 8.0
@@ -11,6 +12,8 @@ const WALK_SPEED := 5.0
 
 var layout: Dictionary = {}
 var terrain_atlas: Texture2D
+var building_atlas: Texture2D
+var restoration_stage := 0
 var player_grid := Vector2(37, 48)
 var touch_origin := Vector2.ZERO
 var touch_direction := Vector2.ZERO
@@ -36,6 +39,11 @@ func _ready() -> void:
 		push_warning("Terra art is not imported yet. Run the Terra starter-kit importer first.")
 		return
 	terrain_atlas = atlas_image as Texture2D
+	var buildings_image := load(BUILDING_ATLAS_PATH)
+	if buildings_image is Texture2D:
+		building_atlas = buildings_image as Texture2D
+	else:
+		push_warning("Terra building atlas is not imported yet; POI markers will remain visible.")
 	var spawn: Array = layout.get("start", {}).get("spawn", [37, 48])
 	player_grid = Vector2(float(spawn[0]), float(spawn[1]))
 	map_valid = true
@@ -87,6 +95,7 @@ func _draw() -> void:
 			_draw_atlas_tile(tile_id, _grid_to_iso(cell) + camera)
 
 	_draw_decorations(camera)
+	_draw_restored_buildings(camera)
 	_draw_points_of_interest(camera)
 	var player_screen := _grid_to_iso(player_grid) + camera
 	draw_circle(player_screen + Vector2(0, -5), 7.0, Color("#f4d78c"))
@@ -135,6 +144,43 @@ func _draw_decorations(camera: Vector2) -> void:
 				_draw_atlas_tile(decor, _grid_to_iso(cell) + camera + Vector2(0, -4))
 			elif posmod(seed, 83) == 0 and not _near_poi(cell, 2.0):
 				_draw_atlas_tile(52 + posmod(seed, 7), _grid_to_iso(cell) + camera + Vector2(0, -2))
+
+
+## Update the visible settlement tier. This is a scene-level visual hook only;
+## resource costs and save persistence will be connected by the restoration system.
+func set_restoration_stage(next_stage: int) -> void:
+	restoration_stage = clampi(next_stage, 0, 4)
+	queue_redraw()
+
+func _draw_restored_buildings(camera: Vector2) -> void:
+	if building_atlas == null or restoration_stage < 1:
+		return
+	# Source rectangles are measured from the supplied ready_to_use_houses sheet.
+	var building_defs := [
+		{"id": "guild_hall", "stage": 1, "grid": [41, 36], "source": Rect2(864, 0, 390, 320)},
+		{"id": "wayfarer_inn", "stage": 1, "grid": [33, 35], "source": Rect2(417, 0, 223, 320)},
+		{"id": "field_infirmary", "stage": 1, "grid": [46, 36], "source": Rect2(1273, 0, 169, 320)},
+		{"id": "market_row", "stage": 1, "grid": [40, 40], "source": Rect2(1692, 0, 132, 320)},
+		{"id": "blacksmith", "stage": 2, "grid": [48, 42], "source": Rect2(1472, 0, 191, 320)},
+		{"id": "carpenter", "stage": 2, "grid": [29, 40], "source": Rect2(656, 0, 186, 320)},
+		{"id": "alchemist", "stage": 2, "grid": [49, 32], "source": Rect2(1273, 0, 169, 320)},
+		{"id": "tailor", "stage": 2, "grid": [29, 44], "source": Rect2(417, 0, 223, 320)},
+		{"id": "ritual_hall", "stage": 3, "grid": [54, 34], "source": Rect2(864, 0, 390, 320)},
+		{"id": "stables", "stage": 3, "grid": [52, 47], "source": Rect2(1692, 0, 132, 320)},
+		{"id": "adventure_society", "stage": 3, "grid": [59, 36], "source": Rect2(12, 0, 378, 320)},
+		{"id": "magic_society", "stage": 3, "grid": [47, 27], "source": Rect2(656, 0, 186, 320)},
+		{"id": "watchtower", "stage": 3, "grid": [58, 52], "source": Rect2(1472, 0, 191, 320)}
+	]
+	# Draw in depth order by logical row, not catalogue order.
+	building_defs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.grid[0]) + int(a.grid[1]) < int(b.grid[0]) + int(b.grid[1]))
+	for building in building_defs:
+		if restoration_stage < int(building.stage):
+			continue
+		var grid: Array = building.grid
+		var base := _grid_to_iso(Vector2(float(grid[0]), float(grid[1]))) + camera
+		var source: Rect2 = building.source
+		var destination := Rect2(base - Vector2(source.size.x * 0.5, source.size.y), source.size)
+		draw_texture_rect_region(building_atlas, destination, source)
 
 func _draw_points_of_interest(camera: Vector2) -> void:
 	var font := ThemeDB.fallback_font
