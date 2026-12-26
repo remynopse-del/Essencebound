@@ -7,6 +7,7 @@ const TERRAIN_ATLAS_PATH := "res://assets/terra/Terra_Overworld/Terrain/spritesh
 const BUILDING_ATLAS_PATH := "res://assets/terra/Terra_Overworld/Buildings/ready_to_use_houses.png"
 const TILE_PX := 32
 const BUILDING_SCALE := 0.5
+const RESTORATION_SCRIPT = preload("res://scripts/terra_restoration.gd")
 const GRID_STEP_X := 16.0
 const GRID_STEP_Y := 8.0
 const WALK_SPEED := 5.0
@@ -15,6 +16,7 @@ var layout: Dictionary = {}
 var terrain_atlas: Texture2D
 var building_atlas: Texture2D
 var restoration_stage := 0
+var restoration_manager
 var player_grid := Vector2(37, 48)
 var touch_origin := Vector2.ZERO
 var touch_direction := Vector2.ZERO
@@ -31,6 +33,10 @@ func _ready() -> void:
 		push_error("Terra layout is not a JSON object.")
 		return
 	layout = parsed
+	restoration_manager = RESTORATION_SCRIPT.new()
+	restoration_manager.configure(layout)
+	restoration_manager.stage_changed.connect(_on_restoration_stage_changed)
+	restoration_stage = restoration_manager.current_stage
 	var dimensions: Dictionary = layout.get("dimensions", {})
 	if int(dimensions.get("columns", 0)) != 80 or int(dimensions.get("rows", 0)) != 60:
 		push_error("Terra layout dimensions must remain 80x60.")
@@ -150,8 +156,18 @@ func _draw_decorations(camera: Vector2) -> void:
 ## Update the visible settlement tier. This is a scene-level visual hook only;
 ## resource costs and save persistence will be connected by the restoration system.
 func set_restoration_stage(next_stage: int) -> void:
+	# Debug/preview hook. Normal progression must use try_advance_restoration().
 	restoration_stage = clampi(next_stage, 0, 4)
 	queue_redraw()
+
+func try_advance_restoration(inventory: Dictionary) -> Dictionary:
+	return restoration_manager.advance(inventory) if restoration_manager != null else {
+		"success": false, "stage": restoration_stage, "inventory": inventory.duplicate(true),
+		"missing": {}, "reason": "Terra restoration manager is not ready."
+	}
+
+func _on_restoration_stage_changed(new_stage: int) -> void:
+	set_restoration_stage(new_stage)
 
 func _draw_restored_buildings(camera: Vector2) -> void:
 	if building_atlas == null or restoration_stage < 1:
