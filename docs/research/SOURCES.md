@@ -34,6 +34,7 @@ Community discussions are leads for investigation, not primary canon:
 - Book 2, Chapters 67–68: Celestine racial traits and individual human gift evolutions are recorded.
 - The existing secondary index lists Celestine, Draconian, Elf, Goblin, Human, Lehenik, Leonid, Merfolk, Runic, Smoulder and Valash. The index is a discovery aid, not proof of each race's full gifts.
 - Detailed implementation evidence and unknown slots are tracked in `docs/data/races.json` and `docs/design/CHARACTER_CREATION.md`.
+- The race-by-race evidence matrix and verification queue are documented in `docs/research/RACE_GIFT_VERIFICATION.md`.
 
 ## Multiplayer research
 
