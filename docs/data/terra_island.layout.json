@@ -1,0 +1,1166 @@
+{
+  "project": "Essencebound",
+  "map_id": "terra_island_v1",
+  "name": "Terra — The Last Sanctuary",
+  "status": "design_map_and_browser_graybox",
+  "provenance": {
+    "premise": "USER-DEFINED ESSENCEBOUND ORIGINAL",
+    "source_map": "Essencebound_Guild_Refuge_Map.json and annotated PNG recovered from Gmail subject R, 26 Dec 2026",
+    "map_scale_decision": "80x60 isometric logical grid; 3.03x tile area of previous 44x36 Guild Refuge experiment",
+    "art_direction": "Reuse established isometric terrain and FL Houses direction; keep top-down-only forest/interior/dungeon packs in separate compatible scenes until perspective and scale are validated."
+  },
+  "projection": {
+    "type": "2:1 dimetric isometric",
+    "tile_px": [
+      32,
+      16
+    ],
+    "grid_step_px": [
+      16,
+      8
+    ],
+    "origin_px": [
+      1280,
+      180
+    ]
+  },
+  "dimensions": {
+    "columns": 80,
+    "rows": 60,
+    "logical_tiles": 4800
+  },
+  "premise": {
+    "earth": "After Earth's Integration, most of Earth becomes uninhabitable through environmental transformation and monster manifestations.",
+    "sanctuary": "The System preserves one island, Terra, and opens a portal so surviving humanity can reach it, rest, recover, trade, train and rebuild.",
+    "starting_state": "Terra begins barren. Only the portal, System Beacon, first camp and freshwater spring are active. Other locations are ruins, dormant sites or future plots.",
+    "dungeon": "A separate System dungeon is the primary expedition route. Survivors return with resources and salvage to develop Terra.",
+    "source_class": "ESSENCEBOUND ORIGINAL; not HWFWM or LAW canon."
+  },
+  "landmass": {
+    "polygon": [
+      [
+        10,
+        8
+      ],
+      [
+        24,
+        4
+      ],
+      [
+        43,
+        5
+      ],
+      [
+        59,
+        10
+      ],
+      [
+        72,
+        19
+      ],
+      [
+        77,
+        34
+      ],
+      [
+        73,
+        48
+      ],
+      [
+        60,
+        56
+      ],
+      [
+        43,
+        59
+      ],
+      [
+        27,
+        55
+      ],
+      [
+        13,
+        46
+      ],
+      [
+        6,
+        31
+      ]
+    ],
+    "coastline": "Rocky west and north; broad southern arrival shore; eastern wetlands and cliffs.",
+    "water": "Surrounding sea with inland spring/reservoir."
+  },
+  "biomes": [
+    {
+      "id": "northwood",
+      "name": "Northwood",
+      "polygon": [
+        [
+          17,
+          8
+        ],
+        [
+          39,
+          7
+        ],
+        [
+          48,
+          18
+        ],
+        [
+          37,
+          25
+        ],
+        [
+          19,
+          22
+        ]
+      ],
+      "terrain": "Dense forest",
+      "threat_band": "early expedition"
+    },
+    {
+      "id": "highridge",
+      "name": "Crown Ridge",
+      "polygon": [
+        [
+          43,
+          7
+        ],
+        [
+          61,
+          13
+        ],
+        [
+          59,
+          24
+        ],
+        [
+          47,
+          22
+        ],
+        [
+          39,
+          15
+        ]
+      ],
+      "terrain": "Rocky highlands",
+      "threat_band": "mid expedition"
+    },
+    {
+      "id": "heartland",
+      "name": "Greenheart",
+      "polygon": [
+        [
+          27,
+          23
+        ],
+        [
+          49,
+          22
+        ],
+        [
+          57,
+          38
+        ],
+        [
+          45,
+          48
+        ],
+        [
+          26,
+          43
+        ],
+        [
+          20,
+          32
+        ]
+      ],
+      "terrain": "Open woodland and grassland",
+      "threat_band": "early expedition"
+    },
+    {
+      "id": "eastmarsh",
+      "name": "Mire Coast",
+      "polygon": [
+        [
+          59,
+          28
+        ],
+        [
+          74,
+          24
+        ],
+        [
+          75,
+          44
+        ],
+        [
+          63,
+          51
+        ],
+        [
+          56,
+          41
+        ]
+      ],
+      "terrain": "Marsh and tidal flats",
+      "threat_band": "mid expedition"
+    },
+    {
+      "id": "southplain",
+      "name": "Southreach",
+      "polygon": [
+        [
+          17,
+          42
+        ],
+        [
+          41,
+          45
+        ],
+        [
+          58,
+          52
+        ],
+        [
+          43,
+          58
+        ],
+        [
+          24,
+          53
+        ]
+      ],
+      "terrain": "Coastal plain",
+      "threat_band": "early expedition"
+    },
+    {
+      "id": "oldruins",
+      "name": "The Broken Crown",
+      "polygon": [
+        [
+          59,
+          12
+        ],
+        [
+          70,
+          19
+        ],
+        [
+          68,
+          29
+        ],
+        [
+          59,
+          27
+        ],
+        [
+          55,
+          19
+        ]
+      ],
+      "terrain": "Ancient ruins and exposed stone",
+      "threat_band": "late expedition"
+    }
+  ],
+  "start": {
+    "spawn": [
+      37,
+      48
+    ],
+    "portal_poi": "refuge_portal",
+    "beacon_poi": "system_beacon",
+    "safe_radius_tiles": 8
+  },
+  "points_of_interest": [
+    {
+      "id": "refuge_portal",
+      "name": "Portal of Refuge",
+      "grid": [
+        37,
+        48
+      ],
+      "category": "system",
+      "initial_state": "active",
+      "function": "Earth-to-Terra arrival and evacuation portal",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "system_beacon",
+      "name": "Terra System Beacon",
+      "grid": [
+        40,
+        42
+      ],
+      "category": "system",
+      "initial_state": "active",
+      "function": "Protected-zone anchor and System interface",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "first_camp",
+      "name": "First Landing Camp",
+      "grid": [
+        33,
+        47
+      ],
+      "category": "settlement",
+      "initial_state": "active",
+      "function": "Temporary shelter and shared stores",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "freshwater_spring",
+      "name": "Clearwater Spring",
+      "grid": [
+        24,
+        32
+      ],
+      "category": "resource",
+      "initial_state": "active",
+      "function": "Freshwater source",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "guild_hall",
+      "name": "Guild Hall",
+      "grid": [
+        41,
+        36
+      ],
+      "category": "settlement",
+      "initial_state": "construction_site",
+      "function": "Governance, expedition registry and quests",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "wayfarer_inn",
+      "name": "Wayfarer Inn",
+      "grid": [
+        33,
+        35
+      ],
+      "category": "service",
+      "initial_state": "construction_site",
+      "function": "Rest, meals and recovery",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "field_infirmary",
+      "name": "Field Infirmary",
+      "grid": [
+        46,
+        36
+      ],
+      "category": "service",
+      "initial_state": "construction_site",
+      "function": "Medical treatment",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "market_row",
+      "name": "Market Row",
+      "grid": [
+        40,
+        40
+      ],
+      "category": "trade",
+      "initial_state": "construction_site",
+      "function": "Buy/sell ordinary goods; never sell Essences to players",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith's Forge",
+      "grid": [
+        48,
+        42
+      ],
+      "category": "crafting",
+      "initial_state": "ruined",
+      "function": "Smithing, repairs, weapons, armour and tools",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "carpenter",
+      "name": "Carpenter's Yard",
+      "grid": [
+        29,
+        40
+      ],
+      "category": "crafting",
+      "initial_state": "site",
+      "function": "Timber processing, housing and furniture",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "alchemist",
+      "name": "Alchemist's Workshop",
+      "grid": [
+        49,
+        32
+      ],
+      "category": "crafting",
+      "initial_state": "site",
+      "function": "Potions, unguents and reagents",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "ritual_hall",
+      "name": "Ritual and Enchantment Hall",
+      "grid": [
+        54,
+        34
+      ],
+      "category": "crafting",
+      "initial_state": "ruin",
+      "function": "Magic items and rituals, gated by verified rules and density",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "tailor",
+      "name": "Hide and Cloth Workshop",
+      "grid": [
+        29,
+        44
+      ],
+      "category": "crafting",
+      "initial_state": "site",
+      "function": "Clothing, leather armour and bags",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "cookhouse",
+      "name": "Common Cookhouse",
+      "grid": [
+        38,
+        44
+      ],
+      "category": "crafting",
+      "initial_state": "site",
+      "function": "Food and preserved rations",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "community_fields",
+      "name": "Community Fields",
+      "grid": [
+        25,
+        37
+      ],
+      "category": "agriculture",
+      "initial_state": "overgrown",
+      "function": "Farming and renewable food",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "reservoir",
+      "name": "Old Reservoir",
+      "grid": [
+        26,
+        28
+      ],
+      "category": "resource",
+      "initial_state": "damaged",
+      "function": "Water storage and irrigation",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "lumber_yard",
+      "name": "Northwood Lumber Yard",
+      "grid": [
+        21,
+        23
+      ],
+      "category": "resource",
+      "initial_state": "site",
+      "function": "Managed timber harvesting",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "quarry",
+      "name": "Crown Ridge Quarry",
+      "grid": [
+        57,
+        20
+      ],
+      "category": "resource",
+      "initial_state": "sealed",
+      "function": "Stone and ore extraction",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "stables",
+      "name": "Terra Stables",
+      "grid": [
+        52,
+        47
+      ],
+      "category": "service",
+      "initial_state": "site",
+      "function": "Livestock and later mounts",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "training_ground",
+      "name": "Training Ground",
+      "grid": [
+        56,
+        43
+      ],
+      "category": "progression",
+      "initial_state": "site",
+      "function": "Attribute conditioning and technique practice",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "adventure_society",
+      "name": "Adventure Society Outpost",
+      "grid": [
+        59,
+        36
+      ],
+      "category": "institution",
+      "initial_state": "ruin",
+      "function": "Island adaptation of a HWFWM institution",
+      "source_class": "HWFWM institution / ESSENCEBOUND ORIGINAL facility"
+    },
+    {
+      "id": "magic_society",
+      "name": "Magic Society Annex",
+      "grid": [
+        47,
+        27
+      ],
+      "category": "institution",
+      "initial_state": "ruin",
+      "function": "Island adaptation for research and appraisal",
+      "source_class": "HWFWM institution / ESSENCEBOUND ORIGINAL facility"
+    },
+    {
+      "id": "awakening_hall",
+      "name": "Awakening Hall",
+      "grid": [
+        43,
+        30
+      ],
+      "category": "progression",
+      "initial_state": "sealed",
+      "function": "Awakening services only under verified rules",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "dungeon_gate",
+      "name": "System Dungeon Gate",
+      "grid": [
+        67,
+        28
+      ],
+      "category": "dungeon",
+      "initial_state": "sealed",
+      "function": "Procedural dungeon entrance",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "observatory",
+      "name": "Broken Observatory",
+      "grid": [
+        61,
+        14
+      ],
+      "category": "exploration",
+      "initial_state": "ruin",
+      "function": "Survey magical density, saturation and ecology",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "ancient_ruins",
+      "name": "Crownfall Ruins",
+      "grid": [
+        69,
+        37
+      ],
+      "category": "exploration",
+      "initial_state": "ruin",
+      "function": "High-risk exploration and artefact site",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "shore_cave",
+      "name": "Tideworn Cave",
+      "grid": [
+        16,
+        23
+      ],
+      "category": "exploration",
+      "initial_state": "sealed",
+      "function": "Coastal cave and optional encounter",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "east_marsh",
+      "name": "Mire Coast",
+      "grid": [
+        69,
+        46
+      ],
+      "category": "biome",
+      "initial_state": "wild",
+      "function": "Wetland ecology, herbs and hazards",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "watchtower",
+      "name": "Southwatch Tower",
+      "grid": [
+        58,
+        52
+      ],
+      "category": "defence",
+      "initial_state": "site",
+      "function": "Perimeter observation and warning",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "monster_research",
+      "name": "Monster Research Pens",
+      "grid": [
+        53,
+        50
+      ],
+      "category": "research",
+      "initial_state": "site",
+      "function": "Creature observation and material study",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "dock",
+      "name": "Southshore Landing",
+      "grid": [
+        16,
+        40
+      ],
+      "category": "transport",
+      "initial_state": "damaged",
+      "function": "Fishing, boats and coastal travel",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "herbalist_grove",
+      "name": "Herbalist's Grove",
+      "grid": [
+        19,
+        29
+      ],
+      "category": "resource",
+      "initial_state": "wild",
+      "function": "Medicinal herbs and botanical research",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    },
+    {
+      "id": "archive",
+      "name": "Terra Archive",
+      "grid": [
+        44,
+        27
+      ],
+      "category": "knowledge",
+      "initial_state": "site",
+      "function": "Verified discoveries, maps and recipes",
+      "source_class": "ESSENCEBOUND ORIGINAL"
+    }
+  ],
+  "resources": [
+    {
+      "id": "timber_01",
+      "type": "wood",
+      "grid": [
+        12,
+        17
+      ],
+      "yield": 2
+    },
+    {
+      "id": "timber_02",
+      "type": "wood",
+      "grid": [
+        19,
+        18
+      ],
+      "yield": 2
+    },
+    {
+      "id": "timber_03",
+      "type": "wood",
+      "grid": [
+        28,
+        16
+      ],
+      "yield": 2
+    },
+    {
+      "id": "timber_04",
+      "type": "wood",
+      "grid": [
+        31,
+        22
+      ],
+      "yield": 1
+    },
+    {
+      "id": "stone_01",
+      "type": "stone",
+      "grid": [
+        54,
+        16
+      ],
+      "yield": 2
+    },
+    {
+      "id": "stone_02",
+      "type": "stone",
+      "grid": [
+        60,
+        22
+      ],
+      "yield": 2
+    },
+    {
+      "id": "stone_03",
+      "type": "stone",
+      "grid": [
+        63,
+        33
+      ],
+      "yield": 2
+    },
+    {
+      "id": "stone_04",
+      "type": "stone",
+      "grid": [
+        56,
+        39
+      ],
+      "yield": 1
+    },
+    {
+      "id": "fiber_01",
+      "type": "fiber",
+      "grid": [
+        20,
+        43
+      ],
+      "yield": 2
+    },
+    {
+      "id": "fiber_02",
+      "type": "fiber",
+      "grid": [
+        28,
+        48
+      ],
+      "yield": 2
+    },
+    {
+      "id": "fiber_03",
+      "type": "fiber",
+      "grid": [
+        36,
+        52
+      ],
+      "yield": 2
+    },
+    {
+      "id": "herbs_01",
+      "type": "herbs",
+      "grid": [
+        22,
+        30
+      ],
+      "yield": 2
+    },
+    {
+      "id": "herbs_02",
+      "type": "herbs",
+      "grid": [
+        33,
+        26
+      ],
+      "yield": 2
+    },
+    {
+      "id": "herbs_03",
+      "type": "herbs",
+      "grid": [
+        67,
+        42
+      ],
+      "yield": 2
+    },
+    {
+      "id": "food_01",
+      "type": "food",
+      "grid": [
+        27,
+        36
+      ],
+      "yield": 2
+    },
+    {
+      "id": "food_02",
+      "type": "food",
+      "grid": [
+        34,
+        40
+      ],
+      "yield": 2
+    },
+    {
+      "id": "food_03",
+      "type": "food",
+      "grid": [
+        42,
+        52
+      ],
+      "yield": 2
+    },
+    {
+      "id": "ore_01",
+      "type": "ore",
+      "grid": [
+        59,
+        18
+      ],
+      "yield": 1
+    },
+    {
+      "id": "ore_02",
+      "type": "ore",
+      "grid": [
+        64,
+        24
+      ],
+      "yield": 1
+    },
+    {
+      "id": "ore_03",
+      "type": "ore",
+      "grid": [
+        55,
+        23
+      ],
+      "yield": 1
+    }
+  ],
+  "restoration_stages": [
+    {
+      "stage": 0,
+      "name": "Barren Landing",
+      "description": "Portal, Beacon, camp and spring only.",
+      "unlocks": [
+        "first_camp",
+        "freshwater_spring"
+      ]
+    },
+    {
+      "stage": 1,
+      "name": "Survivor Outpost",
+      "description": "Basic shelter, food storage, fields, Guild Hall foundation and simple trade.",
+      "cost": {
+        "wood": 3,
+        "stone": 2,
+        "fiber": 2,
+        "food": 2
+      },
+      "unlocks": [
+        "guild_hall",
+        "wayfarer_inn",
+        "field_infirmary",
+        "market_row",
+        "community_fields",
+        "cookhouse",
+        "herbalist_grove",
+        "dungeon_gate"
+      ]
+    },
+    {
+      "stage": 2,
+      "name": "Working Settlement",
+      "description": "Crafting begins; workshops, dock, quarry and lumber yard restored.",
+      "cost": {
+        "wood": 8,
+        "stone": 7,
+        "fiber": 5,
+        "food": 4,
+        "ore": 2
+      },
+      "unlocks": [
+        "blacksmith",
+        "carpenter",
+        "alchemist",
+        "tailor",
+        "lumber_yard",
+        "quarry",
+        "shore_cave",
+        "dock",
+        "training_ground"
+      ]
+    },
+    {
+      "stage": 3,
+      "name": "Guild Town",
+      "description": "Specialist services, training, research, institutions and defences.",
+      "cost": {
+        "wood": 14,
+        "stone": 12,
+        "fiber": 9,
+        "food": 8,
+        "ore": 5,
+        "monster_cores": 2
+      },
+      "unlocks": [
+        "ritual_hall",
+        "stables",
+        "adventure_society",
+        "magic_society",
+        "awakening_hall",
+        "watchtower",
+        "archive",
+        "observatory"
+      ]
+    },
+    {
+      "stage": 4,
+      "name": "Terra Sanctuary",
+      "description": "Sustainable refuge with advanced workshops, research and expedition support.",
+      "cost": {
+        "wood": 22,
+        "stone": 20,
+        "fiber": 14,
+        "food": 12,
+        "ore": 10,
+        "monster_cores": 6
+      },
+      "unlocks": [
+        "ancient_ruins",
+        "monster_research"
+      ]
+    }
+  ],
+  "dungeon": {
+    "map_dimensions": {
+      "columns": 80,
+      "rows": 60
+    },
+    "generation": "Seed-stable procedural room-and-corridor layout with authored POI constraints and floor themes.",
+    "minimum_pois_per_floor": 12,
+    "target_pois_per_floor": 18,
+    "boss_floor_rule": "Every 10th dungeon floor (10,20,30,...) has one mandatory floor boss and dedicated arena. Dungeon depth is not character rank or character level.",
+    "standard_poi_types": [
+      "entrance",
+      "exit",
+      "safe_room",
+      "monster_nest",
+      "monster_lair",
+      "resource_vein",
+      "herb_patch",
+      "monster_core_cache",
+      "spirit_coin_cache",
+      "ritual_site",
+      "magical_density_anomaly",
+      "magical_saturation_surge",
+      "ancient_archive",
+      "hidden_vault",
+      "trap_room",
+      "puzzle_room",
+      "merchant_encounter",
+      "rescue_event",
+      "faction_encampment",
+      "boss_gate",
+      "boss_arena"
+    ],
+    "floor_rules": [
+      "Use sourced monster species and abilities only when source records exist.",
+      "No generic XP curve or invented rank threshold.",
+      "Do not scale every enemy to player level; use ecology, rank, numbers, tactics, terrain, magical density/saturation and preparation.",
+      "Every floor has a discoverable route onward and optional POIs; not every POI is combat.",
+      "Boss arena guaranteed on floors divisible by 10."
+    ],
+    "boss_candidates": [
+      {
+        "id": "carnivorous_mandrake_matriarch",
+        "name": "Carnivorous Mandrake Matriarch",
+        "source": "HWFWM Book 1, Chapters 2–3 creature family",
+        "status": "candidate_only",
+        "variant_status": "ESSENCEBOUND ORIGINAL boss adaptation; rank and abilities unassigned pending source review"
+      },
+      {
+        "id": "sanguine_horror",
+        "name": "Sanguine Horror",
+        "source": "HWFWM Book 1, The Blood Feast / The Sanguine Horror quest",
+        "status": "candidate_only",
+        "variant_status": "Book creature reference; encounter role and boss mechanics require direct verification"
+      },
+      {
+        "id": "night_shrike_alpha",
+        "name": "Night Shrike Alpha",
+        "source": "HWFWM Book 3 PDF, printed p.456 night shrike encounter",
+        "status": "candidate_only",
+        "variant_status": "ESSENCEBOUND ORIGINAL boss adaptation; no abilities copied until exact source review"
+      }
+    ]
+  },
+  "essence_acquisition": {
+    "first_draw": "One forced first Essence at character creation, as already designed.",
+    "subsequent_draw": "Only a defeated boss on every tenth dungeon floor creates a new player Essence offer.",
+    "reward_form": "An Essence item/offer, not automatic absorption. Player chooses accept, decline, gift to an eligible Terra NPC or sell to a Terra buyer.",
+    "vendors": "Vendors do not sell Essences to players. Selling to an NPC converts it to currency and removes it from player stock; no player buy-back.",
+    "limits": "Absorption, slot capacity and Confluence formation must follow verified source rules. Until verified, an accepted Essence remains an inventory item and grants no abilities.",
+    "rarity_weights": {
+      "evidence_class": "game_design",
+      "status": "provisional_balance_only",
+      "tiers": [
+        {
+          "rarity": "Common",
+          "weight_percent": 70
+        },
+        {
+          "rarity": "Uncommon",
+          "weight_percent": 20
+        },
+        {
+          "rarity": "Epic",
+          "weight_percent": 8
+        },
+        {
+          "rarity": "Legendary",
+          "weight_percent": 2
+        }
+      ],
+      "note": "Original Essencebound prototype weights, not book or LAW odds; not a complete rarity ladder. Rarity is scarcity, not a power multiplier."
+    },
+    "catalogue_seed": [
+      {
+        "name": "Might",
+        "rarity": "Common",
+        "source": "HWFWM Book 1 Ch.79; Book 5 Ch.47"
+      },
+      {
+        "name": "Dark",
+        "rarity": "Uncommon",
+        "source": "HWFWM Book 1 Ch.7"
+      },
+      {
+        "name": "Feast",
+        "rarity": "Uncommon",
+        "source": "HWFWM Book 4 Ch.69"
+      },
+      {
+        "name": "Rune",
+        "rarity": "Epic",
+        "source": "HWFWM Book 2 Ch.9"
+      },
+      {
+        "name": "Discord",
+        "rarity": "Epic",
+        "source": "HWFWM Book 3 Ch.14"
+      },
+      {
+        "name": "Sin",
+        "rarity": "Legendary",
+        "source": "HWFWM Book 1 Ch.20"
+      },
+      {
+        "name": "Myriad",
+        "rarity": "Legendary",
+        "source": "HWFWM Book 2 Ch.48; Book 3 Ch.8"
+      },
+      {
+        "name": "Dimension",
+        "rarity": "Legendary",
+        "source": "HWFWM Book 6 Ch.13"
+      },
+      {
+        "name": "Blood",
+        "rarity": "Unclassified",
+        "source": "HWFWM Book 1 Ch.13; rarity not confirmed"
+      },
+      {
+        "name": "Doom",
+        "rarity": "Unclassified / Confluence candidate",
+        "source": "HWFWM Book 3 character sheet; exact derivation requires review"
+      },
+      {
+        "name": "Renewal",
+        "rarity": "Second-highest descriptor; map to Epic only after taxonomy verification",
+        "source": "HWFWM Book 6 Ch.13"
+      },
+      {
+        "name": "Potent",
+        "rarity": "Extremely rare descriptor; category mapping unresolved",
+        "source": "HWFWM Book 5 Ch.47"
+      },
+      {
+        "name": "Vast",
+        "rarity": "Exceptionally unusual descriptor; category mapping unresolved",
+        "source": "HWFWM Book 5 Ch.47"
+      }
+    ]
+  },
+  "asset_sources": [
+    {
+      "file": "isometric tileset.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "use": "Primary terrain/shoreline/vegetation candidates; tile indices need validation"
+    },
+    {
+      "file": "FL_Houses_Demo_v1.0.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "use": "Later settlement buildings/workshop shells; preserve licence and credits"
+    },
+    {
+      "file": "Small Forest Asset Pack.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "use": "Forest props only after perspective and scale check"
+    },
+    {
+      "file": "Enemy_Animations_Set.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "use": "Skeleton/vampire dungeon animation candidates; not imported"
+    },
+    {
+      "file": "Dungeon Gathering Free Version.rar",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "use": "Dungeon art candidate; archive not inspected"
+    },
+    {
+      "file": "basic caves and dungeons 32x32 standard - v1.0.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "use": "Dungeon tile candidate; inspect archive/licence"
+    },
+    {
+      "file": "2D Pixel Dungeon Asset Pack v2.0.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "use": "Top-down dungeon/interior assets; keep separate from isometric overworld"
+    },
+    {
+      "file": "Pixel_16_interiors_v2_free.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "use": "16px interior props; matching-scale interiors only"
+    }
+  ],
+  "source_policy": {
+    "evidence_classes": [
+      "law_verified",
+      "book_canon",
+      "community",
+      "inference",
+      "game_design",
+      "unverified"
+    ],
+    "law_boundary": "Inspected LAW repository has a fail-closed rule registry and progression event ledger, but no complete LAW codex. No detailed Essence, boss, ability, rank threshold or crafting rule is claimed LAW-verified.",
+    "book_boundary": "HWFWM source extraction and chapter review remain incomplete. This is an initial indexed Essence set, not a complete series catalogue.",
+    "execution": "Only exact, reviewed and approved source rules may drive mechanics. Book canon, community claims and inference are not silently promoted to LAW."
+  }
+}
