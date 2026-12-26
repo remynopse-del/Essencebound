@@ -53,7 +53,7 @@ class TerraNativeSceneTests(unittest.TestCase):
 
     def test_restoration_manager_uses_layout_costs_and_persists_stage(self) -> None:
         for stage in self.layout["restoration_stages"][1:]:
-            self.assertIn(f'"stage": {stage["stage"]}', self.layout.__str__())
+            self.assertIn(f'"stage": {stage["stage"]}', json.dumps(self.layout))
             for resource, amount in stage["cost"].items():
                 self.assertIn(f'"{resource}": {amount}', self.layout.__str__())
         self.assertIn('const SAVE_PATH := "user://terra_restoration.cfg"', self.restoration)
