@@ -1051,69 +1051,112 @@
   },
   "asset_sources": [
     {
-      "file": "Essencebound_Guild_Refuge_Map.json and annotated PNG",
+      "file": "isometric tileset.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "use": "Source geography and existing POI relationships for the prior Guild Refuge area; preserved as a reference, not replaced by Terra island."
+      "role": "Primary Terra overworld terrain kit: 115 separated 32×32 RGBA tiles plus spritesheet.",
+      "use": "Selected for isometric ground, shore, rocks, water and foliage."
     },
     {
       "file": "FL_Houses_Demo_v1.0.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "license": "Commercial use and modification allowed; no standalone resale; credit appreciated.",
-      "use": "Approved later settlement buildings/workshop shells; not embedded in public source repo."
+      "role": "Isometric/three-quarter settlement buildings and interior sheets.",
+      "use": "Selected for Terra's restored Guild Hall, Inn, Infirmary, Forge, Ritual Hall, Carpenter and Alchemist buildings."
     },
     {
-      "file": "RF_Catacombs_v1.0.zip",
+      "file": "UI Packs.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "license": "Public licence; commercial use/edit allowed; no resale of pack; credit optional.",
-      "use": "Approved dungeon/interior prop candidates; separate compatible scene."
+      "role": "Gold, Paper, Steel, Iron, Platinum and Wood GUI frame/icon/font sets.",
+      "use": "Selected for next GUI art integration study."
     },
     {
-      "file": "basic caves and dungeons 32x32 standard - v1.0.zip",
+      "file": "Monster_Pack_21.zip and Monster_Pack_Free.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "license": "Commercial use/edit allowed; no redistribution; creator requests credit.",
-      "use": "Approved separate 32px top-down dungeon tile candidate; not for isometric overworld."
+      "role": "Boar/pig/piglet and rabbit/horned rabbit sprite sheets.",
+      "use": "Selected candidates for nearby wildlife and domestic settlement animals; game rules determine species and level, not art."
     },
     {
-      "file": "isometric tileset.zip",
+      "file": "Enemy_Galore_I.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "license": "No embedded licence file found.",
-      "use": "Visual direction reviewed; hold from actual integration pending source licence."
+      "role": "Bat, Crab, Golem, Pebble, Rat, Skull and Slime animation/effect sheets.",
+      "use": "Selected as a broad enemy sprite pool for future ecology and dungeon testing."
     },
     {
-      "file": "Small Forest Asset Pack.zip",
+      "file": "Bosses_Badger.zip; Bosses_Dino_Tri.zip; Bosses_Dino_Rex.zip; Bosses_Gollux.zip; Bosses_Frogger.zip; Bosses_Pengu.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "license": "No embedded licence file found.",
-      "use": "Top-down scale/perspective mismatch; hold pending licence and scene fit."
+      "role": "Animated boss sprite candidates.",
+      "use": "Original Essencebound boss visual candidates only; never treat sprite pack names as HWFWM canon."
     },
     {
-      "file": "Enemy_Animations_Set.zip",
+      "file": "PixelHorse_V1.0.zip; Animated Chests.zip; Icons.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "license": "No embedded licence file found.",
-      "use": "Skeleton/vampire animation candidates; hold pending licence."
+      "role": "Mounts, animated treasure props and inventory/crafting icons.",
+      "use": "Later stables, treasure and crafting/inventory features."
     },
     {
-      "file": "2D Pixel Dungeon Asset Pack v2.0.zip",
+      "file": "RF_Catacombs_v1.0.zip; basic caves and dungeons 32x32 standard - v1.0.zip; DungeonTale.zip; Minimal Dungeon demos; 2D Pixel Dungeon Asset Pack v2.0.zip; Pixel_16_interiors_v2_free.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "license": "No embedded licence file found.",
-      "use": "Reserve for separate top-down dungeon experiment; hold pending licence."
+      "role": "Separate top-down and catacomb dungeon kits.",
+      "use": "Keep as dedicated dungeon/interior scene variants; do not mix projections in Terra overworld."
     },
     {
-      "file": "Dungeon Gathering Free Version.rar",
+      "file": "Parallax_Backgrounds_Plains.zip; Parallax_Backgrounds_Cave.zip; Parallax_Backgrounds_Dock.zip; Parallax_Backgrounds_SnowyMountains.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "license": "Not verified; archive not inspected.",
-      "use": "Hold."
+      "role": "Layered scene backdrops.",
+      "use": "Selected for plains, cave, dock and snow biome backgrounds."
     },
     {
-      "file": "Pixel_16_interiors_v2_free.zip",
+      "file": "Small Forest Asset Pack.zip; MedievalVillageExteriorv1.0.zip; Tileset Scroller - Summer.zip; zeo254-completed-commission.png; basic tileset 32x32 pixels - sample.zip",
       "source": "Gmail subject R, 26 Dec 2026",
-      "license": "Not verified in this pass.",
-      "use": "Hold pending licence and scale review."
+      "role": "Top-down terrain, vegetation, village and sample assets.",
+      "use": "Keep in separate top-down map/scene kits; use as additional visual reference."
     },
     {
-      "file": "Lords Of Pain - Old School Isometric Assets.zip and dungeon-pack-free_version.zip",
-      "source": "Drive links in newest Gmail subject R",
-      "license": "Not inspected; no connected Drive file action available.",
-      "use": "Not downloaded or used."
+      "file": "Monster_Pack_40.zip; Enemy_Animations_Set.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "role": "Skeleton, Witch Doctor and vampire/skeleton animation sheets.",
+      "use": "Dungeon enemy/NPC candidates."
+    },
+    {
+      "file": "Monster_Pack_82.zip; Monster_Pack_83.zip; Enemy_Single_Winter_Canines.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "role": "Seasonal snowmen, Christmas characters/reindeer and winter canines.",
+      "use": "Seasonal content and snow-biome wildlife only."
+    },
+    {
+      "file": "2D HD Character Knight.zip; loose character GIFs; Premium Pack (1).png; 6+jB21.png",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "role": "Player/NPC animation candidates and additional character sprite sheets.",
+      "use": "Inspect frame grids and pivots before selecting the player-character family."
+    },
+    {
+      "file": "TiynBlocks_1.1.zip; Tiny Blocks_1.0.zip; BlockyLife.zip; Outer Buddies - Asset Pack DEMO (1).zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "role": "Blocky/isometric and cartoon-style experimental assets.",
+      "use": "Keep in separate experiments; not the primary Terra art direction."
+    },
+    {
+      "file": "Essencebound_Guild_Refuge_Map.json; Essencebound_Guild_Refuge_Map.png; Essencebound_Guild_Refuge_Map_Annotated.png; Essencebound_Guild_Refuge_Map_Pack.zip",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "role": "Prior 32×24 top-down Guild Refuge authoritative map source.",
+      "use": "Preserve as a separate map reference; not replaced by Terra's 80×60 isometric island."
+    },
+    {
+      "file": "Library: Fantasy RPG character/effect atlases; Elarion; The First Day in Verdant Foothills; Four Realms; Post-Apocalyptic Urban Pixel Tileset",
+      "source": "ChatGPT Library search and visual inspection, 26 Dec 2026",
+      "role": "Additional character/effect atlases and visual direction references.",
+      "use": "Use as source material for future character/ability art and UI/world presentation studies; do not mix character styles indiscriminately."
+    },
+    {
+      "file": "Terra_Island_Visual_Map_v01.png",
+      "source": "Generated from supplied isometric tileset and FL Houses atlas, 26 Dec 2026",
+      "role": "Composed 80×60 Terra visual layout study.",
+      "use": "Visual reference only; not a Godot TileMap or collision-ready scene."
+    },
+    {
+      "file": "Remaining direct attachments and Drive-linked archives",
+      "source": "Gmail subject R, 26 Dec 2026",
+      "role": "PP Interiors Pack Free Ver..rar, Dungeon Gathering Free Version.rar, DungeonTale.unitypackage and isometric tileset.7z failed connector retrieval; two Google Drive linked ZIPs not downloaded.",
+      "use": "Not inspected; retry later when supported file retrieval is available."
     }
   ],
   "source_policy": {
