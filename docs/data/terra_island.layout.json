@@ -1007,39 +1007,17 @@
       "Every floor has a discoverable route onward and optional POIs; not every POI is combat.",
       "Boss arena guaranteed on floors divisible by 10."
     ],
-    "boss_candidates": [
-      {
-        "id": "carnivorous_mandrake_matriarch",
-        "name": "Carnivorous Mandrake Matriarch",
-        "source": "HWFWM Book 1, Chapters 2–3 creature family",
-        "status": "candidate_only",
-        "variant_status": "ESSENCEBOUND ORIGINAL boss adaptation; rank and abilities unassigned pending source review"
-      },
-      {
-        "id": "sanguine_horror",
-        "name": "Sanguine Horror",
-        "source": "HWFWM Book 1, The Blood Feast / The Sanguine Horror quest",
-        "status": "candidate_only",
-        "variant_status": "Book creature reference; encounter role and boss mechanics require direct verification"
-      },
-      {
-        "id": "night_shrike_alpha",
-        "name": "Night Shrike Alpha",
-        "source": "HWFWM Book 3 PDF, printed p.456 night shrike encounter",
-        "status": "candidate_only",
-        "variant_status": "ESSENCEBOUND ORIGINAL boss adaptation; no abilities copied until exact source review"
-      }
-    ],
     "poi_catalogue_ref": "docs/data/hwfwm_dungeon_poi_catalogue.json",
     "boss_catalogue_ref": "docs/data/hwfwm_boss_candidates.json",
-    "boss_candidates_ref": "docs/data/hwfwm_boss_candidates.json"
+    "boss_candidates_ref": "docs/data/hwfwm_boss_candidates.json",
+    "rank_policy": "Monster rank follows magical density, not player level. Keep magical saturation separate from density. Encounter difficulty is based on monster rank, species ecology, group size, tactics, terrain, age/aggression and player preparation; never automatically scale every monster to the player."
   },
   "essence_acquisition": {
     "first_draw": "One forced first Essence at character creation, as already designed.",
     "subsequent_draw": "Only a defeated boss on every tenth dungeon floor creates a new player Essence offer.",
     "reward_form": "An Essence item/offer, not automatic absorption. Player chooses accept, decline, gift to an eligible Terra NPC or sell to a Terra buyer.",
     "vendors": "Vendors do not sell Essences to players. Selling to an NPC converts it to currency and removes it from player stock; no player buy-back.",
-    "limits": "Absorption, slot capacity and Confluence formation must follow verified source rules. Until verified, an accepted Essence remains an inventory item and grants no abilities.",
+    "limits": "Three primary Essences plus one derived Confluence (four total), following the HWFWM book structure. Each Essence has five ability slots; one is awakened on absorption and four begin unawakened. Once absorbed, an Essence cannot be relinquished or replaced. An accepted boss-gacha Essence remains an unabsorbed inventory item until a legal slot/prerequisite is available.",
     "rarity_weights": {
       "evidence_class": "game_design",
       "status": "provisional_balance_only",
@@ -1068,8 +1046,8 @@
       "note": "Original Essencebound prototype weights. Not HWFWM canon, not LAW odds. Rarity is scarcity, not a power multiplier."
     },
     "catalogue_ref": "docs/data/hwfwm_essence_catalogue.json",
-    "confluence_exception": "After the third primary Essence is absorbed, the HWFWM book-derived Confluence event is separate from the boss gacha: it manifests from the three absorbed Essences, is offered once, and may be claimed or rejected. It is not a loose drop or purchasable Essence.",
-    "primary_essence_slots": "Three chosen primary Essences; a derived Confluence is the fourth. Once absorbed, a primary Essence cannot be relinquished or replaced. Boss gacha items after slots are full remain inventory items for gift/sale/decline."
+    "confluence_exception": "After the third primary Essence is absorbed, a fourth Confluence manifests from the three chosen Essences. It is not a loose drop, cannot be bought or traded, and is offered once to claim or reject; a rejected Confluence is not available again. This book-derived event is separate from the boss gacha.",
+    "primary_essence_slots": "Three primary Essences; the fourth is the derived Confluence. The boss gacha only offers primary Essence items."
   },
   "asset_sources": [
     {
