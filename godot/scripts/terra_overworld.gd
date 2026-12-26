@@ -22,6 +22,11 @@ var touch_origin := Vector2.ZERO
 var touch_direction := Vector2.ZERO
 var touch_active := false
 var map_valid := false
+var status_label: Label
+var stage_label: Label
+var inventory_label: Label
+var cost_label: Label
+var restore_button: Button
 
 func _ready() -> void:
 	var file := FileAccess.open(LAYOUT_PATH, FileAccess.READ)
@@ -36,7 +41,10 @@ func _ready() -> void:
 	restoration_manager = RESTORATION_SCRIPT.new()
 	restoration_manager.configure(layout)
 	restoration_manager.stage_changed.connect(_on_restoration_stage_changed)
+	restoration_manager.inventory_changed.connect(_on_inventory_changed)
 	restoration_stage = restoration_manager.current_stage
+	_build_restoration_hud()
+	_refresh_restoration_hud()
 	var dimensions: Dictionary = layout.get("dimensions", {})
 	if int(dimensions.get("columns", 0)) != 80 or int(dimensions.get("rows", 0)) != 60:
 		push_error("Terra layout dimensions must remain 80x60.")
@@ -70,6 +78,8 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+		_interact_nearby()
 	if event is InputEventScreenTouch:
 		touch_active = event.pressed
 		if event.pressed:
@@ -80,6 +90,129 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventScreenDrag and touch_active:
 		var drag := event.position - touch_origin
 		touch_direction = Vector2(drag.x, drag.y).normalized() if drag.length() > 18.0 else Vector2.ZERO
+
+
+func _build_restoration_hud() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "TerraHUD"
+	layer.layer = 10
+	add_child(layer)
+	var panel := PanelContainer.new()
+	panel.position = Vector2(14, 66)
+	panel.custom_minimum_size = Vector2(260, 0)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("#18232be8")
+	panel_style.border_color = Color("#a98b58")
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(8)
+	panel_style.content_margin_left = 12
+	panel_style.content_margin_right = 12
+	panel_style.content_margin_top = 10
+	panel_style.content_margin_bottom = 10
+	panel.add_theme_stylebox_override("panel", panel_style)
+	layer.add_child(panel)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 5)
+	panel.add_child(stack)
+	var heading := Label.new()
+	heading.text = "TERRA  /  SETTLEMENT"
+	heading.add_theme_color_override("font_color", Color("#f0d49b"))
+	stack.add_child(heading)
+	stage_label = Label.new()
+	stage_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	stack.add_child(stage_label)
+	inventory_label = Label.new()
+	inventory_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	inventory_label.add_theme_font_size_override("font_size", 12)
+	stack.add_child(inventory_label)
+	cost_label = Label.new()
+	cost_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cost_label.add_theme_color_override("font_color", Color("#d8c49e"))
+	cost_label.add_theme_font_size_override("font_size", 11)
+	stack.add_child(cost_label)
+	var gather_button := Button.new()
+	gather_button.text = "INTERACT / GATHER  [E]"
+	gather_button.pressed.connect(_interact_nearby)
+	stack.add_child(gather_button)
+	restore_button = Button.new()
+	restore_button.text = "RESTORE SETTLEMENT"
+	restore_button.pressed.connect(_restore_next_stage)
+	stack.add_child(restore_button)
+	status_label = Label.new()
+	status_label.text = "Explore Terra and gather supplies."
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status_label.add_theme_font_size_override("font_size", 11)
+	stack.add_child(status_label)
+
+func _refresh_restoration_hud() -> void:
+	if restoration_manager == null or stage_label == null:
+		return
+	var current_name := "Unknown"
+	for definition in layout.get("restoration_stages", []):
+		if int(definition.get("stage", -1)) == restoration_stage:
+			current_name = str(definition.get("name", current_name))
+	stage_label.text = "Stage %d / 4 — %s" % [restoration_stage, current_name]
+	var inv: Dictionary = restoration_manager.inventory
+	inventory_label.text = "SUPPLIES\nWood %d   Stone %d   Fiber %d\nFood %d   Ore %d   Cores %d" % [
+		int(inv.get("wood", 0)), int(inv.get("stone", 0)), int(inv.get("fiber", 0)),
+		int(inv.get("food", 0)), int(inv.get("ore", 0)), int(inv.get("monster_cores", 0))
+	]
+	var next_stage := restoration_manager.get_next_stage_definition()
+	if next_stage.is_empty():
+		cost_label.text = "Terra has reached its final restoration stage."
+		restore_button.disabled = true
+		restore_button.text = "TERRA RESTORED"
+	else:
+		var cost: Dictionary = next_stage.get("cost", {})
+		var parts: Array[String] = []
+		for resource in cost:
+			parts.append("%s %d" % [str(resource).replace("_", " "), int(cost[resource])])
+		cost_label.text = "NEXT: %s\nRequired: %s" % [str(next_stage.get("name", "Next stage")), "  •  ".join(parts)]
+		restore_button.disabled = false
+		restore_button.text = "RESTORE: %s" % str(next_stage.get("name", "SETTLEMENT")).to_upper()
+
+func _on_inventory_changed(_inventory: Dictionary) -> void:
+	_refresh_restoration_hud()
+
+func _restore_next_stage() -> void:
+	var result: Dictionary = restoration_manager.advance()
+	status_label.text = str(result.get("reason", ""))
+	_refresh_restoration_hud()
+	queue_redraw()
+
+func _interact_nearby() -> void:
+	if not map_valid or restoration_manager == null:
+		return
+	var nearest_resource: Dictionary = {}
+	var resource_distance := 999.0
+	for node in layout.get("resources", []):
+		var grid: Array = node.get("grid", [0, 0])
+		var distance := player_grid.distance_to(Vector2(float(grid[0]), float(grid[1])))
+		if distance < resource_distance:
+			resource_distance = distance
+			nearest_resource = node
+	if not nearest_resource.is_empty() and resource_distance <= 2.0:
+		var result: Dictionary = restoration_manager.gather_node(
+			str(nearest_resource.get("id", "")),
+			str(nearest_resource.get("type", "")),
+			int(nearest_resource.get("yield", 1))
+		)
+		status_label.text = str(result.get("reason", ""))
+		_refresh_restoration_hud()
+		queue_redraw()
+		return
+	var nearest_poi: Dictionary = {}
+	var poi_distance := 999.0
+	for poi in layout.get("points_of_interest", []):
+		var grid: Array = poi.get("grid", [0, 0])
+		var distance := player_grid.distance_to(Vector2(float(grid[0]), float(grid[1])))
+		if distance < poi_distance:
+			poi_distance = distance
+			nearest_poi = poi
+	if not nearest_poi.is_empty() and poi_distance <= 2.5:
+		status_label.text = "%s — %s" % [str(nearest_poi.get("name", "Location")), str(nearest_poi.get("function", ""))]
+	else:
+		status_label.text = "Nothing close enough to interact with. Move beside a resource or location."
 
 func _draw() -> void:
 	if not map_valid or terrain_atlas == null:
