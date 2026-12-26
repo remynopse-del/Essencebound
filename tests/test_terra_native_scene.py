@@ -57,17 +57,35 @@ class TerraNativeSceneTests(unittest.TestCase):
             for resource, amount in stage["cost"].items():
                 self.assertIn(f'"{resource}": {amount}', json.dumps(self.layout))
         self.assertIn('const SAVE_PATH := "user://terra_restoration.cfg"', self.restoration)
-        self.assertIn("func check_advance(inventory: Dictionary)", self.restoration)
-        self.assertIn("func advance(inventory: Dictionary)", self.restoration)
+        self.assertIn("func check_advance(candidate_inventory: Dictionary = {})", self.restoration)
+        self.assertIn("func advance(candidate_inventory: Dictionary = {})", self.restoration)
         self.assertIn("next_inventory[resource]", self.restoration)
         self.assertIn("config.save(SAVE_PATH)", self.restoration)
+        self.assertIn('config.set_value("terra", "inventory", next_inventory.duplicate(true))', self.restoration)
+        self.assertIn('config.set_value("terra", "gathered_nodes", next_gathered.duplicate())', self.restoration)
+        self.assertIn("func gather_node(node_id: String, resource: String, amount: int)", self.restoration)
+        self.assertIn("const VALID_RESOURCES := [\"wood\", \"stone\", \"fiber\", \"herbs\", \"food\", \"ore\", \"monster_cores\"]", self.restoration)
         self.assertIn("restoration_manager.stage_changed.connect(_on_restoration_stage_changed)", self.script)
         self.assertIn("func try_advance_restoration(inventory: Dictionary)", self.script)
+        self.assertIn("func _build_restoration_hud()", self.script)
+        self.assertIn("func _interact_nearby()", self.script)
+        self.assertIn("restoration_manager.gather_node(", self.script)
+        self.assertIn("restore_button.pressed.connect(_restore_next_stage)", self.script)
+        for resource in {node["type"] for node in self.layout["resources"]}:
+            self.assertIn(resource, self.restoration)
 
     def test_restoration_manager_rejects_progress_after_final_stage(self) -> None:
         self.assertIn("if current_stage >= MAX_STAGE:", self.restoration)
         self.assertIn('"reason": "Terra is fully restored."', self.restoration)
         self.assertIn("if save_error != OK:", self.restoration)
+
+    def test_terra_hud_exposes_stage_costs_and_persistent_inventory(self) -> None:
+        self.assertIn('const SAVE_PATH := "user://terra_restoration.cfg"', self.restoration)
+        self.assertIn('config.set_value("terra", "restoration_stage", next_stage)', self.restoration)
+        self.assertIn('config.set_value("terra", "inventory", next_inventory.duplicate(true))', self.restoration)
+        self.assertIn('config.set_value("terra", "gathered_nodes", next_gathered.duplicate())', self.restoration)
+        self.assertIn('"NEXT: %s\\nRequired: %s"', self.script)
+        self.assertIn('"INTERACT / GATHER  [E]"', self.script)
 
     def test_renderer_reads_authored_land_and_biome_polygons(self) -> None:
         self.assertIn('layout.get("landmass", {}).get("polygon", [])', self.script)
