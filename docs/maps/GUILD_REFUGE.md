@@ -147,6 +147,18 @@ Recommended layers:
 11. Add the distant System Scar transition only when progression is ready.
 12. Test on Android.
 
+## Browser playtest prototype
+
+A separate browser graybox is available at `playtest/guild-refuge/index.html`. It is a lightweight interaction test, not the GDevelop runtime or final art. It currently exercises:
+- Isometric map rendering and player movement (keyboard and touch-pad controls).
+- Basic blocking at the wall perimeter, buildings and river.
+- Nearby POI interaction panels.
+- One-time collection of wood, stone, herbs and forage with HUD counters.
+
+Live browser preview: https://raw.githack.com/remynopse-del/Essencebound/feature/guild-refuge-map-foundation/playtest/guild-refuge/index.html
+
+Browser checks performed: canvas renders; keyboard movement; touch-pad movement simulation; System Beacon and East Gate interaction panels; resource HUD displays a separate forage counter; no page horizontal overflow was reported by the browser harness. The automated browser harness reported no runtime errors. This is a graybox smoke test only; it does not verify GDevelop import, Android device performance, or the full 44×36 collision model.
+
 ## Known limitations
 
 - No editable GDevelop project was available in this task.
