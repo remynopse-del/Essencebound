@@ -13,6 +13,7 @@ class TerraNativeSceneTests(unittest.TestCase):
         self.native_layout = json.loads((ROOT / "godot/data/terra_island.layout.json").read_text(encoding="utf-8"))
         self.script = (ROOT / "godot/scripts/terra_overworld.gd").read_text(encoding="utf-8")
         self.scene = (ROOT / "godot/scenes/terra_overworld.tscn").read_text(encoding="utf-8")
+        self.restoration = (ROOT / "godot/scripts/terra_restoration.gd").read_text(encoding="utf-8")
 
     def test_native_layout_is_exact_copy_of_authoritative_design_layout(self) -> None:
         self.assertEqual(self.native_layout, self.layout)
@@ -49,6 +50,24 @@ class TerraNativeSceneTests(unittest.TestCase):
         self.assertIn('"id": "ritual_hall", "stage": 3', self.script)
         self.assertIn('"id": "monster_research", "stage": 4', self.script)
         self.assertIn("const BUILDING_SCALE := 0.5", self.script)
+
+    def test_restoration_manager_uses_layout_costs_and_persists_stage(self) -> None:
+        for stage in self.layout["restoration_stages"][1:]:
+            self.assertIn(f'"stage": {stage["stage"]}', self.layout.__str__())
+            for resource, amount in stage["cost"].items():
+                self.assertIn(f'"{resource}": {amount}', self.layout.__str__())
+        self.assertIn('const SAVE_PATH := "user://terra_restoration.cfg"', self.restoration)
+        self.assertIn("func check_advance(inventory: Dictionary)", self.restoration)
+        self.assertIn("func advance(inventory: Dictionary)", self.restoration)
+        self.assertIn("next_inventory[resource]", self.restoration)
+        self.assertIn("config.save(SAVE_PATH)", self.restoration)
+        self.assertIn("restoration_manager.stage_changed.connect(_on_restoration_stage_changed)", self.script)
+        self.assertIn("func try_advance_restoration(inventory: Dictionary)", self.script)
+
+    def test_restoration_manager_rejects_progress_after_final_stage(self) -> None:
+        self.assertIn("if current_stage >= MAX_STAGE:", self.restoration)
+        self.assertIn('"reason": "Terra is fully restored."', self.restoration)
+        self.assertIn("if save_error != OK:", self.restoration)
 
     def test_renderer_reads_authored_land_and_biome_polygons(self) -> None:
         self.assertIn('layout.get("landmass", {}).get("polygon", [])', self.script)
