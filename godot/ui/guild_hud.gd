@@ -382,6 +382,13 @@ func _add_dialogue_choice(caption: String, choice_id: String) -> void:
 	var button := Button.new()
 	button.text = caption
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if choice_id == "accept_supply_task":
+		if objective_completed:
+			button.text = "Supply request completed"
+			button.disabled = true
+		elif objective_active:
+			button.text = "Supply request accepted"
+			button.disabled = true
 	button.pressed.connect(_on_dialogue_choice.bind(choice_id))
 	dialogue_controls.add_child(button)
 
