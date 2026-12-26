@@ -106,6 +106,38 @@
     };
   }
 
+  function validateCharacterDraft(draft) {
+    const errors = [];
+    if (!draft || typeof draft !== "object") return ["Character data must be an object."];
+    if (draft.schema_version !== 1) errors.push("Unsupported character schema version.");
+    if (typeof draft.character_id !== "string" || !draft.character_id) errors.push("Character ID is required.");
+    if (typeof draft.race_id !== "string" || !draft.race_id) errors.push("Nature ID is required.");
+    if (typeof draft.background_id !== "string" || !draft.background_id) errors.push("Background ID is required.");
+    if (!draft.attributes || typeof draft.attributes !== "object") {
+      errors.push("Attributes are required.");
+    } else {
+      for (const attribute of ATTRIBUTES) {
+        if (!Number.isInteger(draft.attributes[attribute]) || draft.attributes[attribute] < 0) {
+          errors.push("Invalid attribute: " + attribute);
+        }
+      }
+    }
+    if (!Array.isArray(draft.racial_gifts) || draft.racial_gifts.length !== 6) {
+      errors.push("Exactly six racial-gift slots are required.");
+    } else {
+      draft.racial_gifts.forEach((gift, index) => {
+        if (gift.slot !== index + 1) errors.push("Racial-gift slots must be ordered 1–6.");
+        if (!VALID_SAVE_GIFT_STATES.has(gift.state)) errors.push("Invalid racial-gift state in slot " + (index + 1) + ".");
+      });
+    }
+    if (!Array.isArray(draft.background_skills)) errors.push("Background skills must be an array.");
+    if (!Array.isArray(draft.equipment)) errors.push("Equipment must be an array.");
+    if (!Array.isArray(draft.essences)) errors.push("Essences must be an array.");
+    if (!Array.isArray(draft.boss_reward_claims)) errors.push("Boss reward claims must be an array.");
+    if (typeof draft.creation_confirmed !== "boolean") errors.push("Creation confirmation flag is required.");
+    return errors;
+  }
+
   function confirmCharacterDraft(draft, confirmedAt) {
     if (!draft || draft.creation_confirmed) fail("Character draft is invalid or already confirmed.");
     const confirmed = JSON.parse(JSON.stringify(draft));
@@ -117,6 +149,7 @@
   return {
     calculateAttributes,
     createCharacterDraft,
-    confirmCharacterDraft
+    confirmCharacterDraft,
+    validateCharacterDraft
   };
 });
