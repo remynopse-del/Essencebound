@@ -149,13 +149,13 @@ Recommended layers:
 
 ## Browser playtest prototype
 
-A separate browser graybox is available at `playtest/guild-refuge/index.html`. It is a lightweight interaction test, not the Godot runtime or final art. It currently exercises:
+A separate browser graybox is available at `playtest/guild-refuge/index-v02.html`. It is a lightweight interaction test, not the Godot runtime or final art. It currently exercises:
 - Isometric map rendering and player movement (keyboard and touch-pad controls).
 - Basic blocking at the wall perimeter, buildings and river.
 - Nearby POI interaction panels.
 - One-time collection of wood, stone, herbs and forage with HUD counters.
 
-Live browser preview: https://raw.githack.com/remynopse-del/Essencebound/feature/guild-refuge-map-foundation/playtest/guild-refuge/index.html
+Live browser preview: https://raw.githack.com/remynopse-del/Essencebound/feature/guild-refuge-map-foundation/playtest/guild-refuge/index-v02.html
 
 Browser checks performed: canvas renders; keyboard movement; touch-pad movement simulation; System Beacon and East Gate interaction panels; resource HUD displays a separate forage counter; the browser harness reported no horizontal overflow in its mobile viewport check. The automated browser harness reported no runtime errors. This is a graybox smoke test only; it does not verify Godot import, Android device performance, or the full 44×36 collision model.
 
