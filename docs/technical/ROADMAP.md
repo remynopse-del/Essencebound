@@ -39,7 +39,9 @@
 
 ## Stage 3 — Core RPG data and character creation
 
-- [ ] Import and validate `docs/data/races.json`, `backgrounds.json`, and `character.schema.json` into the GDevelop data layer.
+- [x] Create and test an engine-agnostic character-creation core against the race/background catalogues.
+- [x] Add pre-save character draft validation and automated CI checks.
+- [ ] Import `docs/data/races.json`, `backgrounds.json`, and `character.schema.json` into the GDevelop data layer.
 - [ ] Build the race/Nature selection screen.
 - [ ] Build the Earth background selection screen.
 - [ ] Build appearance and character review screens.
