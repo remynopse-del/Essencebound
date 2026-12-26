@@ -1,0 +1,754 @@
+{
+  "schema_version": 1,
+  "evidence_labels": [
+    "CANON",
+    "OFFICIAL",
+    "SECONDARY",
+    "COMMUNITY",
+    "INFERENCE",
+    "ESSENCEBOUND_ORIGINAL",
+    "UNVERIFIED"
+  ],
+  "notes": [
+    "Race/Nature candidates are sourced from the existing secondary index until individually verified.",
+    "Exactly six gift slots are represented per Nature. Unknown slots are intentionally empty of invented abilities.",
+    "Book-specific character examples are not assumed to be universal racial templates."
+  ],
+  "races": [
+    {
+      "id": "human",
+      "display_name": "Human",
+      "status": "initial_candidate",
+      "evidence": "CANON",
+      "natural_traits": [
+        {
+          "id": "human_special_attack_affinity",
+          "description": "Affinity for special attacks.",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 85"
+        },
+        {
+          "id": "human_essence_advancement",
+          "description": "Human Essence abilities advance faster than those of other races; exact scale not specified here.",
+          "evidence": "CANON",
+          "source": "Book 1, Chapters 15 and 85"
+        }
+      ],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": "human_special_attack_affinity",
+          "name": "Special Attack Affinity",
+          "state": "innate",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 85"
+        },
+        {
+          "slot": 2,
+          "gift_id": "human_essence_gift",
+          "name": "Essence Gift / Essence-adaptive gift",
+          "state": "latent_or_adaptive",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 85; Book 2, Chapters 67-68",
+          "notes": "Individual human gift evolutions include Adventurer's Tools and Quick Learner; do not assume every human receives these exact outcomes."
+        },
+        {
+          "slot": 3,
+          "gift_id": null,
+          "name": null,
+          "state": "latent",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 85",
+          "notes": "Latent human gifts adapt to the user's Essences; exact starting manifestation is individual."
+        },
+        {
+          "slot": 4,
+          "gift_id": null,
+          "name": null,
+          "state": "latent",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 85"
+        },
+        {
+          "slot": 5,
+          "gift_id": null,
+          "name": null,
+          "state": "latent",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 85"
+        },
+        {
+          "slot": 6,
+          "gift_id": null,
+          "name": null,
+          "state": "latent",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 85"
+        }
+      ]
+    },
+    {
+      "id": "leonid",
+      "display_name": "Leonid",
+      "status": "initial_candidate",
+      "evidence": "CANON_PARTIAL",
+      "natural_traits": [
+        {
+          "id": "leonid_strength_speed",
+          "description": "Greater strength and speed than humans, among other natural advantages.",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 15"
+        },
+        {
+          "id": "leonid_fatigue_resistance",
+          "description": "A racial gift that makes leonids require substantially more exertion before becoming tired.",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 15"
+        }
+      ],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": "leonid_exertion_endurance",
+          "name": "Exertion Endurance (descriptive label; exact name unverified)",
+          "state": "unknown_unlock",
+          "evidence": "CANON_EXAMPLE",
+          "source": "Book 1, Chapter 15"
+        },
+        {
+          "slot": 2,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 3,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 4,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 5,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 6,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "elf",
+      "display_name": "Elf",
+      "status": "initial_candidate",
+      "evidence": "CANON_PARTIAL",
+      "natural_traits": [
+        {
+          "id": "elf_spellcaster",
+          "description": "Elves are described as powerful spellcasters with exceptional healing-magic skill.",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 15"
+        }
+      ],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 2,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 3,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 4,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 5,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 6,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "celestine",
+      "display_name": "Celestine",
+      "status": "initial_candidate",
+      "evidence": "CANON_PARTIAL",
+      "natural_traits": [
+        {
+          "id": "celestine_astral_affinity",
+          "description": "Astral affinity is associated with Celestines.",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 15"
+        }
+      ],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": "celestine_utility_power_aptitude",
+          "name": "Utility-power aptitude",
+          "state": "unknown_unlock",
+          "evidence": "CANON",
+          "source": "Book 2, Chapter 67"
+        },
+        {
+          "slot": 2,
+          "gift_id": "celestine_reduced_ongoing_mana_costs",
+          "name": "Reduced ongoing mana costs",
+          "state": "unknown_unlock",
+          "evidence": "CANON",
+          "source": "Book 2, Chapter 67"
+        },
+        {
+          "slot": 3,
+          "gift_id": "celestine_faster_mana_recovery",
+          "name": "Faster mana recovery",
+          "state": "unknown_unlock",
+          "evidence": "CANON",
+          "source": "Book 2, Chapter 67"
+        },
+        {
+          "slot": 4,
+          "gift_id": "celestine_increased_speed",
+          "name": "Increased speed",
+          "state": "unknown_unlock",
+          "evidence": "CANON",
+          "source": "Book 2, Chapter 67"
+        },
+        {
+          "slot": 5,
+          "gift_id": "celestine_astral_affinity",
+          "name": "Astral affinity",
+          "state": "unknown_unlock",
+          "evidence": "CANON",
+          "source": "Book 2, Chapter 67"
+        },
+        {
+          "slot": 6,
+          "gift_id": "celestine_holy_affinity",
+          "name": "Holy affinity",
+          "state": "unknown_unlock",
+          "evidence": "CANON",
+          "source": "Book 2, Chapter 67"
+        }
+      ]
+    },
+    {
+      "id": "smoulder",
+      "display_name": "Smoulder",
+      "status": "initial_candidate",
+      "evidence": "CANON_PARTIAL",
+      "natural_traits": [],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": "smoulder_affinity_example",
+          "name": "Elemental affinity (individual example; Earth evolved to Air)",
+          "state": "evolvable_example",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 85",
+          "notes": "This is an example of one Smoulder adventurer's evolution, not a universal Smoulder starting gift."
+        },
+        {
+          "slot": 2,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 3,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 4,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 5,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 6,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "draconian",
+      "display_name": "Draconian",
+      "status": "research_pending",
+      "evidence": "SECONDARY",
+      "natural_traits": [],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 2,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 3,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 4,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 5,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 6,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "goblin",
+      "display_name": "Goblin",
+      "status": "research_pending",
+      "evidence": "SECONDARY",
+      "natural_traits": [],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 2,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 3,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 4,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 5,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 6,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "lehenik",
+      "display_name": "Lehenik",
+      "status": "research_pending",
+      "evidence": "SECONDARY",
+      "natural_traits": [],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 2,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 3,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 4,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 5,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 6,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "merfolk",
+      "display_name": "Merfolk",
+      "status": "research_pending",
+      "evidence": "SECONDARY",
+      "natural_traits": [],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 2,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 3,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 4,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 5,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 6,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "runic",
+      "display_name": "Runic",
+      "status": "research_pending",
+      "evidence": "SECONDARY",
+      "natural_traits": [],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 2,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 3,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 4,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 5,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 6,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "valash",
+      "display_name": "Valash",
+      "status": "research_pending",
+      "evidence": "SECONDARY",
+      "natural_traits": [],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 2,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 3,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 4,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 5,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        },
+        {
+          "slot": 6,
+          "gift_id": null,
+          "name": null,
+          "state": "unknown",
+          "evidence": "UNVERIFIED",
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "outworlder",
+      "display_name": "Outworlder",
+      "status": "special_nature_not_standard_race",
+      "evidence": "CANON_PARTIAL",
+      "natural_traits": [
+        {
+          "id": "outworlder_adaptation",
+          "description": "Cross-world adaptation grants individualised survival abilities; not a standard biological race.",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 15"
+        }
+      ],
+      "gift_slots": [
+        {
+          "slot": 1,
+          "gift_id": "jason_interface",
+          "name": "Interface",
+          "state": "individual_example",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 1",
+          "notes": "Jason's individual set only."
+        },
+        {
+          "slot": 2,
+          "gift_id": "jason_quest_system",
+          "name": "Quest System",
+          "state": "individual_example",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 1"
+        },
+        {
+          "slot": 3,
+          "gift_id": "jason_inventory",
+          "name": "Inventory",
+          "state": "individual_example",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 1"
+        },
+        {
+          "slot": 4,
+          "gift_id": "jason_map",
+          "name": "Map",
+          "state": "individual_example",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 1"
+        },
+        {
+          "slot": 5,
+          "gift_id": "jason_astral_affinity",
+          "name": "Astral Affinity",
+          "state": "individual_example",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 1"
+        },
+        {
+          "slot": 6,
+          "gift_id": "jason_mysterious_stranger",
+          "name": "Mysterious Stranger",
+          "state": "individual_example",
+          "evidence": "CANON",
+          "source": "Book 1, Chapter 1"
+        }
+      ]
+    }
+  ]
+}
