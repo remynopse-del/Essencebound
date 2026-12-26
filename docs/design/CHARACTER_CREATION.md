@@ -110,7 +110,7 @@ The canonical structured examples are in `docs/data/character.schema.json`. Requ
 - Save uses a schema version and stable IDs, never display names as keys.
 - Race and background are immutable after character creation unless an explicit respec event is recorded.
 - Gift slots persist state and evolution history.
-- Attribute values are derived from baseline + background allocation + verified modifiers + progression; retain the inputs or a reproducible snapshot.
+- Attribute values are derived from baseline + race allocation + background allocation + verified modifiers + progression; retain the inputs or a reproducible snapshot.
 - Boss reward claims are idempotent and stored by encounter/player so reloads cannot reroll.
 - Store timestamps and last-known host/session metadata for recovery, but do not trust client-provided reward results.
 
