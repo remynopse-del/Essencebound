@@ -1,0 +1,456 @@
+{
+  "project": "Essencebound",
+  "map_id": "guild_refuge_isometric_v2",
+  "name": "The Guild Refuge — Fortified Isometric Starting Region",
+  "status": "visual_prototype_with_engine_friendly_layout_data_not_a_gdevelop_scene",
+  "engine": "GDevelop",
+  "platform": "Android",
+  "projection": {
+    "type": "2:1 dimetric isometric",
+    "tile_sprite_px": [
+      32,
+      32
+    ],
+    "grid_step_px": [
+      16,
+      8
+    ],
+    "origin_px": [
+      900,
+      135
+    ]
+  },
+  "dimensions": {
+    "columns": 44,
+    "rows": 36,
+    "presentation_image_px": [
+      1800,
+      1320
+    ],
+    "raw_image_px": [
+      1800,
+      1280
+    ]
+  },
+  "tile_grid_file": "guild_refuge_v2.tiles.csv",
+  "tile_source_pattern": "isometric tileset/separated images/tile_{index:03d}.png",
+  "world_premise": {
+    "source": "USER-DEFINED ESSENCEBOUND PREMISE",
+    "guild_status": "only remaining human sanctuary after Initialization",
+    "exploration": "survivors have not explored beyond the fortified walls",
+    "nearby_threat_band": "low-tier wildlife; levels 1–2 is an ESSENCEBOUND ORIGINAL starting-zone target, not a book-canon claim"
+  },
+  "wall_boundary": {
+    "grid_vertices": [
+      [
+        8,
+        6
+      ],
+      [
+        35,
+        6
+      ],
+      [
+        35,
+        29
+      ],
+      [
+        8,
+        29
+      ]
+    ],
+    "main_gate": "east wall, rows 17–20",
+    "south_gate": false,
+    "guard_towers": [
+      [
+        8,
+        6
+      ],
+      [
+        35,
+        6
+      ],
+      [
+        8,
+        29
+      ],
+      [
+        35,
+        29
+      ],
+      [
+        35,
+        16
+      ],
+      [
+        35,
+        21
+      ]
+    ]
+  },
+  "player_spawn": {
+    "grid": [
+      21,
+      23
+    ],
+    "reason": "inside sanctuary, south of System Beacon"
+  },
+  "points_of_interest": [
+    {
+      "id": "guild_hall",
+      "name": "The Guild Hall",
+      "grid": [
+        22,
+        10
+      ],
+      "role": "sanctuary administration, bounties and quests"
+    },
+    {
+      "id": "wayfarer_inn",
+      "name": "The Wayfarer Inn",
+      "grid": [
+        13,
+        15
+      ],
+      "role": "rest and social hub"
+    },
+    {
+      "id": "field_infirmary",
+      "name": "Field Infirmary",
+      "grid": [
+        30,
+        15
+      ],
+      "role": "medical aid and recovery"
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith",
+      "grid": [
+        14,
+        25
+      ],
+      "role": "equipment repair and crafting"
+    },
+    {
+      "id": "stables",
+      "name": "Stables",
+      "grid": [
+        29,
+        25
+      ],
+      "role": "future mounts and transport"
+    },
+    {
+      "id": "system_beacon",
+      "name": "System Beacon",
+      "grid": [
+        21,
+        19
+      ],
+      "role": "Initialization focal point"
+    },
+    {
+      "id": "old_well",
+      "name": "Old Well",
+      "grid": [
+        18,
+        20
+      ],
+      "role": "settlement landmark and water source"
+    },
+    {
+      "id": "market_row",
+      "name": "Market Row",
+      "grid": [
+        21,
+        24
+      ],
+      "role": "trade and supplies"
+    },
+    {
+      "id": "survivor_camp",
+      "name": "Survivor Camp",
+      "grid": [
+        11,
+        26
+      ],
+      "role": "temporary shelter and survivor NPCs"
+    },
+    {
+      "id": "community_fields",
+      "name": "Community Fields",
+      "grid": [
+        12,
+        24
+      ],
+      "role": "food production and gathering"
+    },
+    {
+      "id": "main_gate",
+      "name": "East Gate",
+      "grid": [
+        35,
+        19
+      ],
+      "role": "guarded exit from sanctuary"
+    },
+    {
+      "id": "river_bridge",
+      "name": "River Bridge",
+      "grid": [
+        41,
+        19
+      ],
+      "role": "crossing beyond the gate"
+    },
+    {
+      "id": "distant_system_scar",
+      "name": "Distant System Scar",
+      "grid": [
+        43,
+        7
+      ],
+      "role": "obscured foreshadowing only; inaccessible"
+    }
+  ],
+  "door_interaction_anchors": {
+    "guild_hall": [
+      22,
+      11
+    ],
+    "wayfarer_inn": [
+      13,
+      16
+    ],
+    "field_infirmary": [
+      30,
+      16
+    ],
+    "blacksmith": [
+      14,
+      26
+    ],
+    "stables": [
+      29,
+      26
+    ],
+    "note": "Suggested grid anchors; verify against final sprite entrances in GDevelop."
+  },
+  "resources": [
+    {
+      "id": "wood_01",
+      "type": "wood",
+      "grid": [
+        5,
+        22
+      ],
+      "tier": "near-guild"
+    },
+    {
+      "id": "wood_02",
+      "type": "wood",
+      "grid": [
+        39,
+        27
+      ],
+      "tier": "near-guild"
+    },
+    {
+      "id": "stone_01",
+      "type": "stone",
+      "grid": [
+        4,
+        10
+      ],
+      "tier": "near-guild"
+    },
+    {
+      "id": "stone_02",
+      "type": "stone",
+      "grid": [
+        38,
+        8
+      ],
+      "tier": "near-guild"
+    },
+    {
+      "id": "herbs_01",
+      "type": "herbs",
+      "grid": [
+        4,
+        27
+      ],
+      "tier": "near-guild"
+    },
+    {
+      "id": "herbs_02",
+      "type": "herbs",
+      "grid": [
+        38,
+        31
+      ],
+      "tier": "near-guild"
+    },
+    {
+      "id": "forage_01",
+      "type": "forage",
+      "grid": [
+        6,
+        17
+      ],
+      "tier": "near-guild"
+    },
+    {
+      "id": "forage_02",
+      "type": "forage",
+      "grid": [
+        38,
+        22
+      ],
+      "tier": "near-guild"
+    }
+  ],
+  "wildlife_candidates": [
+    {
+      "id": "boar_a",
+      "species": "boar",
+      "asset": "Monster_Pack_21.zip",
+      "grid": [
+        38,
+        17
+      ],
+      "status": "visual sample; verify AI, scale and animation"
+    },
+    {
+      "id": "boar_b",
+      "species": "boar",
+      "asset": "Monster_Pack_21.zip",
+      "grid": [
+        39,
+        23
+      ],
+      "status": "visual sample"
+    },
+    {
+      "id": "rabbit_a",
+      "species": "brown rabbit",
+      "asset": "Monster_Pack_Free.zip",
+      "grid": [
+        5,
+        14
+      ],
+      "status": "ambient wildlife; not hostile by default"
+    }
+  ],
+  "objects": [
+    {
+      "id": "guild_hall_sprite",
+      "asset": "FL_Houses_Demo_v1.0.zip",
+      "crop_index": 4,
+      "grid": [
+        22,
+        10
+      ],
+      "scale": 0.44,
+      "depth_layer": "Buildings"
+    },
+    {
+      "id": "inn_sprite",
+      "asset": "FL_Houses_Demo_v1.0.zip",
+      "crop_index": 0,
+      "grid": [
+        13,
+        15
+      ],
+      "scale": 0.46,
+      "depth_layer": "Buildings"
+    },
+    {
+      "id": "infirmary_sprite",
+      "asset": "FL_Houses_Demo_v1.0.zip",
+      "crop_index": 1,
+      "grid": [
+        30,
+        15
+      ],
+      "scale": 0.45,
+      "depth_layer": "Buildings"
+    },
+    {
+      "id": "blacksmith_sprite",
+      "asset": "FL_Houses_Demo_v1.0.zip",
+      "crop_index": 3,
+      "grid": [
+        14,
+        25
+      ],
+      "scale": 0.4,
+      "depth_layer": "Buildings"
+    },
+    {
+      "id": "stables_sprite",
+      "asset": "FL_Houses_Demo_v1.0.zip",
+      "crop_index": 7,
+      "grid": [
+        29,
+        25
+      ],
+      "scale": 0.54,
+      "depth_layer": "Buildings"
+    },
+    {
+      "id": "player_preview",
+      "asset": "2D HD Character Knight.zip",
+      "grid": [
+        21,
+        23
+      ],
+      "status": "temporary idle frame; final race-specific character art not locked"
+    },
+    {
+      "id": "chest_preview",
+      "asset": "Animated Chests.zip",
+      "grid": [
+        24,
+        12
+      ],
+      "status": "static frame only; animation not wired"
+    }
+  ],
+  "collision": {
+    "blocked_cells_file": "guild_refuge_v2.blocked.csv",
+    "blocked_cell_count": 196,
+    "note": "Coarse water/wall hints only; create explicit building and prop collision polygons in GDevelop. Bridge cells remain walkable."
+  },
+  "gdevelop_layers": [
+    "Ground",
+    "Water",
+    "Walls",
+    "WorldProps",
+    "Buildings",
+    "Interactables",
+    "Actors",
+    "Foreground",
+    "HUD"
+  ],
+  "asset_decisions": {
+    "primary_terrain": "isometric tileset.zip",
+    "buildings": "FL_Houses_Demo_v1.0.zip",
+    "tiny_blocks": "Reviewed but excluded from main v2 map because glossy voxel cubes clash with the textured terrain/buildings; reserve for a separate style test.",
+    "wildlife": "Boar and brown rabbit are visual candidates only.",
+    "dungeon": "Skeleton, vampire, bat, rat, slime and other dungeon sprites are reserved for separate scene tests.",
+    "seasonal": "Christmas-themed assets reserved for optional seasonal content."
+  },
+  "implementation_status": {
+    "tile_grid_data": true,
+    "collision_hints": true,
+    "visual_composite": true,
+    "gdevelop_scene": false,
+    "collision_polygons": false,
+    "npc_routes": false,
+    "harvesting": false,
+    "monster_ai": false,
+    "android_test": false
+  }
+}
