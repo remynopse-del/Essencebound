@@ -59,6 +59,8 @@ class TerraIslandMapTests(unittest.TestCase):
         self.assertEqual(sum(not x["book_attested"] for x in entries), 80)
         self.assertTrue(all(not x["gacha_eligible"] for x in entries if not x["book_attested"]))
         self.assertEqual(len(self.essences["confluence_entries"]), 32)
+        restricted = [x for x in entries if x.get("restricted")]
+        self.assertIn("Death", [x["name"] for x in restricted])
 
     def test_boss_and_poi_catalogues_are_source_tagged(self):
         entries = self.bosses["monster_candidates"]
