@@ -81,7 +81,7 @@ func gather_node(node_id: String, resource: String, amount: int) -> Dictionary:
 	next_inventory[resource] = int(next_inventory.get(resource, 0)) + amount
 	var next_gathered := gathered_nodes.duplicate()
 	next_gathered.append(node_id)
-	var err := _save_state(current_stage, next_inventory, next_gathered)
+	var err := _save_state(current_stage, next_inventory, next_gathered, processed_expeditions)
 	if err != OK:
 		return {"success": false, "reason": "Could not save gathered supplies (error %s)." % err}
 	inventory = next_inventory
