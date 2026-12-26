@@ -55,7 +55,7 @@ class TerraNativeSceneTests(unittest.TestCase):
         for stage in self.layout["restoration_stages"][1:]:
             self.assertIn(f'"stage": {stage["stage"]}', json.dumps(self.layout))
             for resource, amount in stage["cost"].items():
-                self.assertIn(f'"{resource}": {amount}', self.layout.__str__())
+                self.assertIn(f'"{resource}": {amount}', json.dumps(self.layout))
         self.assertIn('const SAVE_PATH := "user://terra_restoration.cfg"', self.restoration)
         self.assertIn("func check_advance(inventory: Dictionary)", self.restoration)
         self.assertIn("func advance(inventory: Dictionary)", self.restoration)
