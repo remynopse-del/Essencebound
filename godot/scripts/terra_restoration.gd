@@ -14,6 +14,7 @@ var current_stage := 0
 var stage_definitions: Array = []
 var inventory: Dictionary = {}
 var gathered_nodes: Array[String] = []
+var processed_expeditions: Array[String] = []
 
 func configure(layout_data: Dictionary) -> void:
 	stage_definitions = layout_data.get("restoration_stages", [])
@@ -30,12 +31,17 @@ func _load_state() -> void:
 	var err := config.load(SAVE_PATH)
 	inventory = _default_inventory()
 	gathered_nodes.clear()
+	processed_expeditions.clear()
 	if err == OK:
 		current_stage = clampi(int(config.get_value("terra", "restoration_stage", 0)), 0, MAX_STAGE)
 		var saved_inventory: Variant = config.get_value("terra", "inventory", {})
 		if saved_inventory is Dictionary:
 			for resource in VALID_RESOURCES:
 				inventory[resource] = maxi(0, int(saved_inventory.get(resource, 0)))
+		var saved_expeditions: Variant = config.get_value("terra", "processed_expeditions", [])
+		if saved_expeditions is Array:
+			for expedition_id in saved_expeditions:
+				processed_expeditions.append(str(expedition_id))
 		var saved_nodes: Variant = config.get_value("terra", "gathered_nodes", [])
 		if saved_nodes is Array:
 			for node_id in saved_nodes:
@@ -43,7 +49,7 @@ func _load_state() -> void:
 	else:
 		current_stage = 0
 
-func _save_state(next_stage: int, next_inventory: Dictionary, next_gathered: Array[String]) -> Error:
+func _save_state(next_stage: int, next_inventory: Dictionary, next_gathered: Array[String], next_expeditions: Array[String] = []) -> Error:
 	var config := ConfigFile.new()
 	var load_error := config.load(SAVE_PATH)
 	if load_error != OK and load_error != ERR_FILE_NOT_FOUND:
@@ -51,6 +57,7 @@ func _save_state(next_stage: int, next_inventory: Dictionary, next_gathered: Arr
 	config.set_value("terra", "restoration_stage", next_stage)
 	config.set_value("terra", "inventory", next_inventory.duplicate(true))
 	config.set_value("terra", "gathered_nodes", next_gathered.duplicate())
+	config.set_value("terra", "processed_expeditions", next_expeditions.duplicate())
 	return config.save(SAVE_PATH)
 
 func add_resource(resource: String, amount: int) -> Dictionary:
@@ -58,7 +65,7 @@ func add_resource(resource: String, amount: int) -> Dictionary:
 		return {"success": false, "reason": "Unknown resource or invalid amount."}
 	var next_inventory := inventory.duplicate(true)
 	next_inventory[resource] = int(next_inventory.get(resource, 0)) + amount
-	var err := _save_state(current_stage, next_inventory, gathered_nodes)
+	var err := _save_state(current_stage, next_inventory, gathered_nodes, processed_expeditions)
 	if err != OK:
 		return {"success": false, "reason": "Could not save supplies (error %s)." % err}
 	inventory = next_inventory
@@ -81,6 +88,28 @@ func gather_node(node_id: String, resource: String, amount: int) -> Dictionary:
 	gathered_nodes = next_gathered
 	inventory_changed.emit(inventory.duplicate(true))
 	return {"success": true, "inventory": inventory.duplicate(true), "reason": "Gathered %d %s." % [amount, resource]}
+
+
+func deposit_expedition_salvage(expedition_id: String, salvage: Dictionary) -> Dictionary:
+	if expedition_id.is_empty():
+		return {"success": false, "reason": "Expedition ID is missing."}
+	if processed_expeditions.has(expedition_id):
+		return {"success": false, "reason": "This expedition's salvage has already been deposited."}
+	var next_inventory := inventory.duplicate(true)
+	for resource in salvage:
+		var amount := int(salvage[resource])
+		if not VALID_RESOURCES.has(str(resource)) or amount < 0:
+			return {"success": false, "reason": "Expedition salvage contains an invalid resource or amount."}
+		next_inventory[str(resource)] = int(next_inventory.get(str(resource), 0)) + amount
+	var next_expeditions := processed_expeditions.duplicate()
+	next_expeditions.append(expedition_id)
+	var err := _save_state(current_stage, next_inventory, gathered_nodes, next_expeditions)
+	if err != OK:
+		return {"success": false, "reason": "Could not save expedition salvage (error %s)." % err}
+	inventory = next_inventory
+	processed_expeditions = next_expeditions
+	inventory_changed.emit(inventory.duplicate(true))
+	return {"success": true, "inventory": inventory.duplicate(true), "reason": "Expedition salvage deposited in Terra's stores."}
 
 func get_next_stage_definition() -> Dictionary:
 	var next_stage := current_stage + 1
@@ -126,7 +155,7 @@ func advance(candidate_inventory: Dictionary = {}) -> Dictionary:
 	var cost := get_next_stage_cost()
 	for resource in cost:
 		next_inventory[resource] = int(next_inventory.get(resource, 0)) - int(cost[resource])
-	var save_error := _save_state(next_stage, next_inventory, gathered_nodes)
+	var save_error := _save_state(next_stage, next_inventory, gathered_nodes, processed_expeditions)
 	if save_error != OK:
 		return {"success": false, "stage": current_stage, "inventory": source_inventory.duplicate(true), "missing": {}, "reason": "Could not save Terra restoration progress (error %s)." % save_error}
 	current_stage = next_stage
