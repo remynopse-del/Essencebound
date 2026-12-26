@@ -81,3 +81,27 @@ test("confirmed draft cannot be confirmed twice", () => {
   const result = creation.confirmCharacterDraft(draft());
   assert.throws(() => creation.confirmCharacterDraft(result), /already confirmed/);
 });
+
+
+test("validates a newly created character draft before saving", () => {
+  const result = draft();
+  assert.deepEqual(creation.validateCharacterDraft(result), []);
+});
+
+test("rejects malformed racial-gift slot counts and invalid states", () => {
+  const result = draft();
+  result.racial_gifts.pop();
+  assert.ok(creation.validateCharacterDraft(result).some((error) => error.includes("Exactly six")));
+  const malformed = draft();
+  malformed.racial_gifts[0].state = "made_up_state";
+  assert.ok(creation.validateCharacterDraft(malformed).some((error) => error.includes("Invalid racial-gift state")));
+});
+
+test("rejects negative or missing attributes", () => {
+  const result = draft();
+  result.attributes.power = -1;
+  result.attributes.speed = undefined;
+  const errors = creation.validateCharacterDraft(result);
+  assert.ok(errors.some((error) => error.includes("power")));
+  assert.ok(errors.some((error) => error.includes("speed")));
+});
