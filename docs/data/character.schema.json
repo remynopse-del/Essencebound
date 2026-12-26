@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Essencebound Character Save",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "character_id",
+    "race_id",
+    "background_id",
+    "attributes",
+    "racial_gifts",
+    "background_skills",
+    "equipment",
+    "essences",
+    "creation_confirmed"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "character_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "player_id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "race_id": {
+      "type": "string"
+    },
+    "background_id": {
+      "type": "string"
+    },
+    "appearance": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "attributes": {
+      "type": "object",
+      "required": [
+        "power",
+        "speed",
+        "spirit",
+        "recovery"
+      ],
+      "properties": {
+        "power": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "speed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spirit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recovery": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "attribute_sources": {
+      "type": "object",
+      "properties": {
+        "baseline": {
+          "type": "object"
+        },
+        "background_allocation": {
+          "type": "object"
+        },
+        "racial_modifiers": {
+          "type": "object"
+        },
+        "progression_modifiers": {
+          "type": "object"
+        }
+      }
+    },
+    "racial_gifts": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "slot",
+          "gift_id",
+          "state"
+        ],
+        "properties": {
+          "slot": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "gift_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "enum": [
+              "innate",
+              "latent",
+              "locked",
+              "awakened",
+              "evolved",
+              "unknown"
+            ]
+          },
+          "evolution_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "trigger": {
+                  "type": "string"
+                },
+                "source_event_id": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "background_skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "skill_id",
+          "proficiency"
+        ],
+        "properties": {
+          "skill_id": {
+            "type": "string"
+          },
+          "proficiency": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "essences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "essence_id",
+          "acquired_from_boss_id",
+          "claim_id"
+        ],
+        "properties": {
+          "essence_id": {
+            "type": "string"
+          },
+          "acquired_from_boss_id": {
+            "type": "string"
+          },
+          "claim_id": {
+            "type": "string"
+          },
+          "absorbed_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "boss_reward_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "boss_id",
+          "player_id",
+          "reward_seed",
+          "status"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "boss_id": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": "string"
+          },
+          "reward_seed": {
+            "type": "string"
+          },
+          "essence_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "rolled",
+              "revealed",
+              "accepted",
+              "declined"
+            ]
+          }
+        }
+      }
+    },
+    "tutorial_progress": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "creation_confirmed": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
