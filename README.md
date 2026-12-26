@@ -32,6 +32,7 @@ Design and data records:
 - `docs/data/hwfwm_dungeon_poi_catalogue.json` (23 source-tagged POI archetypes)
 - `docs/art/TERRA_ASSET_LICENSE_REVIEW.md`
 - `docs/art/ESSENCEBOUND_COMPLETE_ASSET_INTAKE.md` (60 retrieved email attachments, four failed retrievals, two Drive links pending)
+- `docs/art/TERRA_ART_IMPORT_GUIDE.md` and `tools/import_terra_art_starter_kit.py`
 
 ## Run the native project
 
