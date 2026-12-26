@@ -10,15 +10,15 @@
 | `isometric tileset.zip` | 32×32 isometric terrain sprites: grass, dirt, vegetation, logs, rocks and water forms | **Primary overworld terrain** |
 | `FL_Houses_Demo_v1.0.zip` | Angled house/building sprites and interior components | **Primary settlement buildings**; included licence permits commercial/personal use and modifications, but not resale of the pack |
 | `Tiny Blocks_1.0.zip` | 48 isometric 18×18 block tiles | **Secondary construction kit** for market stalls, camp details, small sheds and props; README says commercial use requires the paid commercial licence |
-| `2D HD Character Knight.zip` | 8-direction character animation sheets, including idle and multiple combat/movement actions | **Player animation base/reference**; use as a temporary visual base and adapt/replace for the chosen race and appearance |
+| `2D HD Character Knight.zip` | 8-direction character animation sheets, including idle and multiple combat/movement actions | **Temporary player animation base/reference**; the preview uses one idle frame and should be adapted/replaced for the selected race and appearance |
 
 ## Monster and animation candidates
 
 | Resource | Contents | Fit / use |
 |---|---|---|
-| `Monster_Pack_21.zip` | Boar, pig and piglet with idle/movement/attack spritesheets | Good candidates for early forest wildlife. Check frame dimensions, direction mapping, shadows and in-world scale in GDevelop before shipping. |
+| `Monster_Pack_21.zip` | Boar, pig and piglet with idle/movement/attack spritesheets | One boar idle frame is included at the forest edge in the map preview. The complete boar/pig animation sets are good candidates for early wildlife; check frame mapping, shadows and in-world scale in GDevelop before shipping. |
 | `Enemy_Animations_Set.zip` | Skeleton 1, Skeleton 2 and vampire idle, movement, attack, take-damage and death strips | Strong dungeon enemy candidates. The strips are 32px high and need frame/orientation validation for the isometric camera. |
-| `Animated Chests.zip` | Animated chest spritesheet and GIF preview | Candidate interactable loot container; verify timing and pixel scale. |
+| `Animated Chests.zip` | Animated chest spritesheet and GIF preview | A closed chest frame is included near the Guild-to-plaza route. Implement the full open/close animation and interaction in GDevelop. |
 | `Monster_Pack_83.zip` | Christmas ghost/human/reindeer content | Seasonal event content only, not normal world ecology. |
 
 ## Other dungeon/interior packs
@@ -49,6 +49,6 @@ Specific licence notes observed:
 
 ## Integration status
 
-- The isometric map prototype now uses the terrain tiles, FL Houses building sprites, Tiny Blocks props, and a knight idle frame for scale.
-- Monster sprites and dungeon animation sheets have been audited but are not yet integrated into a GDevelop scene.
+- The isometric map prototype uses the terrain tiles, FL Houses building sprites, Tiny Blocks props, a knight idle frame, a boar idle frame and a chest frame.
+- Skeleton/vampire animations have been audited but are not yet integrated into a GDevelop scene.
 - No editable GDevelop project was available, so no engine import, animation playback, collision, APK or Android runtime test is claimed.
