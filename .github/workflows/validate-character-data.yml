@@ -1,0 +1,16 @@
+name: Validate character data
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-character-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate race, background and save data
+        run: python tools/validate_character_data.py
