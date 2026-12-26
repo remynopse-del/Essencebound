@@ -21,6 +21,7 @@ var active_touch := Vector2.ZERO
 var interact_requested := false
 var steward_task_active := false
 var steward_task_completed := false
+var steward_task_supplies_ready := false
 var poi := [
 	{"name":"Guild Hall", "cell":Vector2(22,10), "kind":"building", "desc":"The Guild Steward coordinates the sanctuary and its survivors."},
 	{"name":"Wayfarer Inn", "cell":Vector2(13,15), "kind":"building", "desc":"A warm room, a meal and rumours from the survivors."},
@@ -48,7 +49,7 @@ func _ready() -> void:
 		hud.interaction_requested.connect(_interact)
 		hud.steward_choice_requested.connect(_on_steward_choice)
 		hud.set_world_state(resources, message)
-		hud.set_objective_state(steward_task_active, steward_task_completed)
+		hud.set_objective_state(steward_task_active, steward_task_completed, steward_task_supplies_ready)
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -124,7 +125,15 @@ func _interact() -> void:
 			return
 	else:
 		if str(best.get("name", "")) == "Guild Hall":
-			_set_message("The Guild Steward is ready to speak with you.")
+			if steward_task_active and steward_task_supplies_ready:
+				steward_task_active = false
+				steward_task_completed = true
+				_set_message("You delivered the supplies. The Guild Steward thanks you.")
+				var hud := get_node_or_null("GuildHUDLayer/GuildHUD")
+				if hud != null:
+					hud.set_objective_state(steward_task_active, steward_task_completed, steward_task_supplies_ready)
+			else:
+				_set_message("The Guild Steward is ready to speak with you.")
 			steward_dialogue_requested.emit()
 			return
 		_set_message("%s — %s" % [best.name, best.desc])
@@ -137,8 +146,11 @@ func _set_message(value: String) -> void:
 
 func _on_steward_choice(choice_id: String) -> void:
 	if choice_id == "accept_supply_task":
+		if steward_task_active or steward_task_completed:
+			return
 		steward_task_active = true
 		steward_task_completed = false
+		steward_task_supplies_ready = false
 		_set_message("The Guild Steward has asked you to bring one wood and one herb to the infirmary.")
 		_update_steward_task()
 		var hud := get_node_or_null("GuildHUDLayer/GuildHUD")
@@ -146,13 +158,12 @@ func _on_steward_choice(choice_id: String) -> void:
 			hud.set_objective_state(steward_task_active, steward_task_completed)
 
 func _update_steward_task() -> void:
-	if steward_task_active and int(resources.get("wood", 0)) >= 1 and int(resources.get("herbs", 0)) >= 1:
-		steward_task_active = false
-		steward_task_completed = true
-		_set_message("Supplies gathered. The Guild Steward's request is complete.")
+	if steward_task_active and not steward_task_supplies_ready and int(resources.get("wood", 0)) >= 1 and int(resources.get("herbs", 0)) >= 1:
+		steward_task_supplies_ready = true
+		_set_message("You have the requested supplies. Return to the Guild Steward.")
 		var hud := get_node_or_null("GuildHUDLayer/GuildHUD")
 		if hud != null:
-			hud.set_objective_state(steward_task_active, steward_task_completed)
+			hud.set_objective_state(steward_task_active, steward_task_completed, steward_task_supplies_ready)
 
 func _iso(cell: Vector2) -> Vector2:
 	return Vector2((cell.x - cell.y) * TILE_W * 0.5, (cell.x + cell.y) * TILE_H * 0.5)
