@@ -23,7 +23,7 @@ The first renderer draws the 80×60 island in 2:1 dimetric order, applies the si
 
 ## Restoration-stage visuals
 
-The scene exposes `set_restoration_stage(stage)` for a future restoration manager or debug control. It clamps to stages 0–4 and redraws:
+The scene now connects `godot/scripts/terra_restoration.gd`, which loads the authoritative stage costs from the Terra layout, checks resource requirements, deducts from a returned inventory copy, persists the stage in `user://terra_restoration.cfg`, and emits `stage_changed`. The scene exposes `try_advance_restoration(inventory)` for gameplay/UI integration and `set_restoration_stage(stage)` as a preview/debug hook. A failed requirement or failed save does not advance the stage or deduct resources.
 
 - Stage 0 — barren landing: no permanent settlement buildings are shown.
 - Stage 1 — Survivor Outpost: Guild Hall, Wayfarer Inn, Field Infirmary and Market Row.
