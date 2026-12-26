@@ -10,6 +10,7 @@ const TILE := 32
 const MAP_W := 40
 const MAP_H := 28
 const MAX_ENEMIES := 4
+const MAX_DUNGEON_FLOOR := 100
 
 var expedition
 var tileset: Texture2D
@@ -212,7 +213,7 @@ func _refresh_hud() -> void:
 	loot_label.text = "UNBANKED SALVAGE  " + (", ".join(parts) if not parts.is_empty() else "none")
 	if floor_cleared:
 		status_label.text = "Floor cleared. Salvage secured. Descend when ready or return to Terra."
-		descend_button.disabled = expedition.current_floor >= expedition.MAX_FLOOR
+		descend_button.disabled = expedition.current_floor >= MAX_DUNGEON_FLOOR
 	else:
 		status_label.text = "Defeat the dungeon creatures to clear this floor. Move with WASD or the touch controls; attack adjacent enemies."
 		descend_button.disabled = true
