@@ -1,0 +1,35 @@
+name: Validate Guild Refuge map data
+
+on:
+  push:
+    paths:
+      - 'docs/maps/**'
+      - 'tools/validate_guild_refuge_map.py'
+      - 'tests/test_guild_refuge_map.py'
+      - '.github/workflows/validate-guild-refuge-map.yml'
+  pull_request:
+    paths:
+      - 'docs/maps/**'
+      - 'tools/validate_guild_refuge_map.py'
+      - 'tests/test_guild_refuge_map.py'
+      - '.github/workflows/validate-guild-refuge-map.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate map layout and tile grid
+        run: >-
+          python tools/validate_guild_refuge_map.py
+          --layout docs/maps/guild_refuge.layout.json
+          --tiles docs/maps/guild_refuge_v2.tiles.csv
+          --blocked docs/maps/guild_refuge_v2.blocked.csv
+      - name: Run map data tests
+        run: python -m unittest discover -s tests -p 'test_guild_refuge_map.py'
