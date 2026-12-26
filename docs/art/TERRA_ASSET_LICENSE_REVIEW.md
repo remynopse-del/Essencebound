@@ -20,6 +20,10 @@ Checked the two latest Gmail messages with exact subject R on 26 Dec 2026 and th
 
 The newest R email body also contains two Google Drive links labelled “Lords Of Pain - Old School Isometric Assets.zip” and “dungeon-pack-free_version.zip”. No connected Google Drive file action was available in this pass, so those linked archives were not downloaded or inspected. Do not claim they were used.
 
+## Updated user authorization — 26 Dec 2026
+
+The user states they are the creator/owner of all supplied assets and explicitly authorizes using any of them in Essencebound. Proceed with in-game integration without asking for additional licence confirmation. Preserve source pack names and provenance in the asset manifest. Keep the project repository focused on selected game-ready exports rather than indiscriminately copying every source archive.
+
 ## Public repository handling
 
 - Do not commit original asset packs or raw atlases to the public GitHub repository.
