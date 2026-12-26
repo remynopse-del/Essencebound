@@ -8,6 +8,7 @@ const BUILDING_ATLAS_PATH := "res://assets/terra/Terra_Overworld/Buildings/ready
 const TILE_PX := 32
 const BUILDING_SCALE := 0.5
 const RESTORATION_SCRIPT = preload("res://scripts/terra_restoration.gd")
+const DUNGEON_SCRIPT = preload("res://scripts/dungeon_expedition.gd")
 const GRID_STEP_X := 16.0
 const GRID_STEP_Y := 8.0
 const WALK_SPEED := 5.0
@@ -17,6 +18,8 @@ var terrain_atlas: Texture2D
 var building_atlas: Texture2D
 var restoration_stage := 0
 var restoration_manager
+var dungeon_manager
+var expedition_label: Label
 var player_grid := Vector2(37, 48)
 var touch_origin := Vector2.ZERO
 var touch_direction := Vector2.ZERO
@@ -40,6 +43,9 @@ func _ready() -> void:
 	layout = parsed
 	restoration_manager = RESTORATION_SCRIPT.new()
 	restoration_manager.configure(layout)
+	dungeon_manager = DUNGEON_SCRIPT.new()
+	dungeon_manager.configure()
+	dungeon_manager.expedition_changed.connect(_on_expedition_changed)
 	restoration_manager.stage_changed.connect(_on_restoration_stage_changed)
 	restoration_manager.inventory_changed.connect(_on_inventory_changed)
 	restoration_stage = restoration_manager.current_stage
@@ -134,6 +140,10 @@ func _build_restoration_hud() -> void:
 	cost_label.add_theme_color_override("font_color", Color("#d8c49e"))
 	cost_label.add_theme_font_size_override("font_size", 11)
 	stack.add_child(cost_label)
+	expedition_label = Label.new()
+	expedition_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	expedition_label.add_theme_font_size_override("font_size", 11)
+	stack.add_child(expedition_label)
 	var gather_button := Button.new()
 	gather_button.text = "INTERACT / GATHER  [E]"
 	gather_button.pressed.connect(_interact_nearby)
@@ -161,6 +171,7 @@ func _refresh_restoration_hud() -> void:
 		int(inv.get("wood", 0)), int(inv.get("stone", 0)), int(inv.get("fiber", 0)), int(inv.get("herbs", 0)),
 		int(inv.get("food", 0)), int(inv.get("ore", 0)), int(inv.get("monster_cores", 0))
 	]
+	_refresh_expedition_hud()
 	var next_stage := restoration_manager.get_next_stage_definition()
 	if next_stage.is_empty():
 		cost_label.text = "Terra has reached its final restoration stage."
@@ -174,6 +185,25 @@ func _refresh_restoration_hud() -> void:
 		cost_label.text = "NEXT: %s\nRequired: %s" % [str(next_stage.get("name", "Next stage")), "  •  ".join(parts)]
 		restore_button.disabled = false
 		restore_button.text = "RESTORE: %s" % str(next_stage.get("name", "SETTLEMENT")).to_upper()
+
+
+func _refresh_expedition_hud() -> void:
+	if expedition_label == null or dungeon_manager == null:
+		return
+	if not dungeon_manager.active:
+		expedition_label.text = "DUNGEON\nNo active expedition. Restore the Survivor Outpost to unlock the gate."
+		return
+	var loot_parts: Array[String] = []
+	for resource in dungeon_manager.salvage:
+		loot_parts.append("%s %d" % [str(resource).replace("_", " "), int(dungeon_manager.salvage[resource])])
+	var boss_note := "  •  BOSS FLOOR" if dungeon_manager.is_boss_floor() else ""
+	expedition_label.text = "EXPEDITION — Floor %d%s\nUnbanked salvage: %s\nReturn to the Portal of Refuge to extract." % [
+		dungeon_manager.current_floor, boss_note,
+		", ".join(loot_parts) if not loot_parts.is_empty() else "none"
+	]
+
+func _on_expedition_changed(_snapshot: Dictionary) -> void:
+	_refresh_expedition_hud()
 
 func _on_inventory_changed(_inventory: Dictionary) -> void:
 	_refresh_restoration_hud()
@@ -216,7 +246,23 @@ func _interact_nearby() -> void:
 			poi_distance = distance
 			nearest_poi = poi
 	if not nearest_poi.is_empty() and poi_distance <= 2.5:
-		status_label.text = "%s — %s" % [str(nearest_poi.get("name", "Location")), str(nearest_poi.get("function", ""))]
+		var poi_id := str(nearest_poi.get("id", ""))
+		if poi_id == "dungeon_gate":
+			if restoration_stage < 1:
+				status_label.text = "The System Dungeon remains sealed until Terra reaches Survivor Outpost."
+			elif dungeon_manager.active:
+				status_label.text = "An expedition is already active. Return to the Portal of Refuge to extract."
+			else:
+				var run_id := "terra_%d" % int(Time.get_unix_time_from_system())
+				var started: Dictionary = dungeon_manager.start_expedition(run_id)
+				status_label.text = str(started.get("reason", ""))
+		elif poi_id == "refuge_portal" and dungeon_manager.active:
+			var extracted: Dictionary = dungeon_manager.extract_to_terra(restoration_manager)
+			status_label.text = str(extracted.get("reason", ""))
+		else:
+			status_label.text = "%s — %s" % [str(nearest_poi.get("name", "Location")), str(nearest_poi.get("function", ""))]
+		_refresh_expedition_hud()
+		_refresh_restoration_hud()
 	else:
 		status_label.text = "Nothing close enough to interact with. Move beside a resource or location."
 
