@@ -63,6 +63,19 @@ Every tenth floor (10, 20, 30, ...) guarantees a boss arena and one floor boss. 
 
 Initial HWFWM creature candidates for later review include the Carnivorous Mandrake family, the Sanguine Horror and Night Shrikes. They are not yet approved as boss encounters, and no unverified rank or ability is assigned. User-supplied boss art packs are visual candidates only; an asset filename never establishes lore or mechanics.
 
+## Native dungeon expedition bridge — prototype
+
+The native Terra scene now connects the restored System Dungeon Gate to a persistent expedition state manager. The gate unlocks at Survivor Outpost (restoration stage 1). An expedition records its ID, current floor, cleared-floor ledger, boss victories and unbanked salvage. The Portal of Refuge is the extraction point; salvage is deposited into Terra's persistent stores, and Terra keeps an expedition receipt ledger so a retried extraction cannot duplicate the same rewards.
+
+- Every tenth floor is a boss floor in this Essencebound design. The manager refuses to mark one cleared unless the encounter layer reports a boss victory.
+- The manager does not create or simulate combat, choose a canonical creature, or award an Essence. Boss-floor completion is only a gate for future combat integration.
+- Prototype salvage bands are original GAME_DESIGN balance values. Early floors return common settlement supplies; deeper floors add ore; scheduled boss floors add monster cores. These are not HWFWM or LAW drop tables.
+- Salvage remains unbanked until extraction. Abandoning an expedition discards it.
+- Floor completion and reward transfer have persistence/duplicate-receipt protections. The combat layer must call `complete_current_floor()` only after a genuine encounter/floor-clear event and pass `boss_defeated=true` only after the scheduled boss is defeated.
+- Prototype depth is capped at floor 100 pending pacing and performance tests.
+
+This bridge makes the Terra supply economy's dungeon dependency explicit, but it is not yet a playable dungeon. A native dungeon map, procedural room generator, encounter simulation, combat, death/retreat rules, floor-clear interaction and actual dungeon artwork remain future milestones.
+
 ## Art/resource intake
 
 The two most recent Gmail messages with exact subject R were checked. The earlier message contains the annotated Guild Refuge map, its JSON and map pack. The newer message contains dungeon, interior, enemy-animation and forest assets.
