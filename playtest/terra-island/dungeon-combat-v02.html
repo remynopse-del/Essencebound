@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111715">
+<title>Essencebound — Dungeon Combat Playtest v0.2</title>
+<style>
+:root{color-scheme:dark;--ink:#eee5d1;--muted:#b7aa8b;--gold:#c9a45c;--panel:#1b211e;--line:#66563a}
+*{box-sizing:border-box}body{margin:0;background:#101513;color:var(--ink);font:14px system-ui,sans-serif}
+header{padding:10px 14px;background:#1b211e;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
+h1{font:700 18px Georgia,serif;color:#f1dba9;margin:0}small,.muted{color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:10px}
+.panel{background:var(--panel);border:1px solid #47483d;border-radius:10px;padding:10px;min-width:0}
+canvas{width:100%;height:auto;display:block;background:#111715;border:1px solid #756244;border-radius:7px;touch-action:none}
+button{border:1px solid #897249;background:#302c22;color:var(--ink);border-radius:7px;padding:9px 11px;font-weight:650;touch-action:none}
+button.primary{background:#71572e;color:#fff1ce;border-color:#d1ae67}button:disabled{opacity:.35}
+.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:space-between}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.stat{padding:7px;background:#252b27;border:1px solid #41483e;border-radius:6px;color:var(--muted);font-size:11px}
+.stat b{display:block;color:#f0d49a;font-size:17px}
+h2{font:700 16px Georgia,serif;color:#ead6a6;margin:3px 0 8px}
+#log{min-height:64px;line-height:1.45;color:#d9d0bd;font-size:12px;margin-top:8px}
+#reward{display:none;margin-top:8px;padding:9px;border:1px solid #a8874e;border-radius:8px;background:#282319}
+#reward.show{display:block}.choice{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.pad{display:grid;grid-template-columns:38px 38px 38px;grid-template-rows:34px 34px;gap:3px}
+.pad button{padding:4px;font-size:15px}.pad button:nth-child(1){grid-column:2}.pad button:nth-child(2){grid-column:1;grid-row:2}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.actions button{min-width:76px}
+footer{max-width:1100px;margin:auto;padding:0 12px 12px;color:#9f9a87;font-size:11px;line-height:1.45}
+@media(max-width:760px){main{grid-template-columns:1fr}header{align-items:flex-start}#world{width:100%}.controls{align-items:flex-end}.actions button{min-width:70px}}
+</style>
+</head>
+<body>
+<header><div><h1>ESSENCEBOUND · SYSTEM DUNGEON</h1><small>Combat vertical slice · browser playtest v0.2</small></div><span id="floorLabel" class="muted">Floor 1</span></header>
+<main>
+<section class="panel">
+<canvas id="world" width="960" height="576" aria-label="Top-down dungeon combat area"></canvas>
+<div class="controls">
+<div class="pad" aria-label="Movement controls">
+<button data-dir="0,-1">▲</button><button data-dir="-1,0">◀</button><button data-dir="0,1">▼</button><button data-dir="1,0">▶</button>
+</div>
+<div class="actions">
+<button id="attack" class="primary">Attack</button><button id="interact">Interact</button><button id="extract">Extract</button>
+</div>
+</div>
+<div id="log" role="status">Explore the dungeon. Defeat its guardians, open chests and extract your unbanked salvage at any time.</div>
+</section>
+<aside class="panel">
+<h2>Expedition</h2>
+<div class="stats">
+<div class="stat">Health<b id="hp">100 / 100</b></div>
+<div class="stat">Enemies<b id="enemyCount">0</b></div>
+<div class="stat">Wood<b id="wood">0</b></div>
+<div class="stat">Stone<b id="stone">0</b></div>
+<div class="stat">Monster cores<b id="cores">0</b></div>
+<div class="stat">Spirit coins<b id="coins">0</b></div>
+</div>
+<h2>Expedition rules</h2>
+<p class="muted">Clear the floor to open its descent gate. Chests and monsters provide ordinary salvage, never player Essences. Every tenth floor has a boss and one optional Essence offer.</p>
+<div id="reward">
+<strong id="rewardTitle">Boss reward</strong>
+<p id="rewardText"></p>
+<div class="choice">
+<button data-choice="accept">Accept</button><button data-choice="decline">Decline</button><button data-choice="gift">Gift</button><button data-choice="sell">Sell</button>
+</div>
+</div>
+<div class="row" style="margin-top:10px">
+<button id="descend" class="primary" disabled>Descend</button>
+<button id="restart">Restart run</button>
+</div>
+<h2 style="margin-top:14px">Terra stores</h2>
+<div class="stats">
+<div class="stat">Banked wood<b id="bankWood">0</b></div>
+<div class="stat">Banked stone<b id="bankStone">0</b></div>
+<div class="stat">Banked cores<b id="bankCores">0</b></div>
+</div>
+<p class="muted" style="font-size:11px">Prototype state resets when this page reloads. Extraction banks salvage in this playtest session only.</p>
+</aside>
+</main>
+<footer>Prototype combat rules are original test values, not HWFWM canon or LAW/Scofox rules. This build tests movement, enemy pressure, melee range, chests, floor gates, boss reward choices and extraction. Art is temporary geometric graybox; no imported sprites are represented as finished.</footer>
+<script>
+(function(){
+"use strict";
+const canvas=document.getElementById("world"),ctx=canvas.getContext("2d");
+const W=30,H=18,T=32;
+const el=id=>document.getElementById(id);
+let floor=1,hp=100,maxHp=100,player={x:3.5,y:3.5,faceX:1,faceY:0};
+let map=[],rooms=[],enemies=[],chests=[],exit={x:26.5,y:14.5},salvage={wood:0,stone:0,cores:0,coins:0};
+let bank={wood:0,stone:0,cores:0},bossOffer=null,rewardResolved=false,gateOpen=false,attackWait=0,move={x:0,y:0},held={},last=0,dead=false;
+let seed=0;
+function rng(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+function carve(x,y){if(x>=0&&y>=0&&x<W&&y<H)map[y][x]=1;}
+function room(cx,cy,w,h){let r={x:cx,y:cy,w,h};rooms.push(r);for(let y=cy;y<cy+h;y++)for(let x=cx;x<cx+w;x++)carve(x,y);return {x:cx+w/2,y:cy+h/2};}
+function corridor(a,b){let x=Math.floor(a.x),y=Math.floor(a.y),tx=Math.floor(b.x),ty=Math.floor(b.y);while(x!==tx){carve(x,y);x+=x<tx?1:-1;}while(y!==ty){carve(x,y);y+=y<ty?1:-1;}carve(tx,ty);}
+function buildFloor(){
+ seed=(floor*7919+2309)>>>0;map=Array.from({length:H},()=>Array(W).fill(0));rooms=[];
+ const centers=[room(2,2,7,5),room(12,2,7,5),room(22,2,6,5),room(3,11,7,5),room(13,10,7,6),room(23,11,5,5)];
+ for(let i=1;i<centers.length;i++)corridor(centers[i-1],centers[i]);
+ player={x:centers[0].x,y:centers[0].y,faceX:1,faceY:0};exit={x:centers[5].x,y:centers[5].y};
+ enemies=[];chests=[];bossOffer=null;rewardResolved=false;gateOpen=false;dead=false;hp=maxHp;
+ const bossFloor=floor%10===0;
+ let count=Math.min(3+Math.floor(floor/2),8);
+ for(let i=0;i<count;i++){let r=centers[1+(i%4)];enemies.push({x:r.x+(rng()-.5)*2,y:r.y+(rng()-.5)*2,hp:bossFloor&&i===count-1?8:2+Math.floor(floor/5),maxHp:bossFloor&&i===count-1?8:2+Math.floor(floor/5),boss:bossFloor&&i===count-1,cool:0,speed:bossFloor&&i===count-1?1.0:1.25});}
+ for(let i=0;i<2;i++){let r=centers[2+i*2];chests.push({x:r.x+(rng()-.5),y:r.y+(rng()-.5),open:false});}
+ el("floorLabel").textContent="Floor "+floor+(bossFloor?" · BOSS":"");
+ el("reward").classList.remove("show");el("descend").disabled=true;log(bossFloor?"A powerful guardian is bound to this boss floor. Defeat it and decide what to do with the offered Essence.":"The floor is seeded and connected. Clear every enemy to unlock the descent gate.");
+ update();draw();
+}
+function log(t){el("log").textContent=t;}
+function update(){
+ el("hp").textContent=hp+" / "+maxHp;el("enemyCount").textContent=enemies.length;
+ el("wood").textContent=salvage.wood;el("stone").textContent=salvage.stone;el("cores").textContent=salvage.cores;el("coins").textContent=salvage.coins;
+ el("bankWood").textContent=bank.wood;el("bankStone").textContent=bank.stone;el("bankCores").textContent=bank.cores;
+ el("descend").disabled=!gateOpen||dead;
+}
+function walkable(x,y){let tx=Math.floor(x),ty=Math.floor(y);return tx>=0&&ty>=0&&tx<W&&ty<H&&map[ty][tx]===1;}
+function movePlayer(dx,dy,dt){if(dead)return;let len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;let speed=4.2*dt;let nx=player.x+dx*speed,ny=player.y+dy*speed;if(walkable(nx,player.y))player.x=nx;if(walkable(player.x,ny))player.y=ny;if(dx||dy){player.faceX=dx;player.faceY=dy;}}
+function attack(){
+ if(dead||attackWait>0)return;attackWait=.32;let target=null,best=1.55;
+ for(const e of enemies){let dx=e.x-player.x,dy=e.y-player.y,d=Math.hypot(dx,dy);let facing=dx*player.faceX+dy*player.faceY;if(d<best&&facing>-.35){target=e;best=d;}}
+ if(!target){log("Your strike finds only empty air. Move closer and face the enemy.");return;}
+ target.hp-=1;target.flash=.14;
+ if(target.hp<=0){enemies=enemies.filter(e=>e!==target);salvage.wood+=1;salvage.coins+=2;if(target.boss){salvage.cores+=3;createBossOffer();log("The guardian falls. Its Essence offer is waiting for your decision.");}else log("Enemy defeated. You recover a little usable salvage.");}
+ else log(target.boss?"The guardian staggers, but remains dangerous.":"A hit lands. Keep pressure on the enemy.");
+ if(enemies.length===0){if(!bossOffer||rewardResolved){gateOpen=true;log("The floor is clear. The descent gate is open; extract now or descend.");}}
+ update();draw();
+}
+function createBossOffer(){
+ const options=["Might","Growth","Life","Gathering","Rune","Sin","Dark","Feast"];
+ bossOffer=options[Math.floor(rng()*options.length)];
+ el("rewardTitle").textContent="Boss Essence offer · "+bossOffer;
+ el("rewardText").textContent="Choose whether to accept this unabsorbed Essence item, decline it, gift it to an eligible Terra NPC or sell it. This offer is a prototype sample, not a complete verified catalogue.";
+ el("reward").classList.add("show");rewardResolved=false;
+}
+function chooseReward(choice){
+ if(!bossOffer||rewardResolved)return;
+ const name=bossOffer;rewardResolved=true;
+ if(choice==="accept")log(name+" Essence added as an unabsorbed item in this prototype.");
+ if(choice==="decline")log("You decline the "+name+" Essence offer.");
+ if(choice==="gift"){salvage.coins+=5;log("You gift the "+name+" Essence to a Terra contact. NPC eligibility is simplified in this test.");}
+ if(choice==="sell"){salvage.coins+=20;log("You sell the "+name+" Essence to a Terra buyer. It cannot be bought back.");}
+ bossOffer=null;el("reward").classList.remove("show");
+ if(enemies.length===0){gateOpen=true;el("descend").disabled=false;}
+ update();draw();
+}
+function interact(){
+ if(dead)return;
+ for(const c of chests){if(!c.open&&Math.hypot(c.x-player.x,c.y-player.y)<1.4){c.open=true;salvage.wood+=2;salvage.stone+=2;salvage.coins+=5;log("Chest opened: two wood, two stone and five Spirit Coins. Chests never contain player Essences.");update();draw();return;}}
+ if(Math.hypot(exit.x-player.x,exit.y-player.y)<1.7){if(gateOpen){floor++;buildFloor();}else log("The descent gate is sealed. Defeat every enemy first.");return;}
+ log("Nothing nearby can be opened. Move beside a chest or the descent gate.");
+}
+function extract(){
+ if(dead)return;bank.wood+=salvage.wood;bank.stone+=salvage.stone;bank.cores+=salvage.cores;
+ salvage={wood:0,stone:0,cores:0,coins:0};floor=1;buildFloor();log("You return to Terra. All unbanked salvage has been deposited in the session stores.");
+}
+function enemyTurn(dt){
+ if(dead)return;
+ for(const e of enemies){if(e.flash>0)e.flash-=dt;e.cool-=dt;let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;
+ if(d>0.85){let step=e.speed*dt;e.x+=dx/d*step;e.y+=dy/d*step;}
+ if(d<1.0&&e.cool<=0){e.cool=e.boss?1.0:1.25;hp-=e.boss?9:5;log(e.boss?"The guardian strikes hard.":"An enemy hits you.");if(hp<=0){hp=0;dead=true;salvage={wood:0,stone:0,cores:0,coins:0};log("You have fallen. Unbanked salvage is lost. Restart the run to return to the first floor.");}}
+ }
+ update();
+}
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){ctx.fillStyle=map[y][x]?"#3b4038":"#171d1a";ctx.fillRect(x*T,y*T,T,T);if(map[y][x]){ctx.strokeStyle="#45483d";ctx.strokeRect(x*T,y*T,T,T);}else{ctx.fillStyle="#252b26";ctx.fillRect(x*T+2,y*T+2,T-4,T-4);}}
+ ctx.fillStyle=gateOpen?"#c9a45c":"#705b38";ctx.fillRect(exit.x*T-12,exit.y*T-12,24,24);ctx.fillStyle="#fff0c8";ctx.font="11px system-ui";ctx.fillText(gateOpen?"EXIT":"LOCKED",exit.x*T-17,exit.y*T+26);
+ for(const c of chests){if(c.open)continue;ctx.fillStyle="#9a6632";ctx.fillRect(c.x*T-9,c.y*T-7,18,14);ctx.strokeStyle="#e1bf73";ctx.strokeRect(c.x*T-9,c.y*T-7,18,14);}
+ for(const e of enemies){ctx.fillStyle=e.flash>0?"#fff2bd":e.boss?"#a13d4c":"#8a6555";ctx.beginPath();ctx.arc(e.x*T,e.y*T,e.boss?13:9,0,Math.PI*2);ctx.fill();ctx.fillStyle="#1b1715";ctx.fillRect(e.x*T-10,e.y*T-(e.boss?22:16),20,3);ctx.fillStyle="#cf6258";ctx.fillRect(e.x*T-10,e.y*T-(e.boss?22:16),20*Math.max(0,e.hp/e.maxHp),3);}
+ ctx.fillStyle="#7dc4b0";ctx.beginPath();ctx.arc(player.x*T,player.y*T,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#e8f0d7";ctx.beginPath();ctx.moveTo(player.x*T,player.y*T);ctx.lineTo((player.x+player.faceX*.65)*T,(player.y+player.faceY*.65)*T);ctx.stroke();
+ if(dead){ctx.fillStyle="#000b";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#fff0d0";ctx.font="bold 32px Georgia";ctx.textAlign="center";ctx.fillText("YOU HAVE FALLEN",canvas.width/2,canvas.height/2);ctx.textAlign="left";}
+}
+function frame(now){let dt=Math.min(.04,(now-last)/1000||0);last=now;let dx=0,dy=0;if(held.ArrowUp||held.w)dy--;if(held.ArrowDown||held.s)dy++;if(held.ArrowLeft||held.a)dx--;if(held.ArrowRight||held.d)dx++;movePlayer(dx,dy,dt);enemyTurn(dt);attackWait=Math.max(0,attackWait-dt);draw();requestAnimationFrame(frame);}
+window.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();held[e.key]=true;if(e.key===" "||e.key.toLowerCase()==="j")attack();if(e.key.toLowerCase()==="e")interact();});
+window.addEventListener("keyup",e=>{held[e.key]=false;});
+document.querySelectorAll("[data-dir]").forEach(b=>{const [x,y]=b.dataset.dir.split(",").map(Number);const down=e=>{e.preventDefault();held["touch"+x+","+y]=true;};const up=e=>{e.preventDefault();held["touch"+x+","+y]=false;};b.addEventListener("pointerdown",down);b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("pointerleave",up);});
+const oldFrame=frame;
+function mobileFrame(now){let dx=0,dy=0;if(held["touch0,-1"])dy--;if(held["touch0,1"])dy++;if(held["touch-1,0"])dx--;if(held["touch1,0"])dx++;if(dx||dy)movePlayer(dx,dy,Math.min(.04,(now-last)/1000||0));oldFrame(now);}
+el("attack").addEventListener("click",attack);el("interact").addEventListener("click",interact);el("extract").addEventListener("click",extract);el("descend").addEventListener("click",()=>{if(gateOpen){floor++;buildFloor();}});el("restart").addEventListener("click",()=>{floor=1;hp=maxHp;salvage={wood:0,stone:0,cores:0,coins:0};buildFloor();});
+document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>chooseReward(b.dataset.choice)));
+buildFloor();
+requestAnimationFrame(mobileFrame);
+})();
+</script>
+</body>
+</html>
