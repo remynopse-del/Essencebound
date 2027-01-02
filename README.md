@@ -20,7 +20,7 @@ Includes movement, gathering, Guild Steward dialogue, an optional supply request
 
 [**Open Dungeon Combat Playtest v0.2**](https://raw.githack.com/remynopse-del/Essencebound/playtest/dungeon-combat-browser-v01/playtest/terra-island/dungeon-combat-v02.html)
 
-A separate playable combat slice with keyboard and touch movement, pursuing enemies, melee attacks, chests, floor-clear gates, every-tenth-floor guardians, optional boss Essence choices, unbanked salvage and extraction to session stores. This is a browser-only mechanics test with original placeholder combat values and geometric art; it is not native Godot combat or HWFWM/LAW canon.
+A separate playable combat slice with keyboard and touch movement, pursuing enemies, melee attacks, chests, floor-clear gates, every-tenth-floor guardians, optional boss Essence choices, unbanked salvage and extraction to session stores. This is a browser-only mechanics test with original placeholder combat values and geometric art; it is not native Godot combat or HWFWM/LAW canon. See [the manual test checklist](docs/playtests/DUNGEON_COMBAT_V02_CHECKLIST.md); none of its runtime/device checks are marked complete yet.
 
 ## Terra island and progression preview
 
