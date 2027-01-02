@@ -16,6 +16,12 @@ A phone-first 2D fantasy RPG. The active native development track is **Godot 4.7
 
 Includes movement, gathering, Guild Steward dialogue, an optional supply request that requires returning to the Steward to complete, and Character / Inventory / Abilities / Journal / Map panels. Browser state is temporary and resets on reload.
 
+## Dungeon combat playtest
+
+[**Open Dungeon Combat Playtest v0.2**](https://raw.githack.com/remynopse-del/Essencebound/playtest/dungeon-combat-browser-v01/playtest/terra-island/dungeon-combat-v02.html)
+
+A separate playable combat slice with keyboard and touch movement, pursuing enemies, melee attacks, chests, floor-clear gates, every-tenth-floor guardians, optional boss Essence choices, unbanked salvage and extraction to session stores. This is a browser-only mechanics test with original placeholder combat values and geometric art; it is not native Godot combat or HWFWM/LAW canon.
+
 ## Terra island and progression preview
 
 [**Open Terra Island + Procedural Dungeon Playtest v0.1**](https://raw.githack.com/remynopse-del/Essencebound/feature/terra-island-progression/playtest/terra-island/index-v01.html)
