@@ -157,7 +157,7 @@ function extract(){
 function enemyTurn(dt){
  if(dead)return;
  for(const e of enemies){if(e.flash>0)e.flash-=dt;e.cool-=dt;let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;
- if(d>0.85){let step=e.speed*dt;e.x+=dx/d*step;e.y+=dy/d*step;}
+ if(d>0.85){let step=e.speed*dt,nx=e.x+dx/d*step,ny=e.y+dy/d*step;if(walkable(nx,e.y))e.x=nx;if(walkable(e.x,ny))e.y=ny;}
  if(d<1.0&&e.cool<=0){e.cool=e.boss?1.0:1.25;hp-=e.boss?9:5;log(e.boss?"The guardian strikes hard.":"An enemy hits you.");if(hp<=0){hp=0;dead=true;salvage={wood:0,stone:0,cores:0,coins:0};log("You have fallen. Unbanked salvage is lost. Restart the run to return to the first floor.");}}
  }
  update();
